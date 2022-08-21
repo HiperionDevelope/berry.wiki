@@ -250,7 +250,7 @@ El parámetro de la función `__hasnext__` es un iterador, que comprueba si el i
 
 Hasta ahora, las funciones `__iterator__`, `__hasnext__` y `__next__` simplemente llaman a algunos métodos del contenedor o iterador y luego devuelven el valor de retorno de estos métodos. Por lo tanto, la escritura equivalente de la instrucción `for` también se puede simplificar de esta forma:
 
-```` berry
+``` berry
 do
     var it = (0 .. 2).iter()
     while (it.hasnext())
