@@ -77,7 +77,7 @@ Los métodos se pueden declarar `estáticos`, lo que significa que actúan como 
 Dentro de los métodos estáticos, no se declara ninguna variable "auto" implícita.
 Los métodos estáticos se pueden llamar a través de la clase oa través de una instancia.
 
-```` berry
+``` berry
 > class static_demo
       static def increment_static(i)
           return i + 1
