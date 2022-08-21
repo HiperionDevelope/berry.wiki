@@ -72,7 +72,14 @@ Los operadores aritméticos se utilizan para implementar operaciones aritmética
 
 <div id="tab::arthmetic_operator">
 
-| **Operador** | **Descripción** | **Ejemplo** | |:------------:|:--------------------------|:----- --------:| | `-` | menos unario | `- expr` | | `+` | Concatenación más/cadena | `expr + expr` | | `-` | signo menos | `expr-expr` | | `*` | Signo de multiplicación | `expr * expr` | | `/` | Signo de división | `expr / expr` | | `%` | Toma el resto | `expr%expr` |
+| **Operador** |      **Descripción**     |  **Ejemplo**  |
+|:------------:|:------------------------:|:-------------:|
+| `-`          | menos unario             | `- expr`      |
+| `+`          | Concatenación más/cadena | `expr + expr` |
+| `-`          | signo menos              | `expr-expr`   |
+| `*`          | Signo de multiplicación  | `expr * expr` |
+| `/`          | Signo de división        | `expr / expr` |
+| `%`          | Toma el resto            | `expr%expr`   |
 
 Operador aritmético
 
