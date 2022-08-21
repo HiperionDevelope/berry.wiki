@@ -14,6 +14,7 @@ Los lectores pueden ir a la página de GitHub del proyecto.<https://github.com/b
 Primero, debe instalar un software como GCC, git y make. Si no usa el control de versiones, puede descargar el código fuente directamente en GitHub sin instalar git. Los lectores pueden usar motores de búsqueda para recuperar información sobre este software. Los lectores que utilizan sistemas Linux y macOS también deben instalar la biblioteca GNU Readline[1]. Use el comando `git` [2] Clone el código fuente del intérprete del almacén remoto al local:
 ``` bash
 git clone https://github.com/berry-lang/berry
+```
 
 Ingrese al directorio berry y use el comando `make` para compilar el intérprete:
 
@@ -164,14 +165,14 @@ Los literales de cadena proporcionan algunas secuencias de escape para represent
 
 <div id="tab::escape_character">
 
-| **Caracter de Escape** | **significado** | **Caracter de Escape** | **significado** |
-|:--------------------:|:-----------------|:--------------------:|:-----------------|
-|         `\a`         | Suena la campana |         `\b`         | Retroceso        |
-|         `\f`         | Alimentación de formulario. |         `\n`         | Nueva línea          |
-|         `\r`         | Retorno de carro  |         `\t`         | Tabulación Horizontal |
-|         `\v`         | Tabulación Vertical |         `\\`         | Barra invertida |
-|         `\’`         | apóstrofe       |         `\"`         | Comillas dobles    |
-|         `\?`         | signo de interrogación    |         `\0`         | Caracter Null |
+| **Caracter de Escape** |       **significado**       | **Caracter de Escape** |    **significado**    |
+|:----------------------:|:----------------------------|:----------------------:|:----------------------|
+|          `\a`          | Suena la campana            |          `\b`          | Retroceso             |
+|          `\f`          | Alimentación de formulario. |          `\n`          | Nueva línea           |
+|          `\r`          | Retorno de carro            |          `\t`          | Tabulación Horizontal |
+|          `\v`          | Tabulación Vertical         |          `\\`          | Barra invertida       |
+|          `\’`          | apóstrofe                   |          `\"`          | Comillas dobles       |
+|          `\?`          | signo de interrogación      |          `\0`          | Caracter Null         |
 
 <p align="center">Escape character sequence</p>
 
