@@ -8,18 +8,18 @@ Guan Wenliang y Stephan Hadinger
 
 # Contenidos
 
- * [Capítulo 1 — Información básica](Capítulo-1)
- * [Capítulo 2 — Tipos y variables](Capítulo-2)
- * [Capítulo 3 — Expresión](Capítulo-3)
- * [Capítulo 4 — Declaración](Capítulo-4 )
- * [Capítulo 5 — Función](Capítulo-5)
- * [Capítulo 6 — Función orientada a objetos](Capítulo-6)
- * [Capítulo 7 — Bibliotecas y módulos](Capítulo-7)
- * [Capítulo 8 — Funciones avanzadas]( Capítulo 8)
- * [Capítulo 9: Interfaz interactiva del lenguaje] (Capítulo 9)
- * [Apéndice A: Definición de gramática] (Apéndice A)
- * [Apéndice B: Intérprete del compilador] (Apéndice B)
- * [Apéndice C: Portabilidad Guía] (Apéndice-C)
+ * [Capítulo 1 — Información básica](Capitulo-1)
+ * [Capítulo 2 — Tipos y variables](Capitulo-2)
+ * [Capítulo 3 — Expresión](Capitulo-3)
+ * [Capítulo 4 — Declaración](Capitulo-4 )
+ * [Capítulo 5 — Función](Capitulo-5)
+ * [Capítulo 6 — Función orientada a objetos](Capitulo-6)
+ * [Capítulo 7 — Bibliotecas y módulos](Capitulo-7)
+ * [Capítulo 8 — Funciones avanzadas](Capitulo 8)
+ * [Capítulo 9: Interfaz interactiva del lenguaje](Capitulo 9)
+ * [Apéndice A: Definición de gramática](Apendice-A)
+ * [Apéndice B: Intérprete del compilador](Apendice-B)
+ * [Apéndice C: Portabilidad Guía](Apendice-C)
 
 # Prefacio
 
