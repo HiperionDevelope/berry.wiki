@@ -92,7 +92,9 @@ berry script_file
 
 Si desea que el intérprete ingrese al modo REPL después de ejecutar el archivo de script, puede agregar el parámetro `-i` al comando para llamar al intérprete:
 
-``` bash berry -i script_file ```
+``` bash
+berry script_file
+```
 
 Este comando primero ejecutará el código en el archivo `script_file` y luego ingresará al modo REPL.
 
@@ -137,7 +139,6 @@ El valor literal es un valor fijo escrito directamente en el código fuente dura
 #### Valor literal numérico
 
 Los literales numéricos incluyen literales **Integer** (entero) y literales **Número real** (real).
-
 
 ``` berry
 40 #  Literal entero
