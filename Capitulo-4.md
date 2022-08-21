@@ -266,7 +266,7 @@ Este código es más fácil de leer. Se puede ver en el código efectivo que el 
 
 La declaración de salto proporcionada por Berry se usa para realizar el salto del flujo del programa en el proceso de bucle. Las sentencias de salto se dividen en sentencias de "ruptura" y sentencias de "continuación". Estas dos declaraciones deben usarse dentro de declaraciones iterativas y solo pueden usarse dentro de funciones para saltar. Algunos lenguajes proporcionan sentencias `goto` para realizar saltos arbitrarios dentro de las funciones, que Berry no proporciona, pero los efectos de las sentencias `goto` se pueden reemplazar por sentencias condicionales y sentencias de iteración.
 
-##Declaración `break`
+## Declaración `break`
 
 `break` Se usa para terminar la declaración de iteración y saltar. Después de la ejecución de la sentencia `break`, el nivel más cercano de la sentencia de iteración terminará inmediatamente y la ejecución continuará desde la posición de la primera sentencia después de la sentencia de iteración. Para ilustrar el flujo de ejecución de la declaración `break`, usamos un ejemplo para demostrar:
 
