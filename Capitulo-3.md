@@ -37,8 +37,24 @@ La asociatividad se refiere al orden de evaluación de los operandos en ambos la
 
 <div id="tab::operator_list">
 
-| **prioridad** | **Operador** | **Descripción** | **Asociatividad** | |:-------------------------------------------:|:------- -----:|:------------------------------------------ |:-----------------:|
- | 1 | `()` | Símbolo de agrupación | \- | | 2 | `() [] .` | Operación de campo | izquierda | | 3 | `-! ~` | Signo negativo, negación lógica, cambio de bit | izquierda | | 4 | `* / %` | Multiplicación, división y resto | izquierda | | 5 | `+ -` | Suma, resta | izquierda | | 6 | `<< >>` | Mover a la izquierda, mover a la derecha | izquierda | | 7 | `&` | Bit a bit Y | izquierda | | 8 | `^` | XOR bit a bit | izquierda | | 9 | `\|` | Bit a bit O | izquierda | | 10 | `..` | Operador de concatenación | izquierda | | 11 | `< <= > >=` | Mayor que, mayor que o igual a | izquierda | 12 | `== !=` | Igual a, no igual a | izquierda | | 13 | `&&` | Y lógico | izquierda | | 14 | `\|\|` | O lógico | izquierda | | 15 | `? :` | Operador condicional | derecho | | 16 | `&= \|= ^= <<= >>=` | Asignación | Correcto
+| **prioridad** |     **Operador**    |                 **Descripción**                | **Asociatividad** |
+|:-------------:|:-------------------:|:---------------------------------------------- |:-----------------:|
+|       1       |        `()`         | Símbolo de agrupación                          |         \-        |
+|       2       |      `() [] .`      | Operación de campo                             |     izquierda     |
+|       3       |       `-! ~`        | Signo negativo, negación lógica, cambio de bit |     izquierda     |
+|       4       |       `* / %`       | Multiplicación, división y resto               |     izquierda     |
+|       5       |        `+ -`        | Suma, resta                                    |     izquierda     |
+|       6       |       `<< >>`       | Mover a la izquierda, mover a la derecha       |     izquierda     |
+|       7       |         `&`         | Bit a bit Y                                    |     izquierda     |
+|       8       |         `^`         | XOR bit a bit                                  |     izquierda     |
+|       9       |        `\|`         | Bit a bit O                                    |     izquierda     |
+|      10       |        `..`         | Operador de concatenación                      |     izquierda     |
+|      11       |     `< <= > >=`     | Mayor que, mayor que o igual a                 |     izquierda     |
+|      12       |       `== !=`       | Igual a, no igual a                            |     izquierda     |
+|      13       |        `&&`         | Y lógico                                       |     izquierda     |
+|      14       |       `\|\|`        | O lógico                                       |     izquierda     |
+|      15       |       `? :`         | Operador condicional                           |     derecha       |
+|      16       | `&= \|= ^= <<= >>=` | Asignación                                     |     derecha       |
 
 Lista de operadores
 
