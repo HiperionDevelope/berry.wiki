@@ -301,7 +301,7 @@ for i: 0 .. 5
     print('i =', i)
 end
 print('fuera del bucle')
-
+```
 Aquí, la instrucción `for` iterará 6 veces. Cuando la variable de iteración `i` es mayor o igual que `2`, se ejecutará la declaración `continuar` en la línea 3, y la declaración de impresión en la línea 5 no se ejecutará a partir de entonces. En otras palabras, la línea 5 solo se ejecutará en las dos primeras iteraciones (en este momento `i<2`). El resultado de ejecución de esta rutina es:
 
 ```
