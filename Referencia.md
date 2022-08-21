@@ -22,7 +22,7 @@ Guan Wenliang y Stephan Hadinger
  * [Apéndice C - Guía de Portabilidad](Apendice-C)
 
 # Prefacio
-
+</justify>
 Hace algunos años, traté de portar el lenguaje de secuencias de comandos Lua al microcontrolador STM32F4 y luego experimenté un firmware basado en Lua en ESP8266: NodeMCU. Estas experiencias me hicieron experimentar la conveniencia del desarrollo de guiones. Más tarde, entré en contacto con algunos lenguajes de secuencias de comandos, como Python, JavaScript, Basic y MATLAB. En la actualidad, solo unos pocos idiomas son adecuados para trasplantar a la plataforma de microcontroladores. Solía prestar más atención a Lua porque es un lenguaje de secuencias de comandos integrado muy compacto y su objetivo de diseño es estar integrado en el programa host. Sin embargo, para el microcontrolador, el intérprete de Lua puede no ser lo suficientemente pequeño y no puedo ejecutarlo en un microcontrolador de 32 bits con una memoria relativamente pequeña. Con este fin, comencé a leer el código Lua y desarrollé mi propio lenguaje de secuencias de comandos, Berry, sobre esta base.
 
 Este es un lenguaje de secuencias de comandos integrado ultraligero, también es un lenguaje dinámico multiparadigma. Admite estilos orientados a objetos, orientados a procesos y funcionales (menos soporte). Muchos aspectos de este lenguaje se refieren a Lua, pero su sintaxis también se inspira en el diseño de otros lenguajes. Si el lector ya conoce un lenguaje de alto nivel, la gramática de Berry debería ser muy fácil de entender: el lenguaje tiene solo algunas reglas simples y un diseño de alcance muy natural.
@@ -36,7 +36,7 @@ Si necesita migrar el intérprete de Berry, debe asegurarse de que el compilador
 Este documento presenta las reglas gramaticales de Berry, la biblioteca estándar y otras instalaciones, y finalmente guía a los lectores para trasplantar y ampliar Berry. Este documento no explica el mecanismo de implementación del intérprete, y puede ser explicado en otros documentos si tenemos tiempo.
 
 El nivel del autor es limitado y la escritura tiene prisa. Si hay omisiones o errores en el artículo, espero que los lectores no duden.
-
+</justify>
 Guan Wenliang
 
 abril 2019
