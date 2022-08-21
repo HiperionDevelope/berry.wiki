@@ -102,8 +102,8 @@ Este comando primero ejecutará el código en el archivo `script_file` y luego i
 
 Antes de presentar la sintaxis de Berry, echemos un vistazo a un código simple (puede ejecutar este código en modo REPL):
 
-```` berry
-def func(x) # a function example
+``` berry
+def func(x) # una función ejemplo
     return x + 1.5
 end
 print('func(10) =', func(10))
