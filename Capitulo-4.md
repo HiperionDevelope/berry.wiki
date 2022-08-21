@@ -334,8 +334,7 @@ Aquí usa directamente `math` para llamar al módulo. Si el nombre de un módulo
 ``` berry
 import hardware as hw
 hw.setled(true)
-````` hardware de importación de bayas como hw hw.setled(true) ```
-
+```
 Para encontrar módulos, todas las rutas en `sys.path()` se exploran secuencialmente.
 Si desea agregar una ruta específica antes de la importación (como leer desde la tarjeta SD), puede usar la siguiente función de ayuda:
 
@@ -378,7 +377,18 @@ Después de que el programa se ejecute en la declaración `raise`, no continuar�
 En Berry, puede usar cualquier valor como valor atípico, pero generalmente usamos cadenas cortas. Berry también puede lanzar algunas excepciones internamente. Llamamos a estas excepciones **Excepción estándar**. Todos los valores de excepción estándar son de tipo cadena.
 
 
-| **Valores atípicos** | **Descripción** | **Descripción del parámetro** | |:-----------------------:|:---------------------- ---------|:-------------------------------| | `assert_failed` | Afirmación fallida | Información sobre excepciones específicas | | `error_índice` | (generalmente fuera de los límites) | Información sobre excepciones específicas | | `io_error` | Mal funcionamiento de E/S | Información sobre excepciones específicas | | `error_clave` | Error clave | Información sobre excepciones específicas | | `runtime_error` | Excepción de tiempo de ejecución de máquina virtual | Información sobre excepciones específicas | | `parar_iteración` | Fin del iterador | no | | `error_sintaxis` | Error de sintaxis | | | por el compilador | | | | `error_no realizado` | Función no realizada | Información sobre excepciones específicas | | `tipo_error` | Error de tipo | Información sobre excepciones específicas |
+| **Valores atípicos** | **Descripción**                                     | **Descripción del parámetro**             |
+|:--------------------:|:---------------------------------------------------:|:-----------------------------------------:|
+| `assert_failed`      | Afirmación fallida                                  | Información sobre excepciones específicas |
+| `index_error`        | (generalmente fuera de los límites)                 | Información sobre excepciones específicas |
+| `io_error`           | Mal funcionamiento de E/S                           | Información sobre excepciones específicas |
+| `key_error`          | Error clave                                         | Información sobre excepciones específicas |
+| `runtime_error`      | Excepción de tiempo de ejecución de máquina virtual | Información sobre excepciones específicas |
+| `stop_iteration`     | Fin del iterador                                    | no                                        |
+| `syntax_error`       | Error de sintaxis                                   |                                           |
+| por el compilador    |                                                     |                                           |
+| `unrealized_error`   | Función no realizada                                | Información sobre excepciones específicas |
+| `tipe_error`         | Error de tipo                                       | Información sobre excepciones específicas |
 
 Lista de excepciones estándar
 
@@ -387,7 +397,7 @@ Lista de excepciones estándar
 Utilice la instrucción `except` para detectar excepciones. Debe estar emparejado con la sentencia `try`, es decir, un bloque de sentencia `try` debe ir seguido de uno o más bloques de sentencia `except`. `pruebe-excepto` La forma básica de la oración es
 
 ``try` **block**
-`except` **...**   **block**   `end`
+`except` **...** **block**   `end`
 
 
 La rama `except` puede tener las siguientes formas
