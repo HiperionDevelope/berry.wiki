@@ -324,7 +324,7 @@ Cuando los operandos izquierdo y derecho son cadenas, el operador `+` se usa par
 
 ``` berry
 result ='abc' + '123' # el resultado es 'abc123'
-
+```
 
 Los operadores `+` también se pueden usar para conectar dos instancias de lista:
 
