@@ -100,7 +100,14 @@ Los seis operadores relacionales soportados por Berry se dan en la Tabla <a href
 
 <div id="tab::relop_operator">
 
-| **Operador** | **Descripción** | **Ejemplo** | |:-------------:|:----------------------|:--------- -----:| | `<` | Menos que | `expr < expr` | | `<=` | Menor o igual que | `expr <= expr` | | `==` | igual | `expr == expr` | | `!=` | no es igual a | `expr != expr` | | `>=` | mayor o igual a | `expr >= expr` | | `>` | más que el | `-expr` |
+| **Operador** |  **Descripción**  |   **Ejemplo**  |
+|:------------:|:-----------------:|:--------------:|
+| `<`          | Menos que         | `expr < expr`  |
+| `<=`         | Menor o igual que | `expr <= expr` |
+| `==`         | igual             | `expr == expr` |
+| `!=`         | no es igual a     | `expr != expr` |
+| `>=`         | mayor o igual a   | `expr >= expr` |
+| `>`          | más que el        | `-expr`        |
 
 Operador relacional
 
@@ -127,7 +134,11 @@ Los operadores lógicos se dividen en tres tipos: AND lógico, OR lógico y NOT 
 
 <div id="tab::logic_operator">
 
-| **Operador** | **Descripción** | **Ejemplo** | |:------------:|:----------------:|:-------------- :| | `&&` | Y lógico | `expr && expr` | | `\|\|` | O lógico | `expr\|\| expr` | | `!` | Negación lógica | `!expr` |
+| **Operador** | **Descripción** |   **Ejemplo**   |
+|:------------:|:---------------:|:---------------:|
+| `&&`         | Y lógico        | `expr && expr`  |
+| `\|\|`       | O lógico        | `expr\|\| expr` |
+| `!`          | Negación lógica | `!expr`         |
 
 Operadores logicos
 
@@ -151,7 +162,14 @@ La operación de bits se refiere a la operación de bits binarios directamente e
 
 <div id="tab::bitwise_operator">
 
-| **Operador** | | **Ejemplo** | |:------------:|:---------------------|:---------- ----:| | `~` | Voltear poco | `~expr` | | `&` | Bit a bit y | `expr & expr` | | `\|` | Bit a bit o | `expr\| expr` | | `^` | Exclusivo bit a bit o | `expr^expr` | | `<<` | Desplazar a la izquierda | `expr << expr` | | `>>` | Desplazar a la derecha | `expr >> expr` |
+| **Operador** |                          |   **Ejemplo**  |
+|:------------:|:-------------------------|:--------------:|
+| `~`          | Voltear poco             | `~expr`        |
+| `&`          | Bit a bit y              | `expr & expr`  |
+| `\|`         | Bit a bit o              | `expr\| expr`  |
+| `^`          | Exclusivo bit a bit o    | `expr^expr`    |
+| `<<`         | Desplazar a la izquierda | `expr << expr` |
+| `>>`         | Desplazar a la derecha   | `expr >> expr` |
 
 Operador bit a bit
 
@@ -210,7 +228,18 @@ Los operadores de asignación compuestos son operadores que combinan operadores 
 
 <div id="tab::compound_assign">
 
-| **Operador** | **Descripción** | |:------------:|:--------------------------| | `+=` | Asignación de adición | | `-=` | Asignación de resta | | `*=` | Asignación de multiplicación | | `/=` | Trabajo preliminar | | `%=` | Asignación de resto | | `&=` | Asignación AND bit a bit | | `\|=` | Asignación OR bit a bit | | `^=` | Asignación XOR bit a bit | | `<<=` | Asignación de desplazamiento a la izquierda | | `>>=` | Asignación de desplazamiento a la derecha |
+| **Operador** |             **Descripción**                 |
+|:------------:|:--------------------------------------------|
+| `+=`         | Asignación de adición                       |
+| `-=`         | Asignación de resta                         |
+| `*=`         | Asignación de multiplicación                |
+| `/=`         | Trabajo preliminar                          |
+| `%=`         | Asignación de resto                         |
+| `&=`         | Asignación AND bit a bit                    |
+| `\|=`        | Asignación OR bit a bit                     |
+| `^=`         | Asignación XOR bit a bit                    |
+| `<<=`        | Asignación de desplazamiento a la izquierda |
+| `>>=`        | Asignación de desplazamiento a la derecha   |
 
 operador de bits
 
