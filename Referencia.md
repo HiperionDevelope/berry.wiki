@@ -19,7 +19,7 @@ Guan Wenliang y Stephan Hadinger
  * [Capítulo 9 - Interfaz interactiva del lenguaje](Capitulo-9)
  * [Apéndice A - Definición de gramática](Apendice-A)
  * [Apéndice B - Intérprete del compilador](Apendice-B)
- * [Apéndice C - Portabilidad Guía](Apendice-C)
+ * [Apéndice C - Guía de Portabilidad](Apendice-C)
 
 # Prefacio
 
