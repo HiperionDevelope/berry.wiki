@@ -1179,7 +1179,6 @@ Esta función devuelve la raíz cuadrada del argumento. El parámetro de esta fu
 
 **Ejemplo**
 
-`
 ``` python
 math.sqrt(2) # 1.41421
 ```
