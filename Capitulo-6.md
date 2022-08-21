@@ -106,11 +106,14 @@ stack traceback:
 
 El constructor de la clase es el método `init`. Se llama al constructor cuando se crea una instancia de la clase. Por lo tanto, el constructor generalmente se usa para la inicialización de miembros, por ejemplo:
 
-Prueba de clase de bayas ```
-    var un
-    def inicializar()
+``` berry
+class Test
+    var a
+    def init()
         self.a ='esto es una prueba'
-    final final ```
+    end
+end
+```
 
 El constructor de este ejemplo inicializa el miembro `a` de la clase `Test` en la cadena `'this is a test'`. Si instanciamos la clase, podemos obtener el valor del miembro `a`:
 
