@@ -287,7 +287,7 @@ class B: A
 end
 
 ####### Ejemplo de uso
-
+```
 > b1 = B(1)
 > b1
 val=1
