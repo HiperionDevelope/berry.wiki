@@ -14,7 +14,7 @@ Berry proporciona algunos operadores unarios (Operador Unario) y operadores bina
 Tanto el lado izquierdo como el derecho de un operador binario pueden ser subexpresiones, por lo que puede usar operadores binarios para combinar expresiones.
 Una expresión más compleja suele tener varios operadores y operandos. En este momento, el orden de evaluación de cada subexpresión en la expresión puede afectar el valor de la expresión. La precedencia y asociatividad de los operadores garantizan la unicidad del orden de evaluación de la expresión. Por ejemplo, una expresión combinada:
 
-```` python
+``` python
 1 + 10/2 * 3
 ```
 
