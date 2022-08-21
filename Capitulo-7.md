@@ -104,7 +104,7 @@ classof(list) # nil
 classof(list()) # <class: list>
 classof({}) # <class: map>
 classof(0) # nil
-``````
+```
 
 #### Función `str`
 **Ejemplo**
@@ -885,7 +885,13 @@ load(text)
 Esta función se usa para convertir el texto JSON de entrada en un objeto Berry y devolverlo. Las reglas de conversión se muestran en la Tabla <a href="#tab::json2berry_rule" data-reference-type="ref" data-reference="tab::json2berry_rule">1.1</a> .
 Si hay un error de sintaxis en el texto JSON, la función devolverá `nil`.
 
-| **Tipo JSON** | **Tipo Berry** | |:-------------:|:-------------------:| | `nulo` | `cero` | | `número` | `entero` o `real` | | `cadena` | `cadena` | | `matriz` | `lista` | | `objeto` | `mapa` |
+| **Tipo JSON** | **Tipo Berry**    |
+|:-------------:|:-----------------:|
+| `nulo`        | `nil`             |
+| `número`      | `entero` o `real` |
+| `cadena`      | `cadena`          |
+| `matriz`      | `lista`           |
+| `objeto`      | `mapa`            |
 
 Reglas de conversión de tipo JSON a tipo Berry
 
@@ -907,7 +913,15 @@ dump(object, ['format'])
 
 Esta función se usa para serializar el objeto Berry en texto JSON. Las reglas de conversión para la serialización se muestran en la Tabla <a href="#tab::berry2json_rule" data-reference-type="ref" data-reference="tab::berry2json_rule">1.2</a> .
 
-| **Tipo berry** | **Tipo JSON** | |:--------------:|:-------------------:| | `cero` | `nulo` | | `entero` | `número` | | `verdadero` | `número` | | `lista` | `matriz` | | `mapa` | `objeto` | | `mapa` Clave de | `cadena` | | otro | `cadena` |
+| **Tipo berry**  | **Tipo JSON** |
+|:---------------:|:-------------:|
+| `cero`          | `nulo`        |
+| `entero`        | `número`      |
+| `verdadero`     | `número`      |
+| `lista`         | `matriz`      |
+| `mapa`          | `objeto`      |
+| `mapa` Clave de | `cadena`      |
+| otro            | `cadena`      |
 
 Reglas de conversión de tipo Berry a tipo JSON
 
