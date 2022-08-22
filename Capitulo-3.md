@@ -1,4 +1,5 @@
-# 3. Expresión
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . .hiperion @ gmail . com) -->
+# 3. Expresiones
 
 ## 3.1 Conceptos básicos
 
@@ -20,7 +21,7 @@ Una expresión más compleja suele tener varios operadores y operandos. En este 
 
 Las cuatro operaciones aritméticas de uso diario calcularán primero la expresión de división `10/2`, luego la expresión de multiplicación y finalmente la expresión de suma. Esto se debe a que la multiplicación y la división tienen mayor prioridad que la suma.
 
-#### tipo de operando
+#### Tipo de operando
 
 En la operación de expresiones, los operandos pueden tener tipos que no coincidan con los operadores. Además, los operadores binarios normalmente requieren que los operandos izquierdo y derecho sean del mismo tipo. La expresión `'10'+10` es incorrecta. No puede agregar una cadena a un número entero. El problema con la expresión `-'b'` es que no puedes tomar un valor negativo en una cadena.
 A veces, un operador binario tiene diferentes tipos de operandos pero puede realizar operaciones. Por ejemplo, al agregar un número entero a un número real, el objeto entero se convertirá en un número real y se agregará a otro objeto de número real. Los operadores lógicos AND y OR lógicos permiten que los operandos a ambos lados del operador sean de cualquier tipo. En expresiones lógicas, siempre se convertirán al tipo `booleano` de acuerdo con ciertas reglas.
