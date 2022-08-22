@@ -1,9 +1,20 @@
 <!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # Hacer una función nativa
 
-La C FFI (interfaz de función externa) de Berry opera en una pila virtual para interactuar con la máquina virtual. Si necesitamos hacer una función `add` para sumar dos números y usarla en Berry de esta manera: ``` ruby result = add(1, 2) ``` Necesitamos saber cómo el código C obtiene los argumentos de la llamada a la función Berry y cómo devolver el valor.
+La FFI en C (interfaz de función externa) de Berry opera en una pila virtual para interactuar con la máquina virtual. Si necesitamos hacer una función `add` para sumar dos números y usarla en Berry de esta manera:
+``` ruby
+result = add(1, 2)
+```
+Necesitamos saber cómo el código C obtiene los argumentos de la llamada a la función Berry y cómo devolver el valor.
 
-Los argumentos de la función se almacenan en una pila, y el primer argumento hasta el último argumento de la función se almacena desde la parte inferior de la pila hasta la parte superior de la pila. Si desea utilizar C para obtener elementos de la pila, utilice el siguiente conjunto de FFI: ``` c int be_toint(bvm *vm, int index); breal be_toreal(bvm *vm, int index); int be_tobool(bvm *vm, índice int); const char* be_tostring(bvm *vm, int index); void* be_tocomptr(bvm *vm, índice int); ```
+Los argumentos de la función se almacenan en una pila, y el primer argumento hasta el último argumento de la función se almacena desde la parte inferior de la pila hasta la parte superior de la pila. Si desea utilizar C para obtener elementos de la pila, utilice el siguiente conjunto de FFI:
+``` c
+int be_toint(bvm *vm, int index);
+breal be_toreal(bvm *vm, int index);
+int be_tobool(bvm *vm, int index);
+const char* be_tostring(bvm *vm, int index);
+void* be_tocomptr(bvm *vm, int index);
+```
 
 Si desea probar si un valor en la pila es de un tipo específico, use el siguiente conjunto de FFI:
 ``` c
@@ -42,7 +53,12 @@ void be_pushcomptr(bvm *vm, void *ptr);
 
 `index` es la posición del elemento en la pila, el valor positivo es el desplazamiento desde la parte inferior de la pila hasta la parte superior de la pila, y el valor negativo es el desplazamiento desde la parte superior de la pila hasta la parte inferior de la pila.
 
-El valor de retorno utiliza dos FFI: ``` c be_return(vm) be_return_nil(vm) ``` Estos FFI son en realidad macros. `be_return` devuelve el objeto en la parte superior de la pila, y be_return_nil devuelve `nil`.
+El valor de retorno utiliza dos FFI:
+``` c
+be_return(vm)
+be_return_nil(vm)
+```
+Estos FFI son en realidad macros. `be_return` devuelve el objeto en la parte superior de la pila, y be_return_nil devuelve `nil`.
 
 Estas FFI se definen en berry.h.
 
