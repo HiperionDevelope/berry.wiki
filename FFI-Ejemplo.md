@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # Hacer una función nativa
 
 La C FFI (interfaz de función externa) de Berry opera en una pila virtual para interactuar con la máquina virtual. Si necesitamos hacer una función `add` para sumar dos números y usarla en Berry de esta manera: ``` ruby result = add(1, 2) ``` Necesitamos saber cómo el código C obtiene los argumentos de la llamada a la función Berry y cómo devolver el valor.
