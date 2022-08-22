@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # 6. Función orientada a objetos
 
 Por consideraciones de optimización, Berry no consideró los tipos simples como objetos. Estos tipos simples incluyen tipos `nil`, tipos numéricos, tipos booleanos y tipos de cadena. Pero Berry proporciona clases para implementar el mecanismo de objetos. Entre los tipos de datos básicos de Berry, `list`, `map` y `range` son objetos de clase. Un objeto es una colección que contiene datos y métodos, donde los datos se componen de algunas variables y los métodos son funciones. El tipo de un objeto se denomina clase y la entidad de un objeto se denomina instancia.
