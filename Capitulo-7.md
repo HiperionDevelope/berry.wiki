@@ -1407,7 +1407,7 @@ Convierte el número usado como código en un carácter.
 
 #### función `format`
 
-````
+```
 string.format(fmt[, args])
 ```
 Devuelve una cadena formateada. El patrón que comienza con '%' en la plantilla de formato fmt será reemplazado por el valor de [args]: %[flags][fieldwidth][.precision]type
