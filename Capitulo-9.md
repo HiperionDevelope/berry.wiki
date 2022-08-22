@@ -806,7 +806,7 @@ Empuje la cadena formateada en la pila virtual. El parámetro `formato` es una c
 
 <div id="tab::format_specifier">
 
-| ** especificador** | **Descripción**                                                                |     |
+| **<span class="sans-serif">especificador</span>** | **Descripción**                                                                |     |
 |:------------------:|:-------------------------------------------------------------------------------|:----|
 | `d`                | Formato como entero con signo decimal (los números positivos no generan signo) |     |
 | `f`                | Número de punto flotante de precisión simple o doble con formato decimal       |     |
