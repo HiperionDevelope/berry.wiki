@@ -7,7 +7,7 @@ Por consideraciones de optimización, Berry no consideró los tipos simples como
 
 ### 6.1.1 Declaración de clase
 
-Para usar una clase, primero debe declararla. La declaración de una clase comienza con la palabra clave `clase`. Las variables miembro y los métodos de la clase deben especificarse en la declaración. Este es un ejemplo de declaración de una clase:
+Para usar una clase, primero debe declararla. La declaración de una clase comienza con la palabra clave `class`. Las variables miembro y los métodos de la clase deben especificarse en la declaración. Este es un ejemplo de declaración de una clase:
 
 ``` berry
 class person
@@ -52,7 +52,7 @@ print(object)
 print(object.method())
 ```
 
-Este ejemplo define una clase `Test`, que tiene un método `method`, que devuelve su parámetro `self`. Las dos últimas líneas de la rutina imprimen el valor de la instancia 'objeto' de la clase 'Prueba' y el valor de retorno del método 'método' respectivamente. El resultado de ejecución de este ejemplo es:
+Este ejemplo define una clase `Test`, que tiene un método `method`, que devuelve su parámetro `self`. Las dos últimas líneas de la rutina imprimen el valor de la instancia 'objeto' de la clase `Test` y el valor de retorno del método 'método' respectivamente. El resultado de ejecución de este ejemplo es:
 
 ```
 <instance: Test()>
@@ -67,14 +67,14 @@ Puede declarar métodos y miembros dinámicos sintéticos usando **Miembros virt
 
 ### Variables de clase `static`
 
-Las variables o funciones se pueden declarar `estáticas`.
+Las variables o funciones se pueden declarar `static`.
 Las variables estáticas tienen el mismo valor para todas las instancias de la misma clase.
 Se declaran como `static a = 1` o `static var a = 1`.
 Las variables estáticas se inicializan justo después de la creación de la clase.
 
 ### Métodos de clase `static`
 
-Los métodos se pueden declarar `estáticos`, lo que significa que actúan como una función regular y no toman `self` como primer argumento.
+Los métodos se pueden declarar `static`, lo que significa que actúan como una función regular y no toman `self` como primer argumento.
 Dentro de los métodos estáticos, no se declara ninguna variable "auto" implícita.
 Los métodos estáticos se pueden llamar a través de la clase oa través de una instancia.
 
@@ -116,7 +116,7 @@ class Test
 end
 ```
 
-El constructor de este ejemplo inicializa el miembro `a` de la clase `Test` en la cadena `'this is a test'`. Si instanciamos la clase, podemos obtener el valor del miembro `a`:
+El constructor de este ejemplo inicializa el miembro `a` de la clase `Test` en la cadena `'esto es una prueba'`. Si instanciamos la clase, podemos obtener el valor del miembro `a`:
 
 ``` berry
 class Test
@@ -141,7 +141,7 @@ class Test: Base
 end
 ```
 
-Aquí la clase `Prueba` hereda de la clase `Base`. La subclase heredará todos los métodos y propiedades de la clase base y puede anularlos en la subclase. Este mecanismo se llama **Sobrecarga**.
+Aquí la clase `Test` hereda de la clase `Base`. La subclase heredará todos los métodos y propiedades de la clase base y puede anularlos en la subclase. Este mecanismo se llama **Sobrecarga**.
 En circunstancias normales, solo sobrecargaremos métodos, no propiedades.
 
 El mecanismo de herencia de la clase Berry es relativamente simple.
@@ -160,8 +160,8 @@ Puede usar la sobrecarga de operadores de la clase para hacer que la instancia a
 <div class="algorithm">
 
 ``` ebnf
-´def’ operator ´(´ other ´)´
-  block
+´def’ operador ´(´ otro ´)´
+  bloque
 ´end’
 ```
 
@@ -174,15 +174,15 @@ Puede usar la sobrecarga de operadores de la clase para hacer que la instancia a
 <div class="algorithm">
 
 ``` ebnf
-´def’ operator ´()´
-  block
+´def’ operador ´()´
+  bloque
 ´end’
 ```
 
 </div>
 
 
-**operador** es un operador unario sobrecargado. Para distinguirlo del operador de resta, el signo menos unario se escribe como `-*` cuando está sobrecargado. Las funciones sobrecargadas del operador deben tener un valor de retorno, porque el valor de retorno `nil` predeterminado no suele ser el resultado esperado. Tomemos una clase entera como ejemplo para ilustrar el uso de la sobrecarga de operadores. Primero defina la clase `entero`:
+**operador** es un operador unario sobrecargado. Para distinguirlo del operador de resta, el signo menos unario se escribe como `-*` cuando está sobrecargado. Las funciones sobrecargadas del operador deben tener un valor de retorno, porque el valor de retorno `nil` predeterminado no suele ser el resultado esperado. Tomemos una clase entera como ejemplo para ilustrar el uso de la sobrecarga de operadores. Primero defina la clase `integer`:
 
 ``` berry
 class integer
@@ -205,7 +205,7 @@ class integer
 end
 ```
 
-La clase 'entero' sobrecarga los operadores más, multiplicación y simbólicos, y el método 'tostring' hace que la instancia use la función 'imprimir' para generar el resultado. Podemos usar una simple línea de código para probar la función de sobrecarga de operadores de la clase:
+La clase `integer` sobrecarga los operadores más, multiplicación y simbólicos, y el método `tostring` hace que la instancia use la función `print` para generar el resultado. Podemos usar una simple línea de código para probar la función de sobrecarga de operadores de la clase:
 
 ``` berry
 integer(1) + integer(2) * -integer(3) # -5
@@ -256,7 +256,7 @@ Por ejemplo, el patrón común para `init()` es el siguiente:
 def init(<args>)
     # hacer cosas antes de super init
     super(self).init(<args>)
-    #  hacer cosas después de super init
+    # hacer cosas después de super init
 end
 ```
 Tenga en cuenta que las clases siempre contienen métodos `init()` implícitos que no hacen nada, por lo que siempre puede llamar a init desde la superclase incluso si no se declaró ningún método `init()`.
