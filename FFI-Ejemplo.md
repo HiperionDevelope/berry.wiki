@@ -87,7 +87,7 @@ be_pop(vm, 1); /* extraer el entero 100 */
 Las dos primeras líneas de código se utilizan para añadir el entero `100` a la lista, y la tercera línea del entero `100` se extrae para facilitar las operaciones posteriores.
 
 Dado que el tipo `BE_LIST` no se puede usar directamente en Berry, pero lo usa la clase `list`, tenemos que construir la clase `list` para él:
-`` c
+``` c
 be_getglobal(vm, "list");
 be_pushvalue(vm, -2); /* empuja los datos de la lista al principio */
 be_call(vm, 1); /* llama al constructor */
