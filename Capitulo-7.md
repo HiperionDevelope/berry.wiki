@@ -96,7 +96,7 @@ classname(0) # nil
 #### Función `classof`
 **Ejemplo**
 
-```` python
+``` python
 classof(object)
 ```
 
