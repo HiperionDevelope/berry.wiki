@@ -1,5 +1,5 @@
 <!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
-Bienvenido a la wiki de berry!
+Bienvenido a la wiki de Berry!
 
 Paginas:
 
