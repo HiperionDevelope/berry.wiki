@@ -15,7 +15,7 @@ El valor predeterminado de una variable antes de la asignación es `nil`. Este t
 
 #### Tipo entero
 
-El tipo entero (entero) representa un entero con signo, denominado entero. El número de bits del entero representado por este tipo depende de la implementación específica y, por lo general, consta de un entero de 32 bits con signo en una plataforma de 32 bits. Integer es un tipo aritmético y admite todas las operaciones aritméticas. Preste atención al rango de valores de los enteros cuando use este tipo. El rango de valores típico de los enteros con signo de 32 bits está entre −2147483648 y 2147483647.
+El tipo entero (integer) representa un entero con signo, denominado entero. El número de bits del entero representado por este tipo depende de la implementación específica y, por lo general, consta de un entero de 32 bits con signo en una plataforma de 32 bits. Integer es un tipo aritmético y admite todas las operaciones aritméticas. Preste atención al rango de valores de los enteros cuando use este tipo. El rango de valores típico de los enteros con signo de 32 bits está entre −2147483648 y 2147483647.
 
 Cualquier valor se puede convertir a `int` usando la función `int()`; sin embargo `int(nil) == nil`. Si el argumento es una instancia y si contiene un miembro `toint()`, se nos llamará y el valor devuelto se convertirá en `int`.
 
@@ -25,9 +25,9 @@ El tipo real (real), para ser precisos, es un tipo de coma flotante. Los tipos d
 
 Cuando los enteros y los números reales participan en operaciones al mismo tiempo, los enteros generalmente se convierten en números reales.
 
-#### tipo booleano
+#### Tipo booleano
 
-El tipo booleano (booleano) se utiliza para operaciones lógicas. Tiene dos valores `verdadero` y `falso`, que representan los dos valores verdaderos (verdadero y falso) en lógica y álgebra booleana. El tipo booleano se utiliza principalmente para el juicio condicional. Los operandos y los valores devueltos de las expresiones lógicas y las expresiones relacionales son todos de tipo booleano, y las sentencias como `if` y `while` utilizan tipos booleanos como comprobaciones condicionales.
+El tipo booleano (boolean) se utiliza para operaciones lógicas. Tiene dos valores `true` y `false`, que representan los dos valores verdaderos (verdadero y falso) en lógica y álgebra booleana. El tipo booleano se utiliza principalmente para el juicio condicional. Los operandos y los valores devueltos de las expresiones lógicas y las expresiones relacionales son todos de tipo booleano, y las sentencias como `if` y `while` utilizan tipos booleanos como comprobaciones condicionales.
 
 En muchos casos, los valores no booleanos también se pueden usar como tipos booleanos.
 Esto se debe a que el intérprete convertirá implícitamente los parámetros.
@@ -51,7 +51,7 @@ Esta es también la razón por la que las expresiones de verificación condicion
     se utilizará el valor de retorno del método,
     de lo contrario, se convertirá en `verdadero`.
 
-- Todos los demás tipos: convertir a `verdadero`.
+- Todos los demás tipos: converten a `verdadero`.
 
 Cualquier valor se puede convertir a `bool` usando la función `bool()`.
 
@@ -80,13 +80,13 @@ Las clases solo pueden comparar iguales y desiguales, pero no pueden comparar ta
 #### Ejemplos
 
 Una instancia es un objeto materializado generado por una clase, y el proceso de generar una instancia a partir de una clase se llama `Instanciación`.
-En la programación orientada a objetos, "instancia" suele ser sinónimo de "objeto". Sin embargo, para distinguir los objetos que no son de instancia, no usamos el término "objeto" solo, sino que usamos "instancia" u "objeto de instancia". Las instancias de Berry siempre se asignan dinámicamente y deben usarse con un recolector de basura. Además de la asignación de memoria, el proceso de creación de instancias también necesita inicializar la instancia, este proceso lo completa `Constructor`. Además, puedes completar la destrucción del objeto a través de `Destructor` antes de recuperar la memoria del objeto.
+En la programación orientada a objetos, "instancia" suele ser sinónimo de "objeto". Sin embargo, para distinguir los objetos que no son de instancia, no usamos el término "objeto" solo, sino que usamos "instancia" u "objeto de instancia". Las instancias de Berry siempre se asignan dinámicamente y deben usarse con un recolector de basura. Además de la asignación de memoria, el proceso de creación de instancias también necesita inicializar la instancia, este proceso lo completa el `Constructor`. Además, puedes completar la destrucción del objeto a través de `Destructor` antes de recuperar la memoria del objeto.
 
 En la implementación interna, la instancia contendrá una referencia a la clase, y la instancia en sí misma solo almacena variables miembro y no métodos.
 
 ### 2.1.2 Tipo de clase
 
-Algunos de los tipos incorporados son tipos de clase, son `lista`, `mapa` y `rango`. A diferencia de los tipos personalizados, los tipos de clase integrados se pueden construir usando literales, por ejemplo, `[1, 2, 3]` es un literal de tipo `lista`.
+Algunos de los tipos incorporados son tipos de clase, son `list`, `map` y `range`. A diferencia de los tipos personalizados, los tipos de clase integrados se pueden construir usando literales, por ejemplo, `[1, 2, 3]` es un literal de tipo `list`.
 
 #### Lista
 
@@ -171,7 +171,7 @@ Una variable es un espacio de almacenamiento con un nombre, y los datos o la inf
 Los nombres de variables se utilizan para hacer referencia a las variables en el código fuente. En diferentes ámbitos, un nombre de variable puede vincular varias variables independientes, pero las variables no tienen alias. El valor de la variable se puede acceder o cambiar en cualquier momento durante la ejecución del programa.
 Berry es un lenguaje de tipo dinámico, por lo que el tipo de valor de la variable se determina en tiempo de ejecución y la variable puede almacenar cualquier tipo de valor.
 
-### 2.2.1 definir variables
+### 2.2.1 Definir variables
 
 La primera forma de definir una variable es usar una declaración de asignación para asignar un valor a un nuevo nombre de variable:
 
@@ -181,8 +181,7 @@ La primera forma de definir una variable es usar una declaración de asignación
 ’var’ =  expresión
 ```
 
-
-**variable** es el nombre de la variable, y el nombre de la variable es un identificador (consulte la sección identificador).
+**var** es el nombre de la variable, y el nombre de la variable es un identificador (consulte la sección identificador).
 **expresión** es la expresión para inicializar la variable.
 
 ``` berry
@@ -208,7 +207,7 @@ La instrucción `do` en la rutina constituye el alcance interno. Modificamos el 
 ’var’ variable = expresión
 ```
 
-Hay dos formas de usar `var` para definir una variable: la primera es seguir el nombre de la variable **variable** después de la palabra clave `var`, en este caso la variable se inicializará a `nil`, y la otra se escribe en La variable se inicializa al mismo tiempo que se define la variable. En este caso, se requiere una expresión de valor inicial **expresión**. Usar `var` para definir una variable tiene dos posibles resultados: si el alcance actual no define la variable de **variable**, definir e inicializar la variable, de lo contrario, es equivalente a reinicializar la variable.
+Hay dos formas de usar `var` para definir una variable: la primera es seguir el nombre de la variable **variable** después de la palabra clave `var`, en este caso la variable se inicializará a `nil`, y la otra se escribe en la variable y se inicializa al mismo tiempo que se define la variable. En este caso, se requiere una expresión de valor inicial **expresión**. Usar `var` para definir una variable tiene dos posibles resultados: si el alcance actual no define la variable de **variable**, definir e inicializar la variable, de lo contrario, es equivalente a reinicializar la variable.
 Por lo tanto, la variable definida con `var` protegerá a la variable con el mismo nombre en el ámbito externo.
 
 Ahora cambiamos el ejemplo anterior para usar la palabra clave `var` para definir variables:
@@ -221,7 +220,6 @@ do
 end
 print(i) # 0
 ```
-
 
 A partir de la rutina modificada, se puede encontrar que el valor de la variable `i` en el ámbito interno es `1`, y su valor en el ámbito externo es `0`. Esto prueba que después de usar la palabra clave `var`, se define una nueva variable `i` en el ámbito interno y se bloquea la variable con el mismo nombre en el ámbito externo. Una vez que finaliza el ámbito interno, el identificador `i` vuelve a vincularse a la variable `i` en el ámbito externo.
 
@@ -253,7 +251,7 @@ No se puede acceder a un nombre con un ámbito local fuera del ámbito.
 Berry tiene algunos objetos integrados, que están todos en el ámbito global.
 Sin embargo, los objetos integrados y las variables globales definidas en los scripts no están en el mismo ámbito global. Los objetos integrados en realidad pertenecen al **Alcance integrado** (alcance integrado). El alcance es visible globalmente como el alcance global ordinario, pero puede estar cubierto por el alcance global ordinario. Los objetos incorporados incluyen funciones y clases en la biblioteca estándar. Estos objetos incluyen funciones de `impresión`, funciones de `tipo` y clases de `mapa`. A diferencia de otros ámbitos, las variables en el ámbito integrado son de solo lectura, por lo que la "asignación" a las variables en el ámbito integrado en realidad define una variable con el mismo nombre en el ámbito global, que anula los símbolos en el ámbito. alcance incorporado.
 
-#### alcance anidado
+#### Alcance anidado
 
 Ámbito anidado significa que el ámbito contiene otro ámbito. Llamamos al ámbito contenido **Ámbito interno** y al ámbito que contiene el ámbito interno **Ámbito externo**. Se puede acceder al nombre definido en el ámbito externo en todos los ámbitos internos. El ámbito interno también puede volver a vincular el nombre ya definido en el ámbito externo. El ejemplo anterior usando `var` para definir variables describe este escenario.
 
@@ -263,7 +261,7 @@ No existe el concepto de nombres de variables cuando el programa se está ejecut
 
 Las variables definidas en el ámbito global se denominan **Variable global** y tienen **Ciclo de vida estático**. Se puede acceder a dichas variables durante todo el programa en ejecución y no se destruirán. Las variables definidas en el ámbito local se denominan **Variable local** y tienen **Ciclo de vida dinámico**. No se puede acceder a dichas variables después de abandonar el alcance y se destruirán.
 
-Debido a los diferentes ciclos de vida, las variables locales y las variables globales usan diferentes formas de asignar el espacio de almacenamiento. Las variables locales se asignan en una estructura llamada **Pila** (pila), y los objetos asignados en función de la pila se pueden reclamar rápidamente al final del alcance.
+Debido a los diferentes ciclos de vida, las variables locales y las variables globales usan diferentes formas de asignar el espacio de almacenamiento. Las variables locales se asignan en una estructura llamada **Pila** (stack), y los objetos asignados en función de la pila se pueden reclamar rápidamente al final del alcance.
 Las variables globales se asignan en **Tabla global** (tabla global).
 Los objetos de la tabla global no se reciclarán una vez creados y se puede acceder a la tabla desde cualquier parte del programa.
 
