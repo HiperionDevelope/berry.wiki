@@ -42,6 +42,7 @@ syntax_error: stdin:1: estricto: redefinición de 'map' incorporado
 ### Múltiples `var` con el mismo nombre no permitidos en el mismo ámbito
 
 Berry toleraba la declaración múltiple de una variable local con el mismo nombre. Esto ahora se considera como un error (incluso sin modo estricto).
+
 ```
 def f()
   var a
@@ -73,16 +74,18 @@ Los miembros virtuales le permiten agregar de forma dinámica y programática mi
 Esta función está inspirada en `__getattr__()` / `__setattr__()` de Python.
 La motivación proviene de la integración de LVGL a Berry en Tasmota. La integración necesita cientos de constantes en un módulo y miles de métodos asignados a funciones C. La creación estática de atributos y métodos funciona, pero consume una cantidad significativa de espacio de código.
 
-
 Esta característica permite crear dos métodos:
 
-Berry method|Description :---|:--- `member`|`(name:string) -> any`<br> Debería devolver el valor del `name` `setmember`|`(name:string, value:any) especificado -> nil`<br> Debería almacenar el 'valor' en el miembro virtual con el 'nombre' especificado
+|Método Berry|Descripción                                                                                                                        |
+|:----------:|:---------------------------------------------------------------------------------------------------------------------------------:|
+|`member`    |`(name:string) -> any`<br> Debería devolver el valor del `name`                                                                    |
+|`setmember` |`(name:string, value:any) especificado -> nil`<br> Debería almacenar el 'valor' en el miembro virtual con el 'nombre' especificado |
 
-### módulo `undefined`
+### Módulo `undefined`
 
 La función `member()` debe ser capaz de distinguir entre un miembro con un valor `nil` y el miembro que no existe. Para evitar cualquier ambigüedad, la función `member()` puede indicar que el miembro no existe de dos maneras:
 
-- generar una excepción - o `importar undefined` y devolver el módulo `undefined`. Esto se usa como un marcador para que la VM sepa que el atributo no existe, mientras se beneficia de excepciones consistentes.
+- generar una excepción - o `import undefined` y devolver el módulo `undefined`. Esto se usa como un marcador para que la VM sepa que el atributo no existe, mientras se beneficia de excepciones consistentes.
 
 Ejemplo de un objeto dinámico al que puede agregar miembros, pero devolvería un error si el miembro no se agregó previamente.
 
@@ -121,7 +124,7 @@ stack traceback:
 > a.a
 >
 ```
-### llamada implícita de `member()`
+### Llamada implícita de `member()`
 
 Cuando se ejecuta el siguiente código `ab`, Berry VM hace lo siguiente:
 
@@ -130,9 +133,9 @@ Cuando se ejecuta el siguiente código `ab`, Berry VM hace lo siguiente:
  - Comprobar si el objeto `a` tiene un miembro llamado `b`. En caso afirmativo, devuelva su valor, en caso negativo, proceda a continuación
  - Si el objeto `a` es del tipo `clase`, generar una excepción porque los miembros virtuales no funcionan para métodos estáticos (clase)
  - Comprobar si el objeto `a` tiene un miembro llamado `miembro` y es una `función`. En caso afirmativo, llámelo con el parámetro `"b"` como cadena. Si no, genera una excepción
- - Comprobar el valor de retorno. Si es el módulo `indefinido` genera una excepción que indica que el miembro no existe
+ - Comprobar el valor de retorno. Si es el módulo `undefined` genera una excepción que indica que el miembro no existe
 
-### llamada implícita de `setmember()`
+### Llamada implícita de `setmember()`
 
 Cuando se ejecuta el siguiente código `ab = 0` (mutador), Berry VM hace lo siguiente:
 
@@ -146,11 +149,8 @@ Cuando se ejecuta el siguiente código `ab = 0` (mutador), Berry VM hace lo sigu
 ### Manejo de excepciones
 
 Para indicar que un miembro no existe, `member()` devolverá `undefined` después de `import undefined`.
-
 También puede generar una excepción en `member()`, pero tenga en cuenta que Berry podría intentar llamar a métodos como `tostring()` que aterrizarán en su método `member()` si no existen como métodos estáticos.
-
 Para indicar que un miembro no es válido, `setmember()` debe generar una excepción o devolver `undefined`. Devolver cualquier otra cosa como `nil` indica que la asignación fue exitosa.
-
 Tenga en cuenta que puede recibir nombres de miembros que no sean identificadores válidos de Berry. La sintaxis `a.("<->")` llamará a `a.member("<->")` con un nombre de miembro virtual que no es léxicamente válido, es decir, no se puede llamar en código normal, excepto mediante el uso indirecto formas como `introspect` o `member()`.
 
 ### Especificidades para las clases
@@ -160,16 +160,11 @@ El acceso a los miembros del objeto de clase no desencadena miembros virtuales. 
 ### Especificidades de los módulos
 
 Los módulos admiten la lectura de miembros estáticos con `member()`.
-
 Al escribir en un miembro, el comportamiento depende de si el módulo es de escritura (en la memoria) o de solo lectura (en el firmware).
-
 Si se puede escribir en el módulo, los nuevos miembros se agregan directamente al módulo y nunca se llama a `setmember()`.
-
 Si el módulo es de solo lectura, se llama a `setmember()` cada vez que intenta cambiar o crear un miembro. Entonces es su responsabilidad almacenar los valores en un objeto separado como un global.
 
 ### Ejemplo
-
-Ejemplo:
 
 ```python
 class T
@@ -262,14 +257,14 @@ Esta guía lo lleva a través de las diferentes opciones de empaquetado de códi
 
 ### Comportamiento de `import`
 
-Cuando usas `importar<module> [como<name> ]`, suceden los siguientes pasos:
+Cuando se utiliza `import <modulo> [as <nombre> ]`, suceden los siguientes pasos:
 
- - Hay una caché global de todos los módulos ya importados. Si `<module> ` ya fue importado, `import` devuelve el valor en caché ya devuelto por la primera llamada a `import`. No se realizan otras acciones.
- - `import` busca un módulo de nombre `<module> ` en el siguiente orden:
+ - Hay una caché global de todos los módulos ya importados. Si `<modulo> ` ya fue importado, `import` devuelve el valor en caché ya devuelto por la primera llamada a `import`. No se realizan otras acciones.
+ - `import` busca un módulo de nombre `<modulo> ` en el siguiente orden:
   1. en módulos nativos incrustados en el firmware en tiempo de compilación
-  2. en el sistema de archivos, comenzando con el directorio actual, luego iterando en todos los directorios desde `sys.path`: busque el archivo `<name> `, entonces `<name> .bec` (código de bytes compilado), luego `<name> .be`. Si `BE_USE_SHARED_LIB` está habilitado, también busca bibliotecas compartidas como `<name> .así que` o `<name> .dll` aunque esta opción generalmente no está disponible en MCU.
+  2. en el sistema de archivos, comenzando con el directorio actual, luego iterando en todos los directorios desde `sys.path`: busque el archivo `<nombre> `, entonces `<nombre> .bec` (código de bytes compilado), luego `<nombre> .be`. Si `BE_USE_SHARED_LIB` está habilitado, también busca bibliotecas compartidas como `<nombre> .así que` o `<nombre> .dll` aunque esta opción generalmente no está disponible en MCU.
  - Se ejecuta el código cargado. El código debe terminar con una declaración `return`. El objeto devuelto se almacena en la memoria caché global y se pone a disposición de la persona que llama (en el ámbito local o global).
- - Si el objeto devuelto es un `módulo` y si el módulo es un miembro `init`, entonces se toma un paso adicional. La función `<module> .init(m)` se llama pasando como argumento el propio objeto del módulo. El valor devuelto por `init()` reemplaza el valor en el caché global. Tenga en cuenta que `init()` se llama como máximo una vez durante la primera `importación`.
+ - Si el objeto devuelto es un `módulo` y si el módulo es un miembro `init`, entonces se toma un paso adicional. La función `<modulo> .init(m)` se llama pasando como argumento el propio objeto del módulo. El valor devuelto por `init()` reemplaza el valor en el caché global. Tenga en cuenta que `init()` se llama como máximo una vez durante la primera `importación`.
 
 Nota: una función `init(m)` implícita siempre está presente en todos los módulos, incluso si no se declaró ninguno. Esta función implícita no tiene ningún efecto.
 
@@ -280,7 +275,7 @@ Aquí hay un ejemplo simple de un módulo:
 Archivo `demo_module.be`:
 
 ``` berry
-# simple module
+# modulo simple
 # use `import demo_module`
 
 demo_module = module("demo_module")
@@ -302,7 +297,7 @@ Ejemplo de uso:
 <module: demo_module>
 
 > demo_module.say_hello()
-Hello Berry!
+Hola Berry!
 
 > demo_module.foo
 'bar'
@@ -321,11 +316,11 @@ Para ello, utilizamos diferentes trucos. Primero, declaramos la clase para el si
 
 En segundo lugar, declaramos una función `init()` del módulo que crea la clase, crea la instancia y la devuelve.
 
-Según este esquema, `importar<module> ` en realidad devuelve una instancia de una clase oculta.
+Según este esquema, `import <modulo> ` en realidad devuelve una instancia de una clase oculta.
 
 Ejemplo de `demo_monad.be`:
 ``` berry
-# simple monad
+# monada simple
 # use `import demo_monad`
 
 demo_monad = module("demo_monad")
@@ -360,7 +355,7 @@ Ejemplo:
 <instance: my_monad()>     # es una instancia no un modulo
 
 > demo_monad.say_hello()
-Hello Berry!
+Hola Berry!
 
 > demo_monad.i = 42        #  puedes usarlo como cualquier instancia
 > demo_monad.i
@@ -375,7 +370,7 @@ stack traceback:
 
 La solidificación es el proceso de capturar estructuras y códigos Berry compilados (clases, módulos, mapas, listas...) y almacenarlos en el firmware. Reduce drásticamente el uso de la memoria, pero tiene algunas limitaciones.
 
-### módulo `solidify`
+### Módulo `solidify`
 
 La solidificación es manejada por el módulo `solidify`. Este módulo no está compilado por defecto debido a su tamaño (~10kB). Debe compilar con la directiva `#define BE_USE_SOLIDIFY_MODULE 1`.
 
@@ -710,7 +705,7 @@ BE_EXPORT_VARIABLE be_define_const_native_module(demo_module);
 
 ### Limitations of solidification
 
-La solidificación funciona para muchos objetos: `clase`, `módulo`, `funciones` y constantes incrustadas u objetos como `int`, `real`, `cadena`, `lista` y `mapa`.
+La solidificación funciona para muchos objetos: `clase`, `módulo`, `funciones` y constantes incrustadas u objetos como `int`, `real`, `string`, `list` y `map`.
 
 Limitaciones:
 
