@@ -2,12 +2,12 @@
 
 ## 1.1 Introducción
 
-Berry es un lenguaje de secuencias de comandos integrado de tipo dinámico ultraligero.
-El lenguaje admite principalmente programación procedimental, así como programación orientada a objetos y programación funcional. Un objetivo de diseño importante de Berry es poder ejecutarse en dispositivos integrados con muy poca memoria, por lo que el lenguaje es muy optimizado. Sin embargo, Berry sigue siendo un lenguaje de secuencias de comandos rico en funciones.
+Berry es un lenguaje de script integrado de tipo dinámico ultraligero.
+El lenguaje admite principalmente programación procedural, así como programación orientada a objetos y programación funcional. Un objetivo de diseño importante de Berry es poder ejecutarse en dispositivos integrados con muy poca memoria, por lo que el lenguaje está muy optimizado. Sin embargo, Berry sigue siendo un lenguaje de secuencias de comandos rico en funciones.
 
 ## 1.2 Empezar a usar
 
-### Obtener intérprete
+### Obtener el intérprete
 
 Los lectores pueden ir a la página de GitHub del proyecto.<https://github.com/berry-lang/berry> para obtener el código fuente del intérprete de Berry. Los lectores necesitan compilar el intérprete de Berry por sí mismos. El método de compilación específico se puede encontrar en el documento README.md en el directorio raíz del código fuente, que también se puede ver en la página de GitHub del proyecto.
 
@@ -28,7 +28,7 @@ Ahora debería poder encontrar el archivo ejecutable del intérprete en el direc
 
 ### Entorno REPL
 
-REPL (Read Eval Print Loop) generalmente se traduce como un intérprete interactivo, y este artículo también se ha convertido en el modo interactivo del intérprete. Este modo consta de cuatro elementos: **Lectura**, lee el código fuente ingresado por el usuario desde el dispositivo de entrada; **evaluar**, compilar y ejecutar el código fuente ingresado por el usuario; **imprimir**, mostrar el resultado del proceso de evaluación; **ciclo**, realiza un ciclo de las operaciones anteriores.
+REPL (Leer Evaluar Imprimir Bucle) generalmente se traduce como un intérprete interactivo, y este artículo también se ha convertido en el modo interactivo del intérprete. Este modo consta de cuatro elementos: **Lectura**, lee el código fuente ingresado por el usuario desde el dispositivo de entrada; **evaluar**, compilar y ejecutar el código fuente ingresado por el usuario; **imprimir**, mostrar el resultado del proceso de evaluación; **ciclo**, realiza un ciclo de las operaciones anteriores.
 
 Inicie el intérprete directamente (ingrese `berry` en la terminal o en la ventana de comandos sin parámetros, o haga doble clic en berry.exe en Windows) para ingresar al modo REPL y verá la siguiente interfaz:
 
@@ -42,33 +42,32 @@ Las dos primeras líneas de la interfaz muestran la versión, el tiempo de compi
 
 #### Programa Hola Mundo
 
-Tomemos como ejemplo el clásico programa “Hello World”. Introduzca `print('Hello World')` en el REPL y ejecútelo. Los resultados son los siguientes:
+Tomemos como ejemplo el clásico programa “Hola Mundo”. Introduzca `print('Hola Mundo')` en el REPL y ejecútelo. Los resultados son los siguientes:
 
 ``` berry
 Berry 1.0.0 (build in Feb 1 2022, 13:14:04)
 [GCC 8.1.0] on Windows (default)
-> print('Hello World')
-Hello World
+> print('Hola Mundo')
+Hola Mundo
 >
 ```
 
-El intérprete emite el texto “`Hello World`”. Esta línea de código realiza la salida de la cadena `'Hello World'` llamando a la función `print`. En REPL, si el valor de retorno de la expresión no es `nil`, se mostrará el valor de retorno. Por ejemplo, ingresar la expresión `1 + 2` mostrará el resultado del cálculo `3`:
+El intérprete emite el texto “`Hola Mundo`”. Esta línea de código realiza la salida de la cadena `'Hola Mundo'` llamando a la función `print`. En REPL, si el valor de retorno de la expresión no es `nil`, se mostrará el valor de retorno. Por ejemplo, ingresar la expresión `1 + 2` mostrará el resultado del cálculo `3`:
 
 ``` berry
 > 1 + 2
 3
 ```
 
-Por lo tanto, el programa “Hello World” más simple bajo REPL es ingresar directamente la cadena `'Hello World'` y ejecutar:
+Por lo tanto, el programa “Hola Mundo” más simple bajo REPL es ingresar directamente la cadena `'Hola Mundo'` y ejecutar:
 
 ``` berry
-> 'Hello World'
-Hello World
+> 'Hola Mundo'
+Hola Mundo
 ```
-
 #### Más uso de REPL
 
-También puede utilizar el modo interactivo del intérprete de Berry como calculadora científica. Sin embargo, algunas funciones matemáticas no se pueden utilizar directamente. En su lugar, use la declaración `importar matemáticas` para importar la biblioteca matemática y luego use las funciones en la biblioteca matemática. “`math.`” como prefijo, por ejemplo, la función `sin` debe escribirse como `math.sin`:
+También puede utilizar el modo interactivo del intérprete de Berry como calculadora científica. Sin embargo, algunas funciones matemáticas no se pueden utilizar directamente. En su lugar, use la declaración `import math` para importar la biblioteca matemática y luego use las funciones en la biblioteca matemática. “`math.`” como prefijo, por ejemplo, la función `sin` debe escribirse como `math.sin`:
 
 ``` berry
 > import math
@@ -79,10 +78,9 @@ También puede utilizar el modo interactivo del intérprete de Berry como calcul
 > math.sqrt(2)
 1.41421
 ```
-
 ### Archivo de comandos
 
-El archivo de secuencia de comandos de Berry es un archivo que almacena el código de Berry, y un intérprete puede ejecutar el archivo de secuencia de comandos. Normalmente, el archivo de script es un archivo de texto con la extensión ".be". El comando para ejecutar el script usando el intérprete es:
+El archivo de secuencia de comandos de Berry es un archivo que almacena el código de Berry, y un intérprete puede ejecutar el archivo de script. Normalmente, el archivo de script es un archivo de texto con la extensión ".be". El comando para ejecutar el script usando el intérprete es:
 
 ``` bash
 berry script_file
@@ -109,11 +107,11 @@ end
 print('func(10) =', func(10))
 ```
 
-Este código define una función `func` y la llama más tarde. Antes de entender cómo funciona este código, primero presentamos los elementos de sintaxis del lenguaje Berry.
+Este código define una función `func` y la llama más tarde. Antes de entender cómo funciona este código, primero presentaremos los elementos de sintaxis del lenguaje Berry.
 
-En el código anterior, la clasificación específica de los elementos gramaticales es: `def`, `return` y `end` son palabras clave del lenguaje Berry; y “`# un ejemplo de función`” en la primera línea se llama comentario; `print`, `func` y `x` son algunos identificadores, generalmente se usan para representar una variable; `1.5` y `10` estos números se llaman literales numéricos, son equivalentes a los números usados en la vida diaria; `'func(10) ='` Es un literal de cadena, se usan en lugares donde necesitas representar texto; `+` es un operador de suma, aquí el operador de suma se puede usar para sumar la variable `x` y el valor `1.5`.
+En el código anterior, la clasificación específica de los elementos gramaticales es: `def`, `return` y `end` son palabras clave del lenguaje Berry; y “`# una función ejemplo`” en la primera línea se llama comentario; `print`, `func` y `x` son algunos identificadores, generalmente se usan para representar una variable; `1.5` y `10` estos números se llaman literales numéricos, son equivalentes a los números usados en la vida diaria; `'func(10) ='` Es un literal de cadena, se usan en lugares donde necesitas representar texto; `+` es un operador de suma, aquí el operador de suma se puede usar para sumar la variable `x` y el valor `1.5`.
 
-La clasificación anterior se realiza en realidad desde la perspectiva de un analizador léxico. El análisis léxico es el primer paso en el análisis del código fuente de Berry. Para escribir el código fuente correcto, comenzamos con la introducción léxica más básica.
+La clasificación anterior se realiza en realidad desde la perspectiva de un analizador lexicográfico. El análisis lexicográfico es el primer paso en el análisis del código fuente de Berry. Para escribir el código fuente correcto, comenzamos con la introducción lexicográfica más básica.
 
 ### Comentario
 
@@ -132,7 +130,7 @@ Similar al lenguaje C, los comentarios rápidos no admiten el anidamiento. El si
 #- - Algunos comentarios -# ... -#
 ```
 
-### valor literal
+### Valor literal
 
 El valor literal es un valor fijo escrito directamente en el código fuente durante la programación. Los literales de Berry son enteros, números reales, booleanos, cadenas y nil. Por ejemplo, el valor `34` es una denominación entera.
 
@@ -151,7 +149,7 @@ Los literales numéricos se escriben de manera similar a la escritura cotidiana.
 
 #### Valor literal booleano
 
-Los valores booleanos (booleanos) se utilizan para representar verdadero y falso en el estado lógico. Puede utilizar las palabras clave `verdadero` y `falso` para representar literales booleanos.
+Los valores booleanos (booleanos) se utilizan para representar verdadero y falso en el estado lógico. Puede utilizar las palabras clave `true` y `false` para representar literales booleanos.
 
 #### Literal de cadena
 
@@ -172,8 +170,8 @@ Los literales de cadena proporcionan algunas secuencias de escape para represent
 |          `\f`          | Alimentación de formulario. |          `\n`          | Nueva línea           |
 |          `\r`          | Retorno de carro            |          `\t`          | Tabulación Horizontal |
 |          `\v`          | Tabulación Vertical         |          `\\`          | Barra invertida       |
-|          `\’`          | apóstrofe                   |          `\"`          | Comillas dobles       |
-|          `\?`          | signo de interrogación      |          `\0`          | Caracter Null         |
+|          `\’`          | Apóstrofe                   |          `\"`          | Comillas dobles       |
+|          `\?`          | Signo de interrogación      |          `\0`          | Caracter Null         |
 
 <p align="center">Escape character sequence</p>
 
@@ -204,7 +202,7 @@ Nil representa un valor nulo, y su valor literal está representado por la palab
 
 ### identificador
 
-Identificador (identificador) es un nombre definido por el usuario, que comienza con un guión bajo o una letra, y luego consiste en una combinación de varios guiones bajos, letras o números. Al igual que la mayoría de los idiomas, Berry distingue entre mayúsculas y minúsculas, por lo que los identificadores `A` y los identificadores `a` se resolverán en dos identificadores.
+Identificador es un nombre definido por el usuario, que comienza con un guión bajo o una letra, y luego consiste en una combinación de varios guiones bajos, letras o números. Al igual que la mayoría de los lenguajes, Berry distingue entre mayúsculas y minúsculas, por lo que los identificadores `A` y los identificadores `a` se resolverán en dos identificadores.
 
 ``` berry
 a
@@ -227,8 +225,8 @@ false nil var do import as static
 
 El uso específico de palabras clave se presentará en los capítulos correspondientes. Tenga en cuenta que las palabras clave no se pueden utilizar como identificadores. Debido a que Berry distingue entre mayúsculas y minúsculas, `If` puede usarse para identificadores.
 
-[1] Para GNU Readline, el comando de instalación para la serie Debian de distribuciones de Linux es `sudo apt install libreadline-dev`, y el comando de instalación para la serie RedHat de distribuciones de Linux es `yum install readline-devel`, bajo macOS The El comando de instalación es `brew install readline`. Además, es fácil encontrar documentación de GNU Readline y materiales relacionados en los motores de búsqueda.
+[1] Para GNU Readline, el comando de instalación para la serie Debian de distribuciones de Linux es `sudo apt install libreadline-dev`, y el comando de instalación para la serie RedHat de distribuciones de Linux es `yum install readline-devel`, bajo macOS el comando de instalación es `brew install readline`. Además, es fácil encontrar documentación de GNU Readline y materiales relacionados en los motores de búsqueda.
 
-[2] Los comandos deben usarse en la "interfaz de línea de comandos" después de completar el trabajo de preparación. El entorno de la línea de comandos en los sistemas Windows suele ser una ventana del símbolo del sistema (CMD), mientras que el entorno de la línea de comandos en los sistemas similares a Unix suele llamarse "Terminal" (Terminal). Esto no es muy preciso, pero no se ampliará aquí.
+[2] Los comandos deben usarse en la "interfaz de línea de comandos" después de completar el trabajo de preparación. El entorno de la línea de comandos en los sistemas Windows suele ser una ventana del símbolo del sistema (CMD), mientras que el entorno de la línea de comandos en los sistemas similares a Unix suele llamarse "Terminal". Esto no es muy preciso, pero no se ampliará aquí.
 
 [3] En Windows, puede hacer doble clic directamente para ejecutar el archivo ejecutable. En Linux o macOS, use la terminal para ejecutarlo. También puede ejecutar el intérprete en la ventana del símbolo del sistema de Windows. Consulte el archivo README.md para un uso específico.
