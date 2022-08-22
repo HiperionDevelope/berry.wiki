@@ -20,7 +20,7 @@ La declaración de definición de función usa la palabra clave `def` como el co
 
 ``` ebnf
 ’def’ name ´(´ argumentos ´)´
-  block
+  bloque
 ´end’
 ```
 
@@ -45,20 +45,19 @@ Una función como atributo de clase se llama método. Esta parte del contenido s
 
 #### Función anónima
 
-A diferencia de las funciones con nombre, **función anónima** no tiene nombre y su expresión de definición tiene la forma:
+A diferencia de las funciones con nombre, la **función anónima** no tiene nombre y su expresión de definición tiene la forma:
 
 <div class="algorithm">
 
 ``` ebnf
 ´def’ ´(´ argumentos ´)´
-  block
+  bloque
 ´end’
 ```
 
 </div>
 
-
-Se puede ver que, en comparación con las funciones con nombre, no hay un nombre de función en la definición de funciones anónimas **nombre**. La definición de una función anónima es esencialmente una expresión, que se denomina **Función literal**. Para usar funciones anónimas, podemos vincular el valor literal de la función a una variable:
+Se puede ver que, en comparación con las funciones con nombre, no hay un **nombre** de función en la definición de funciones anónimas. La definición de una función anónima es esencialmente una expresión, que se denomina **Función literal**. Para usar funciones anónimas, podemos vincular el valor literal de la función a una variable:
 
 ``` berry
 add = def (a, b)
@@ -82,22 +81,22 @@ Llamamos a la función llamada (la función `add` en el ejemplo) como **Función
 La función finalizará su ejecución cuando encuentre la instrucción `return` y pase el valor de retorno a la función que llama. El intérprete destruirá el entorno de la función llamada después de que regrese la función llamada, luego restaurará el entorno de la función que llama y continuará ejecutando la función que llama. El valor de retorno de la función también es el resultado de la expresión de la llamada a la función. El siguiente ejemplo define una función `cuadrado` y vincula esta función a una variable `f`, y luego llama a la función `cuadrado` a través de la variable `f`. Este uso es similar a los punteros de función en lenguaje C.
 
 ``` berry
-def square(n)
+def cuadrado(n)
     return n * n
 end
-f = square
+f = cuadrado
 print(f(5)) # 25
 ```
 
 Cabe señalar que el objeto de la función solo está vinculado a estas variables (consulte la sección <a href="#section::assign_operator" data-reference-type="ref" data-reference="section::assign_operator">[sección::assign_operator]</a> ) y no se puede modificar, por lo que reasignar la variable correspondiente al nombre de la función no hará que la función se pierda:
 
 ``` berry
-f = square
-square = nil
+f = cuadrado
+cuadrado = nil
 print(f(5)) # 25
 ```
 
-Se puede ver que la función todavía se puede llamar normalmente después de reasignar `square`. Solo después de que el objeto de función ya no esté vinculado a ninguna variable, se perderá y el sistema reciclará los recursos ocupados por este tipo de objeto de función.
+Se puede ver que la función todavía se puede llamar normalmente después de reasignar `cuadrado`. Solo después de que el objeto de función ya no esté vinculado a ninguna variable, se perderá y el sistema reciclará los recursos ocupados por este tipo de objeto de función.
 
 #### Desviar llamada
 
@@ -129,7 +128,7 @@ def fact(n)
 end
 ```
 
-Tome el factorial de 5 como ejemplo, el proceso de calcular manualmente el factorial de 5 es: ¡5! = 5 × 4 × 3 × 2 × 1 = 120 El resultado de llamar a la función `hecho` también es 120:
+Tome el factorial de 5 como ejemplo, el proceso de calcular manualmente el factorial de 5 es: ¡5! = 5 × 4 × 3 × 2 × 1 = 120 El resultado de llamar a la función `fact` también es 120:
 
 ``` berry
 print(fact(5)) # 120
@@ -139,7 +138,7 @@ Para garantizar que la profundidad de la llamada recursiva sea limitada (un nive
 La fórmula factorial anterior no se aplica a parámetros no enteros.
 Ejecutar una expresión como `fact(5.1)` provocará un error de desbordamiento de pila debido a la imposibilidad de finalizar la recursividad.
 
-Existe otra situación `Recurrencia indirecta`, es decir, la función no es llamada por sí misma sino por otra función (directa o indirectamente) llamada por ella. La recursividad indirecta generalmente requiere el uso de técnicas de llamada de función hacia adelante. Tome las funciones `is_odd` y `is_even` para calcular números pares e impares como ejemplos:
+Existe otra situación, la `Recurrencia indirecta`, es decir, la función no es llamada por sí misma sino por otra función (directa o indirectamente) llamada por ella. La recursividad indirecta generalmente requiere el uso de técnicas de llamada de función hacia adelante. Tome las funciones `is_odd` y `is_even` para calcular números pares e impares como ejemplos:
 
 ``` berry
 var is_odd
@@ -202,7 +201,7 @@ Se puede ver que el valor de la variable `l` ha cambiado después de llamar a la
 Puede definir una función para tomar cualquier número arbitrario de argumentos e iterarlos.
 Por ejemplo, `print()` toma cualquier cantidad de argumentos e imprime cada uno de ellos separados por espacios. Debe definir el último argumento como una captura de todos los argumentos usando `*` antes de su nombre.
 
-Todos los argumentos que siguen a los argumentos formales se agrupan en tiempo de ejecución en una instancia de `lista`.
+Todos los argumentos que siguen a los argumentos formales se agrupan en tiempo de ejecución en una instancia de `list`.
 Si no se capturan argumentos, la lista está vacía.
 
 Ejemplo:
@@ -263,7 +262,7 @@ A diferencia de los bloques directamente anidados, cada vez que se llama a una f
 
 ```
 ´return’
-´return’ expression
+´return’ expresión
 ```
 
 </div>
@@ -282,7 +281,7 @@ end
 
 En este ejemplo, la declaración `x = 1` después de la declaración `return` no se ejecutará, por lo que es redundante. Si se evita este tipo de código redundante, la instrucción `return` suele ir seguida de palabras clave como `end`, `else` o `elif`. En este caso, incluso si se usa una declaración `return` por separado, no hay necesidad de preocuparse por la ambigüedad.
 
-## cierre (closure)
+## Cierre (closure)
 
 ### Conceptos básicos
 
@@ -352,11 +351,11 @@ Si varios cierres vinculan la misma variable libre, todos los cierres siempre co
 def func(i) # La función externa
     return [# Devuelve la lista de cierre
         def () # El cierre #1
-            print("closure 1 log:", i)
+            print("cierre 1 log:", i)
             i = i + 1
         end,
         def () # El cierre #2
-            print("closure 2 log:", i)
+            print("cierre 2 log:", i)
             i = i + 1
         end
     ]
@@ -366,8 +365,8 @@ La función `func` en este ejemplo devuelve dos cierres a través de una lista, 
 
 ``` berry
 f = func(0)
-f[0]() # closure 1 log: 0
-f[1]() # closure 2 log: 1
+f[0]() # cierre 1 log: 0
+f[1]() # cierre 2 log: 1
 ```
 
 Como puede ver, actualizamos la variable libre `i` cuando llamamos al cierre `f[0]`, y este cambio afectó el resultado de llamar al cierre `f[1]`. Esto se debe a que si varios cierres utilizan una variable libre, solo hay una copia de la variable libre y todos los cierres tienen una referencia a la entidad de variable libre. Por lo tanto, cualquier modificación a la variable libre es visible para todos los cierres que usan la variable libre.
@@ -385,7 +384,7 @@ def func()
 end
 ```
 
-En este ejemplo, cambiamos el valor de la variable `i` (que es la variable libre del cierre `foo`) de `0` a `1` antes de que regrese la función externa `func`, luego llamamos al cierre después El valor de la variable libre `i` cuando el paquete `foo` también es `1`:
+En este ejemplo, cambiamos el valor de la variable `i` (que es la variable libre del cierre `foo`) de `0` a `1` antes de que regrese la función externa `func`, luego llamamos al cierre, después el valor de la variable libre `i` cuando el paquete `foo` también es `1`:
 
 ``` berry
 func()() # 1
