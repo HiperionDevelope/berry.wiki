@@ -128,23 +128,23 @@ stack traceback:
 
 Cuando se ejecuta el siguiente código `ab`, Berry VM hace lo siguiente:
 
- - Obtenga el objeto llamado `a` (local o global), genere una excepción si no existe
- - Comprobar si el objeto `a` es de tipo `módulo`, `instancia` o `clase`. Generar una excepción de lo contrario
- - Comprobar si el objeto `a` tiene un miembro llamado `b`. En caso afirmativo, devuelva su valor, en caso negativo, proceda a continuación
- - Si el objeto `a` es del tipo `clase`, generar una excepción porque los miembros virtuales no funcionan para métodos estáticos (clase)
- - Comprobar si el objeto `a` tiene un miembro llamado `miembro` y es una `función`. En caso afirmativo, llámelo con el parámetro `"b"` como cadena. Si no, genera una excepción
- - Comprobar el valor de retorno. Si es el módulo `undefined` genera una excepción que indica que el miembro no existe
+ - Obtiene el objeto llamado `a` (local o global), genera una excepción si no existe
+ - Comprueba si el objeto `a` es de tipo `módulo`, `instancia` o `clase`. Genera una excepción de lo contrario
+ - Comprueba si el objeto `a` tiene un miembro llamado `b`. En caso afirmativo, devuelve su valor, en caso negativo, procede a continuación
+ - Si el objeto `a` es del tipo `clase`, genera una excepción porque los miembros virtuales no funcionan para métodos estáticos (clase)
+ - Comprueba si el objeto `a` tiene un miembro llamado `miembro` y es una `función`. En caso afirmativo, lo llama con el parámetro `"b"` como cadena. Si no, genera una excepción
+ - Comprueba el valor de retorno. Si es el módulo `undefined` genera una excepción que indica que el miembro no existe
 
 ### Llamada implícita de `setmember()`
 
 Cuando se ejecuta el siguiente código `ab = 0` (mutador), Berry VM hace lo siguiente:
 
- - Obtenga el objeto llamado `a` (local o global), genere una excepción si no existe
- - Comprobar si el objeto `a` es de tipo `módulo`, `instancia` o `clase`. Generar una excepción de lo contrario
-   - Si `a` es del tipo `clase`, comprueba si existe el miembro `b`. En caso afirmativo, cambie su valor. Si no, genera una excepción. (los miembros virtuales no funcionan para clases o métodos estáticos)
-   - Si `a` es del tipo `instancia`, compruebe si existe el miembro `b`. En caso afirmativo, cambie su valor. Si no, proceda a continuación
-     - Comprueba si `a` tiene un miembro llamado `setmember`. Si es así, llámalo, si no, genera una excepción.
-   - Si `a` es de tipo `módulo`. Si el módulo no es de solo lectura, cree o cambie el valor (`setmember` nunca se llama para un módulo de escritura). Si el módulo es de solo lectura, entonces se llama a `setmember` si existe.
+ - Obtiene el objeto llamado `a` (local o global), genera una excepción si no existe
+ - Comprueba si el objeto `a` es de tipo `módulo`, `instancia` o `clase`. Genera una excepción de lo contrario
+   - Si `a` es del tipo `clase`, comprueba si existe el miembro `b`. En caso afirmativo, cambia su valor. Si no, genera una excepción. (los miembros virtuales no funcionan para clases o métodos estáticos)
+   - Si `a` es del tipo `instancia`, comprueba si existe el miembro `b`. En caso afirmativo, cambia su valor. Si no, procede a continuación
+     - Comprueba si `a` tiene un miembro llamado `setmember`. Si es así, lo llama, si no, genera una excepción.
+   - Si `a` es de tipo `módulo`. Si el módulo no es de solo lectura, crea o cambia el valor (`setmember` nunca se llama para un módulo de escritura). Si el módulo es de solo lectura, entonces se llama a `setmember` si existe.
 
 ### Manejo de excepciones
 
