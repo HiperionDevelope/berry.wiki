@@ -7,7 +7,8 @@ Hay algunas funciones y clases que se pueden usar directamente en la biblioteca 
 
 ### 7.1.1 Función integrada
 
-#### función `imprimir` **Ejemplo**
+#### Función `imprimir`
+**Ejemplo**
 
 ``` python
 print(...)
@@ -24,7 +25,7 @@ print([1, 2, '3']) # [1, 2, '3']
 print(print) # <function: 0x561092293780>
 ```
 
-#### función `input`
+#### Función `input`
 **Ejemplo**
 
 ``` python
@@ -128,7 +129,7 @@ str(list) #'list'
 str([0, 1, 2]) #'[0, 1, 2]'
 ```
 
-##### función `number`
+##### Función `number`
 
 ``` python
 number(value)
@@ -168,7 +169,7 @@ int('0x10) # 16 - hex literal are valid
 int(list) # nil
 `````
 
-##### función `real`
+##### Función `real`
 
 ``` python
 real(value)
@@ -256,7 +257,7 @@ size([1,2]) # 2
 size({"a":1}) # 1
 ```
 
-##### función `super`
+##### Función `super`
 
 ``` python
 super(object)
@@ -299,7 +300,7 @@ assert(false,'mensaje de aserción del usuario.') # mensaje de aserción.
 assert(true) # pasa
 ```
 
-##### función `compile`
+##### Función `compile`
 
 ``` python
 compile(cadena)
@@ -875,7 +876,7 @@ c._buffer()  # <ptr: 0x600000c24270>
 
 JSON es un formato ligero de intercambio de datos. Es un subconjunto de JavaScript. Utiliza un formato de texto que es completamente independiente del lenguaje de programación para representar datos. Berry proporciona un módulo JSON para proporcionar soporte para datos JSON. El módulo JSON solo contiene dos funciones, "cargar" y "volcar", que se utilizan para analizar cadenas JSON y multiplicar objetos Berry y serializar un objeto Berry en texto JSON.
 
-#### función `load`
+#### Función `load`
 
 ``` python
 load(text)
