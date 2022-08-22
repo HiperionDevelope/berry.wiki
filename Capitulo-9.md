@@ -806,7 +806,15 @@ Empuje la cadena formateada en la pila virtual. El parámetro `formato` es una c
 
 <div id="tab::format_specifier">
 
-| ** <span class="sans-serif">especificador</span> ** | **Descripción** | | |:-----------------------------------------------------------:|: -------------------------------------------------- ------------------------|:----| | `d` | Formato como entero con signo decimal (los números positivos no generan signo) | | | `f` | Número de punto flotante de precisión simple o doble con formato decimal | | | `g` | Número de punto flotante de precisión simple o doble con formato exponencial | | | `s` | Formatear como cadena | | | `c` | Formatear como un solo carácter | | | `p` | Formatear como dirección de puntero | | | `%` | Escapado como carácter `%` (sin parámetro) | |
+| ** <span class="sans-serif">especificador</span> ** | **Descripción**                                                                |
+|:---------------------------------------------------:|:------------- ----------------------------------------------------------------:|
+| `d`                                                 | Formato como entero con signo decimal (los números positivos no generan signo) |
+| `f`                                                 | Número de punto flotante de precisión simple o doble con formato decimal       |
+| `g`                                                 | Número de punto flotante de precisión simple o doble con formato exponencial   |
+| `s`                                                 | Formatear como cadena                                                          |
+| `c`                                                 | Formatear como un solo carácter                                                |
+| `p`                                                 | Formatear como dirección de puntero                                            |
+| `%`                                                 | Escapado como carácter `%` (sin parámetro)                                     |
 
 Descripción del parámetro de la etiqueta `formato`
 
@@ -931,7 +939,6 @@ En cualquier caso, la función FFI `be_pushstring` debe usarse directamente para
 De forma predeterminada, todas las cadenas utilizadas se referencian en una tabla hash global `m_const_string_table`. Sin embargo, algunos proyectos pueden tener muchas variantes de compilación para las que no se necesitan algunos conjuntos de cadenas.
 Si todas las constantes de cadena se almacenan en todas las variantes, esto crea una pérdida de tamaño de flash. Por esta razón, algunas cadenas pueden declararse como cadenas "débiles" en el sentido de tener una referencia "débil". En tal caso, la constante de cadena se declara en código C, pero no se incluye en el objeto de mapa global. Esto significa que el enlazador puede optar por no incluir las constantes de cadena si ningún código hace referencia a ellas. La desventaja es que si crea dinámicamente un objeto de cadena con el mismo valor, se crea un nuevo objeto en la memoria (mientras que no lo haría para una constante de cadena normal).
 Para indicar cadenas débiles, use el modificador `strings: débil` (ver más abajo).
-
 
 ### Construir objeto en tiempo de compilación
 
