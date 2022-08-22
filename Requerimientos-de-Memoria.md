@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 ### RAM requerida
 
 - extrema: 4 KB
