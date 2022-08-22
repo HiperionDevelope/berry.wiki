@@ -806,15 +806,15 @@ Empuje la cadena formateada en la pila virtual. El parámetro `formato` es una c
 
 <div id="tab::format_specifier">
 
-| ** especificador** | **Descripción**                                                                |
-|:------------------:|:------------- ----------------------------------------------------------------:|
-| `d`                | Formato como entero con signo decimal (los números positivos no generan signo) |
-| `f`                | Número de punto flotante de precisión simple o doble con formato decimal       |
-| `g`                | Número de punto flotante de precisión simple o doble con formato exponencial   |
-| `s`                | Formatear como cadena                                                          |
-| `c`                | Formatear como un solo carácter                                                |
-| `p`                | Formatear como dirección de puntero                                            |
-| `%`                | Escapado como carácter `%` (sin parámetro)                                     |
+| ** especificador** | **Descripción**                                                                |     |
+|:------------------:|:-------------------------------------------------------------------------------|:----|
+| `d`                | Formato como entero con signo decimal (los números positivos no generan signo) |     |
+| `f`                | Número de punto flotante de precisión simple o doble con formato decimal       |     |
+| `g`                | Número de punto flotante de precisión simple o doble con formato exponencial   |     |
+| `s`                | Formatear como cadena                                                          |     |
+| `c`                | Formatear como un solo carácter                                                |     |
+| `p`                | Formatear como dirección de puntero                                            |     |
+| `%`                | Escapado como carácter `%` (sin parámetro)                                     |     |
 
 Descripción del parámetro de la etiqueta `formato`
 
