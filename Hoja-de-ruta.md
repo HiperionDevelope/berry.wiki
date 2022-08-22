@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # Hoja de ruta
 
 ## POR HACER
