@@ -1,4 +1,4 @@
-<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . .hiperion @ gmail . com) -->
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # 3. Expresiones
 
 ## 3.1 Conceptos básicos
