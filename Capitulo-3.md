@@ -103,12 +103,12 @@ Los seis operadores relacionales soportados por Berry se dan en la Tabla <a href
 
 | **Operador** |  **Descripción**  |   **Ejemplo**  |
 |:------------:|:-----------------:|:--------------:|
-| `<`          | Menos que         | `expr < expr`  |
+| `<`          | Menor que         | `expr < expr`  |
 | `<=`         | Menor o igual que | `expr <= expr` |
-| `==`         | igual             | `expr == expr` |
-| `!=`         | no es igual a     | `expr != expr` |
-| `>=`         | mayor o igual a   | `expr >= expr` |
-| `>`          | más que el        | `-expr`        |
+| `==`         | Igual             | `expr == expr` |
+| `!=`         | No es igual a     | `expr != expr` |
+| `>=`         | Mayor o igual a   | `expr >= expr` |
+| `>`          | Mayor qu e        | `-expr`        |
 
 Operador relacional
 
@@ -129,7 +129,7 @@ Las instancias pueden sobrecargar a los operadores como métodos. Si el operador
 
 Entre los operadores relacionales, los operadores `==` y `!=` tienen requisitos más relajados que `<`, `<=`, `>` y `>=`, que solo permiten comparaciones entre los mismos tipos. En el desarrollo de un programa real, el juicio de igualdad o desigualdad suele ser más simple que el juicio de tamaño. Es posible que algunos objetos de operación no puedan juzgar el tamaño, pero solo pueden juzgar la igualdad o desigualdad. Este es el caso del tipo booleano.
 
-### operadores logicos
+### Operadores logicos
 
 Los operadores lógicos se dividen en tres tipos: AND lógico, OR lógico y NOT lógico. Como se muestra en la Tabla <a href="#tab::logic_operator" data-reference-type="ref" data-reference="tab::logic_operator">1.4</a> .
 
@@ -165,10 +165,10 @@ La operación de bits se refiere a la operación de bits binarios directamente e
 
 | **Operador** |                          |   **Ejemplo**  |
 |:------------:|:-------------------------|:--------------:|
-| `~`          | Voltear poco             | `~expr`        |
+| `~`          | Negar                    | `~expr`        |
 | `&`          | Bit a bit y              | `expr & expr`  |
 | `\|`         | Bit a bit o              | `expr\| expr`  |
-| `^`          | Exclusivo bit a bit o    | `expr^expr`    |
+| `^`          | O exclusivo bit a bit    | `expr^expr`    |
 | `<<`         | Desplazar a la izquierda | `expr << expr` |
 | `>>`         | Desplazar a la derecha   | `expr >> expr` |
 
@@ -208,7 +208,7 @@ El operador de asignación solo aparece en la expresión de asignación y el ope
 
 El operador de asignación simple `=` se puede utilizar para la asignación de variables.
 Si la variable de operando de la izquierda no está definida, se definirá la variable. El operador de asignación se utiliza para vincular el valor del operando derecho con el operando izquierdo. Este proceso también se llama "asignación".
-Por lo tanto, el operando izquierdo no puede ser una constante, ni puede ser ningún objeto que no se pueda escribir. Estas son algunas expresiones legales de cesión:
+Por lo tanto, el operando izquierdo no puede ser una constante, ni puede ser ningún objeto que no se pueda escribir. Estas son algunas expresiones legales de asignación:
 
 ``` berry
 a = 45 b ='string' c = 0
@@ -234,7 +234,7 @@ Los operadores de asignación compuestos son operadores que combinan operadores 
 | `+=`         | Asignación de adición                       |
 | `-=`         | Asignación de resta                         |
 | `*=`         | Asignación de multiplicación                |
-| `/=`         | Trabajo preliminar                          |
+| `/=`         | Asignación de división                      |
 | `%=`         | Asignación de resto                         |
 | `&=`         | Asignación AND bit a bit                    |
 | `\|=`        | Asignación OR bit a bit                     |
@@ -288,10 +288,10 @@ _**cond**_ es la expresión utilizada para juzgar la condición. El proceso de e
 _**expr1**_ y _**expr2**_ pueden tener diferentes tipos, por lo que lo siguiente es correcto:
 
 ``` berry
-result = scope <6?'bad': scope
+result = scope <6?'malo': scope
 ```
 
-Esta expresión primero determina si `alcance` es menor que `6`, si lo es, devuelve `malo`, de lo contrario, devuelve el valor de `alcance`.
+Esta expresión primero determina si `scope` es menor que `6`, si lo es, devuelve `malo`, de lo contrario, devuelve el valor de `scope`.
 Independientemente de la condición de la expresión condicional, solo se ejecutará uno de _**expr1**_ o _**expr2**_, similar a la característica de cortocircuito de las operaciones lógicas AND y lógicas OR.
 
 #### Operadores de condiciones anidadas
@@ -299,7 +299,7 @@ Independientemente de la condición de la expresión condicional, solo se ejecut
 Un operador condicional se puede anidar en otro operador condicional, es decir, la expresión condicional se puede usar como _**cond**_ o _**expr**_ de otra expresión condicional. Por ejemplo, use expresiones condicionales para dividir puntajes en tres niveles: excelente, bueno y malo:
 
 ``` berry
-result = scope >= 9?'excellent': scope >= 6?'good':'bad'
+result = scope >= 9?'excelente': scope >= 6?'bueno':'malo'
 ```
 
 La primera condición comprueba si la puntuación no es inferior a `9` puntos. Si es así, ejecute la rama después de `?` y devuelva `'excelente'`; de lo contrario, ejecute la rama después de `:`, que también es una expresión condicional. La condición comprueba si la puntuación no es inferior a `6`, si lo es, devuelve `'bueno'`, de lo contrario, devuelve `'malo'`.
