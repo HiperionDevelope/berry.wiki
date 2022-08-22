@@ -170,7 +170,7 @@ Si el módulo es de solo lectura, se llama a `setmember()` cada vez que intenta 
 
 Ejemplo:
 
-````python
+```python
 class T
     var a
     def init()
