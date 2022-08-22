@@ -1334,7 +1334,11 @@ dump(ts)
 
 La marca de tiempo de entrada `ts` se convierte en un `mapa` de tiempo, y la correspondencia clave-valor se muestra en la siguiente tabla:
 
-| **clave** | **valor** | **clave** | **valor** | **clave** | **valor** | |:-----------:|:----------------:|:---------:|:--- ----------:|:-------:|:--------------:| | `'año'` | Año (desde 1900) | `'mes'` | Mes (1-12) | `'día'` | Día (1-31) | | `'hora'` | Hora (0-23) | `'min'` | Puntos (0-59) | `'seg'` | Segundos (0-59) | | `'día laborable'` | Semana (1-7) | | | | |
+| **clave**            | **valor**        | **clave** | **valor**     | **clave** | **valor**       |
+|:--------------------:|:----------------:|:---------:|:-------------:|:---------:|:---------------:|
+| `'año'`              | Año (desde 1900) | `'mes'`   | Mes (1-12)    | `'día'`   | Día (1-31)      |
+| `'hora'`             | Hora (0-23)      | `'min'`   | Puntos (0-59) | `'seg'`   | Segundos (0-59) |
+| `'día de la semana'` | Semana (1-7)     |           |               |           |                 |
 
 `time.dump` La relación clave-valor del valor de retorno de la función
 
@@ -1408,9 +1412,28 @@ string.format(fmt[, args])
 ```
 Devuelve una cadena formateada. El patrón que comienza con '%' en la plantilla de formato fmt será reemplazado por el valor de [args]: %[flags][fieldwidth][.precision]type
 
-Tipo | Descripción ---|--- %d | Entero decimal %o | Entero octal %x |Entero hexadecimal en minúsculas %X |Entero hexadecimal en mayúsculas %x | Entero octal en minúsculas %X | Entero octal en mayúsculas %f | Punto flotante en la forma [-]nnnn.nnnn %e %E | Punto flotante en exp. forma [-]n.nnnn e [+\|-]nnn, mayúsculas si %E %g %G | Punto flotante como %f si −4 < exp. ≤ precision, sino como %e; mayúsculas si %G %c | Carácter que tiene el código pasado como entero %s | Cadena sin ceros incrustados %q | Cadena entre comillas dobles, con caracteres especiales escapados %% | El carácter '%' (escapado)
+|Tipo   | Descripción                                                                    |
+|-------|--------------------------------------------------------------------------------|
+| %d    | Entero decimal                                                                 |
+| %o    | Entero octal                                                                   |
+| %x    | Entero hexadecimal en minúsculas                                               |
+| %X    | Entero hexadecimal en mayúsculas                                               |
+| %x    | Entero octal en minúsculas                                                     |
+| %X    | Entero octal en mayúsculas                                                     |
+| %f    | Punto flotante en la forma [-]nnnn.nnnn                                        |
+| %e %E | Punto flotante en exp. forma [-]n.nnnn e [+\|-]nnn, mayúsculas si %E           |
+| %g %G | Punto flotante como %f si −4 < exp. ≤ precision, sino como %e; mayúsculas si %G|
+| %c    | Carácter que tiene el código pasado como entero                                |
+| %s    | Cadena sin ceros incrustados                                                   |
+| %q    | Cadena entre comillas dobles, con caracteres especiales escapados              |
+| %%    | El carácter '%' (escapado)                                                     |
 
-Tipo | Descripción ---|--- \- | Justificación a la izquierda, el valor predeterminado es justificación a la derecha \+ | antepone el signo (se aplica a los números) (espacio) | Antepone signo si es negativo, de lo contrario espacio \# | Agrega "0x" antes de %x, fuerza el punto decimal; para %e, %f, deja ceros finales para %g
+|Tipo       | Descripción                                                                              |
+|-----------|------------------------------------------------------------------------------------------|
+| \-        | Justificación a la izquierda, el valor predeterminado es justificación a la derecha      |
+| \+        | antepone el signo (se aplica a los números)                                              |
+| (espacio) | Antepone signo si es negativo, de lo contrario espacio                                   |
+| \#        | Agrega "0x" antes de %x, fuerza el punto decimal; para %e, %f, deja ceros finales para %g|
 
 Ancho de campo y precisión | Descripción ---|--- n | Pone al menos n caracteres, rellena con espacios en blanco 0n | Pone al menos n caracteres, teclado izquierdo con ceros .n | Use al menos n dígitos para números enteros, redondee a n decimales para punto flotante o no más de n caracteres. para cuerdas
 
