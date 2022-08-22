@@ -36,8 +36,8 @@ Berry usa una pila virtual y funciones nativas escritas en C para pasar valores.
 
 La pila virtual utilizada por Berry se muestra en la figura anterior.
 
-La pila virtual crece de izquierda a derecha. Cuando el código Berry llama a una función nativa, obtendrá una pila inicial. La posición del primer valor de la pila se llama **base**, y la última posición se llama **superior**, la función nativa Solo el valor desde la parte inferior de la pila hasta la posición anterior a la parte superior de la pila puede ser accesible. La posición de la parte inferior de la pila es fija, mientras que la posición de la parte superior de la pila se puede mover y la parte superior de la pila siempre está vacía.
-El motivo de esta propiedad es que después de insertar el nuevo valor en la pila virtual, la posición original de la parte superior de la pila se escribirá El nuevo valor, el puntero superior de la pila avanzará a la siguiente posición; por el contrario, si se extrae el valor en la parte superior de la pila virtual, el puntero superior de la pila disminuirá 1. En este momento, aunque la posición del puntero superior de la pila es objetivamente Valor, este valor no es válido y se puede borrar en cualquier momento, por lo que la posición del puntero en la parte superior de la pila aún está vacía.
+La pila virtual crece de izquierda a derecha. Cuando el código Berry llama a una función nativa, obtendrá una pila inicial. La posición del primer valor de la pila se llama **base**, y la última posición se llama **superior** (top), en la función nativa solo el valor desde la parte inferior de la pila hasta la posición anterior a la parte superior de la pila puede ser accesible. La posición de la parte inferior de la pila es fija, mientras que la posición de la parte superior de la pila se puede mover y la parte superior de la pila siempre está vacía.
+El motivo de esta propiedad es que después de insertar el nuevo valor en la pila virtual, en la posición original de la parte superior de la pila se escribirá el nuevo valor, el puntero superior de la pila avanzará a la siguiente posición; por el contrario, si se extrae el valor en la parte superior de la pila virtual, el puntero superior de la pila disminuirá de 1. En este momento, aunque la posición del puntero superior de la pila es objetivamente un valor, este no es válido y se puede borrar en cualquier momento, por lo que la posición del puntero en la parte superior de la pila aún está vacía.
 Cuando la pila virtual está vacía, el puntero inferior `base` es igual al puntero superior `top`. La pila virtual no sigue estrictamente las reglas de funcionamiento de la pila: además de empujar y sacar, también se puede acceder a la pila virtual por índice, e incluso insertar o eliminar valores en cualquier posición. Hay dos formas de indexar elementos en la pila: una se basa en la parte inferior de la pila **Índice absoluto**, el valor del índice absoluto es un número entero positivo a partir de 1; el otro se basa en la parte superior de la pila **Índice relativo**, el valor del índice relativo es un número entero negativo a partir de − 1. Tome la Figura anterior como ejemplo, el valor de índice 1, 2…8 es un índice absoluto, y el índice absoluto de un elemento es la distancia desde el elemento hasta el final de la pila. El valor de índice − 1, − 2… − 8 es un índice relativo, y el valor de índice relativo de un elemento es el número negativo de la distancia desde el elemento hasta la parte superior de la pila. Si un valor de índice _index_ es válido, entonces el elemento al que se refiere debe estar entre la parte inferior de la pila y la parte superior de la pila, lo que significa que la expresión
 
 Se cumple `1 ≤ abs(*index*) ≤ *top* − *base* + 1`.
@@ -390,21 +390,21 @@ int be_absindex(bvm *vm, int index);
 
 El parámetro `vm` es el puntero de la instancia de la máquina virtual y el parámetro `index` es el valor del índice de entrada. Si `index` es positivo, el valor de retorno de `be_absindex` es el valor de `index`. Si `index` es negativo, el valor de retorno de textttbe_absindex es el valor de índice absoluto correspondiente a `index`. Cuando `index` es un valor negativo (índice relativo), su posición de índice no puede ser inferior a la parte inferior de la pila.
 
-Esta función crea un nuevo valor de `lista`, y su prototipo de función es:
+Esta función crea un nuevo valor de `list`, y su prototipo de función es:
 
 ``` c
 void be_newlist(bvm *vm);
 ```
 
-El parámetro `vm` es el puntero de la instancia de la máquina virtual. Después de llamar con éxito a esta función, el nuevo valor de `lista` se colocará en la parte superior de la pila. El valor `list` es una representación interna de una lista, que no debe confundirse con una instancia de la clase `list`.
+El parámetro `vm` es el puntero de la instancia de la máquina virtual. Después de llamar con éxito a esta función, el nuevo valor de `list` se colocará en la parte superior de la pila. El valor `list` es una representación interna de una lista, que no debe confundirse con una instancia de la clase `list`.
 
-Esta función crea un nuevo valor `mapa`, y su prototipo de función es:
+Esta función crea un nuevo valor `map`, y su prototipo de función es:
 
 ``` c
 void be_newmap(bvm *vm);
 ```
 
-El parámetro `vm` es el puntero de la instancia de la máquina virtual. Después de llamar con éxito a esta función, el nuevo valor del `mapa` se colocará en la parte superior de la pila. El valor `mapa` es una representación interna de una lista, que no debe confundirse con una instancia de la clase `mapa`.
+El parámetro `vm` es el puntero de la instancia de la máquina virtual. Después de llamar con éxito a esta función, el nuevo valor del `map` se colocará en la parte superior de la pila. El valor `map` es una representación interna de una lista, que no debe confundirse con una instancia de la clase `map`.
 
 Esta función empuja la variable global con el nombre especificado a la pila. Su prototipo de función es:
 
@@ -412,7 +412,7 @@ Esta función empuja la variable global con el nombre especificado a la pila. Su
 void be_getglobal(bvm *vm, const char *name);
 ```
 
-El parámetro `vm` es el puntero de la instancia de la máquina virtual y el parámetro `name` es el nombre de la variable global. Después de llamar a esta función, la variable global llamada `nombre` se colocará en la parte superior de la pila virtual.
+El parámetro `vm` es el puntero de la instancia de la máquina virtual y el parámetro `name` es el nombre de la variable global. Después de llamar a esta función, la variable global llamada `name` se colocará en la parte superior de la pila virtual.
 
 Esta función se utiliza para establecer el valor de la variable miembro de la clase de objeto de instancia. El prototipo de función es:
 
@@ -430,13 +430,13 @@ void be_getmember(bvm *vm, int index, const char *k);
 
 El parámetro `vm` es el puntero de la instancia de la máquina virtual, el parámetro `index` es el índice del objeto de la instancia y el parámetro `k` es el nombre del miembro. Esta función coloca el valor del miembro de la instancia de posición de índice `k` en la parte superior de la pila virtual.
 
-Esta función se utiliza para obtener el valor de `lista` o `mapa`. El prototipo de función es:
+Esta función se utiliza para obtener el valor de `list` o `map`. El prototipo de función es:
 
 ``` c
 void be_getindex(bvm *vm, int index);
 ```
 
-El parámetro `vm` es el puntero de la instancia de la máquina virtual, y el parámetro `index` es el índice del objeto a operar. Esta función se usa para obtener un elemento del contenedor `mapa` o `lista` (valores internos, no instancias de las clases `mapa` o `lista`), y el índice del elemento se almacena en la parte superior de la pila ( índice relativo es − 1). Después de llamar a esta función, el valor obtenido del contenedor se colocará en la parte superior de la pila. Si no hay ningún subíndice señalado por el contenedor, el valor de `nil` se colocará en la parte superior de la pila. Por ejemplo, si el elemento con el índice 1 en la pila virtual es una `lista` y queremos extraer el elemento con el índice 0, entonces podemos usar el siguiente código:
+El parámetro `vm` es el puntero de la instancia de la máquina virtual, y el parámetro `index` es el índice del objeto a operar. Esta función se usa para obtener un elemento del contenedor `map` o `list` (valores internos, no instancias de las clases `map` o `list`), y el índice del elemento se almacena en la parte superior de la pila ( índice relativo es − 1). Después de llamar a esta función, el valor obtenido del contenedor se colocará en la parte superior de la pila. Si no hay ningún subíndice señalado por el contenedor, el valor de `nil` se colocará en la parte superior de la pila. Por ejemplo, si el elemento con el índice 1 en la pila virtual es una `list` y queremos extraer el elemento con el índice 0, entonces podemos usar el siguiente código:
 
 ``` c
 be_pushint(vm, 0); //  Inserte el valor de índice 0 en la pila virtual
@@ -445,14 +445,14 @@ be_getindex(vm, 1); //  Obtener un elemento del contenedor de lista
 
 Primero colocamos el valor entero `0` en la pila, y este valor se usará como índice para obtener el elemento del contenedor `list`. La segunda línea de código implementa para obtener elementos del contenedor `list`. El valor de índice del contenedor `list` en el ejemplo es 1 en la pila virtual. El elemento recuperado se almacena en la parte superior de la pila y podemos usar el índice relativo − 1 para acceder a él.
 
-Esta función se utiliza para establecer un valor en `lista` o `mapa`. El prototipo de función es:
+Esta función se utiliza para establecer un valor en `list` o `map`. El prototipo de función es:
 
 ``` c
 void be_setindex(bvm *vm, int index);
 ```
 
 El parámetro `vm` es el puntero de la instancia de la máquina virtual, y el parámetro `index` es el subíndice del objeto a operar.
-Esta función se utiliza para escribir un elemento del contenedor `mapa` o `lista`. El índice del valor que se va a escribir en la pila virtual es −1, y el índice del subíndice de la posición de escritura en la pila virtual es −2. Si el elemento con el subíndice especificado no existe en el contenedor, la operación de escritura fallará.
+Esta función se utiliza para escribir un elemento del contenedor `map` o `list`. El índice del valor que se va a escribir en la pila virtual es −1, y el índice del subíndice de la posición de escritura en la pila virtual es −2. Si el elemento con el subíndice especificado no existe en el contenedor, la operación de escritura fallará.
 
 Suponiendo que la posición con el índice `1` en la pila virtual tiene un valor de `map`, y tiene un elemento con un subíndice de `"prueba"`, un ejemplo de configuración del elemento en el subíndice de `"prueba" ` a `100` es:
 
@@ -462,7 +462,7 @@ be_pushint(vm, 100); // Empuje el valor 100
 be_setindex(vm, 1); // Establecer el par clave-valor a map["test"] = 100
 ```
 
-Primero debemos empujar el subíndice y el valor que se escribirá en la pila en orden. Para `mapa`, es un par clave-valor. En el ejemplo, las dos primeras líneas de código completan estas tareas. La tercera línea llama a la función `be_setindex` para escribir el valor en el objeto `map`.
+Primero debemos empujar el subíndice y el valor que se escribirá en la pila en orden. Para `map`, es un par clave-valor. En el ejemplo, las dos primeras líneas de código completan estas tareas. La tercera línea llama a la función `be_setindex` para escribir el valor en el objeto `map`.
 
 Esta función se utiliza para leer un valor ascendente del cierre nativo. El prototipo de función es:
 
@@ -564,7 +564,6 @@ El parámetro `vm` es el puntero de la instancia de la máquina virtual; `index`
 
 Pop el objeto en la parte superior de la pila de referencia. Esta función eliminará un valor de la pila.
 
-
 ``` c
 int be_refpop(bvm *vm);
 ```
@@ -579,7 +578,7 @@ int list_traversal(bvm *vm)
         be_return(vm);
     }
     be_refpush(vm, 1);
-    // Traversing the container, may call list_traversal recursively.
+    // Atravesando el contenedor, puede llamar a list_traversal recursivamente.
     be_refpop(vm);
     be_return(vm);
 }
@@ -725,43 +724,43 @@ El parámetro `vm` es el puntero de la instancia de la máquina virtual, y `inde
 bint be_toint(bvm *vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo entero. Esta función no comprueba la corrección del tipo. Si el valor es una instancia, se llama al método `toint()` si existe.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo entero. Esta función no comprueba la corrección del tipo. Si el valor es una instancia, se llama al método `toint()` si existe.
 
 ``` c
 breal be_toreal(bvm *vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo de número de punto flotante. Esta función no comprueba la exactitud del tipo.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo de número de punto flotante. Esta función no comprueba la exactitud del tipo.
 
 ``` c
 bint be_toindex(bvm *vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo entero. Esta función no comprueba la corrección del tipo. A diferencia de `be_toint`, el tipo de valor de retorno de `be_toindex` es `int`, mientras que el valor de retorno del primero es `bint`.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo entero. Esta función no comprueba la corrección del tipo. A diferencia de `be_toint`, el tipo de valor de retorno de `be_toindex` es `int`, mientras que el valor de retorno del primero es `bint`.
 
 ``` c
 bbool be_tobool(bvm *vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo booleano. Si el valor indexado no es de tipo booleano, se convertirá de acuerdo con las reglas de la sección type_bool, y el proceso de conversión no hará que cambie el valor indexado. Si el valor es una instancia, se llama al método `tobool()` si existe.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo booleano. Si el valor indexado no es de tipo booleano, se convertirá de acuerdo con las reglas de la sección type_bool, y el proceso de conversión no hará que cambie el valor indexado. Si el valor es una instancia, se llama al método `tobool()` si existe.
 
 ``` c
 const char* be_tostring(bvm *vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo de cadena. Si el valor indexado no es un tipo de cadena, el valor indexado se convertirá en una cadena y el proceso de conversión reemplazará el valor en la posición indexada en la pila virtual con la cadena convertida. La cadena devuelta por esta función siempre termina con los caracteres `'\0'`. Si el valor es una instancia, se llama al método `tostring()` si existe.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo de cadena. Si el valor indexado no es un tipo de cadena, el valor indexado se convertirá en una cadena y el proceso de conversión reemplazará el valor en la posición indexada en la pila virtual con la cadena convertida. La cadena devuelta por esta función siempre termina con los caracteres `'\0'`. Si el valor es una instancia, se llama al método `tostring()` si existe.
 
 ``` c
 void* be_tocomptr(bvm* vm, int index);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un tipo de puntero general. Esta función no comprueba la exactitud del tipo.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un tipo de puntero general. Esta función no comprueba la exactitud del tipo.
 
 ``` c
 const void* be_tobytes(bvm *vm, int index, size_t *len);
 ```
 
-Obtenga el valor de la posición de índice de `index` de la pila virtual y devuélvalo como un búfer de bytes. Se devuelve el puntero del búfer y el tamaño se almacena en `*len` (a menos que `len` sea NULL). Esta función funciona solo para instancias de la clase `bytes`, o devuelve `NULL`.
+Obtiene el valor de la posición de índice de `index` de la pila virtual y devuelve como un búfer de bytes. Se devuelve el puntero del búfer y el tamaño se almacena en `*len` (a menos que `len` sea NULL). Esta función funciona solo para instancias de la clase `bytes`, o devuelve `NULL`.
 
 ``` c
 void be_pushnil(bvm *vm);
@@ -909,7 +908,7 @@ tools/coc/coc -o generate default src -c default/berry_conf.h
 
 El significado de este comando es: la ruta de salida es *generate*, y la ruta de origen es *src* y *default*.
 
-#### ruta de salida
+#### Ruta de salida
 
 Estrictamente hablando, la carpeta *generar* utilizada como ruta de salida no se puede colocar en ningún lado, debe almacenarse en un directorio principal que contenga la ruta. La ruta de inclusión se refiere a la ruta donde se buscará el archivo de encabezado en el proyecto. Tomando el código fuente del intérprete estándar como ejemplo, la ruta de inclusión es *src* y *default*. Por lo tanto, en el proyecto de intérprete estándar, la carpeta *generar* se almacena en el directorio raíz del código fuente del intérprete (el directorio principal de *src* y *default*).
 
@@ -939,7 +938,7 @@ En cualquier caso, la función FFI `be_pushstring` debe usarse directamente para
 
 De forma predeterminada, todas las cadenas utilizadas se referencian en una tabla hash global `m_const_string_table`. Sin embargo, algunos proyectos pueden tener muchas variantes de compilación para las que no se necesitan algunos conjuntos de cadenas.
 Si todas las constantes de cadena se almacenan en todas las variantes, esto crea una pérdida de tamaño de flash. Por esta razón, algunas cadenas pueden declararse como cadenas "débiles" en el sentido de tener una referencia "débil". En tal caso, la constante de cadena se declara en código C, pero no se incluye en el objeto de mapa global. Esto significa que el enlazador puede optar por no incluir las constantes de cadena si ningún código hace referencia a ellas. La desventaja es que si crea dinámicamente un objeto de cadena con el mismo valor, se crea un nuevo objeto en la memoria (mientras que no lo haría para una constante de cadena normal).
-Para indicar cadenas débiles, use el modificador `strings: débil` (ver más abajo).
+Para indicar cadenas débiles, use el modificador `strings: weak` (ver más abajo).
 
 ### Construir objeto en tiempo de compilación
 
@@ -960,7 +959,7 @@ type object_name (attributes) {
 ```
 
 `type` es el tipo de objeto constante, puede ser `map`, `class`, `module` o `vartab`. `object_name` es el nombre de la variable del objeto constante en lenguaje C. `attributes` es la lista de atributos de los objetos constantes. Un atributo se compone de nombre de atributo y valor de atributo.
-El nombre del atributo y el valor del atributo están separados por punto y coma, y varios atributos están separados por comas. Por ejemplo, la lista de atributos `alcance: global, nombre: mapa` significa que el atributo `alcance` de un objeto constante es `global`, y el atributo `nombre` es `mapa`.
+El nombre del atributo y el valor del atributo están separados por punto y coma, y varios atributos están separados por comas. Por ejemplo, la lista de atributos `scope: global, name: map` significa que el atributo `alcance` de un objeto constante es `global`, y el atributo `nombre` es `mapa`.
 También `strings: débil` indica generar constantes de cadena débiles para los nombres de los campos de miembros o cualquier constante de cadena.
 `member_fields` es la lista de dominios miembros de objetos constantes. Un miembro se compone de nombre y valor, separados por comas. Cada línea puede declarar un miembro y varios miembros deben declararse en varias líneas.
 
@@ -1006,9 +1005,9 @@ El valor de un miembro puede ser de los siguientes tipos:
     correspondiente al miembro. `m_init` y `m_tostring` en el
     ejemplo son dos funciones nativas.
 
-- `cierre (símbolo)`: Declare funciones o métodos miembro de bytecode precompilados
+- `closure (símbolo)`: Declare funciones o métodos miembro de bytecode precompilados
     de objetos constantes. El símbolo se compilará en una función nativa.
-    value (`be_const_closure`), `symbol` es el nombre de la función solidificada.
+    value (`be_const_closure`), `símbolo` es el nombre de la función solidificada.
     Ver `módulo solidificar` para saber cómo solidificar objetos.
 
 - `nil()`: este símbolo se compilará en un valor nulo
@@ -1025,12 +1024,12 @@ El valor de un miembro puede ser de los siguientes tipos:
     objeto (`be_const_comptr`), el valor del puntero es
     `valor` y se puede utilizar para pasar la dirección de una estructura global de C.
 
-- `clase (símbolo)`: este símbolo se compilará en un objeto de clase
-    (`be_const_class`). `symbol` es un puntero a este tipo de objeto,
+- `class (símbolo)`: este símbolo se compilará en un objeto de clase
+    (`be_const_class`). `símbolo` es un puntero a este tipo de objeto,
     y el puntero debe apuntar a un objeto de tipo constante.
 
-- `módulo (símbolo)`: este símbolo se compilará en un objeto de módulo
-    (`be_const_module`). `symbol` es un puntero al objeto del módulo, y
+- `module (símbolo)`: este símbolo se compilará en un objeto de módulo
+    (`be_const_module`). `símbolo` es un puntero al objeto del módulo, y
     el puntero debe apuntar a un objeto de módulo constante.
 
 - `ctype_func(símbolo)`: Este símbolo se compilará en una función nativa
@@ -1044,7 +1043,7 @@ Después de procesarlo con la herramienta **coc**, cada bloque de declaración d
 
 #### Construir mapa en tiempo de compilación
 
-Los mapas construidos en tiempo de compilación también son objetos `mapa` constantes. Por lo general, no se declaran directamente mediante bloques de declaración de objetos, sino que se declaran en otras estructuras de construcción en tiempo de compilación. Al construir el `mapa` constante, la información del tipo de objeto constante debe ser `mapa`, que admite un atributo `alcance`. Cuando el valor del atributo 'alcance' es 'local', el objeto constante es 'estático', el atributo Cuando es 'global', es 'externo', y el valor de este atributo es 'local' por defecto. Los `member_fields` del objeto `map` constante admiten especificaciones comunes de nombre de miembro/valor de miembro, y los valores de miembro solo se almacenan como datos sin una interpretación especial. El siguiente es un ejemplo del uso del bloque de declaración de objetos para declarar directamente un objeto `mapa` constante:
+Los mapas construidos en tiempo de compilación también son objetos `map` constantes. Por lo general, no se declaran directamente mediante bloques de declaración de objetos, sino que se declaran en otras estructuras de construcción en tiempo de compilación. Al construir el `map` constante, la información del tipo de objeto constante debe ser `map`, que admite un atributo `scope`. Cuando el valor del atributo 'scope' es 'local', el objeto constante es 'estático', el atributo Cuando es 'global', es 'externo', y el valor de este atributo es 'local' por defecto. Los `member_fields` del objeto `map` constante admiten especificaciones comunes de nombre de miembro/valor de miembro, y los valores de miembro solo se almacenan como datos sin una interpretación especial. El siguiente es un ejemplo del uso del bloque de declaración de objetos para declarar directamente un objeto `map` constante:
 
     map map_name (scope: local/global) {
         init, func(m_init)
@@ -1052,7 +1051,7 @@ Los mapas construidos en tiempo de compilación también son objetos `mapa` cons
 
 #### Clase de construcción en tiempo de compilación
 
-Para construir una clase en tiempo de compilación, use el bloque de declaración de objetos para declarar, y la información de tipo del objeto es `clase`. Las propiedades declaradas de este objeto son `alcance` y `nombre`. `scope` El alcance de la variable C del objeto de declaración de atributos, cuando el valor es `local` (predeterminado), el alcance es `static`, cuando es `global`, el alcance es `extern`; `name` El valor del atributo es ese nombre de clase, la clase anónima puede omitir este parámetro. Dado que la lista de atributos de una clase solo almacena métodos e índices de variables miembro, los `member_fields` de la clase construida en tiempo de compilación solo pueden usar los valores `var` y `func()`. Un bloque de declaración de clase de construcción simple en tiempo de compilación es:
+Para construir una clase en tiempo de compilación, use el bloque de declaración de objetos para declarar, y la información de tipo del objeto es `clase`. Las propiedades declaradas de este objeto son `scope` y `name`. `scope` El alcance de la variable C del objeto de declaración de atributos, cuando el valor es `local` (predeterminado), el alcance es `static`, cuando es `global`, el alcance es `extern`; `name` El valor del atributo es ese nombre de clase, la clase anónima puede omitir este parámetro. Dado que la lista de atributos de una clase solo almacena métodos e índices de variables miembro, los `member_fields` de la clase construida en tiempo de compilación solo pueden usar los valores `var` y `func()`. Un bloque de declaración de clase de construcción simple en tiempo de compilación es:
 
     class be_class_map (scope: global, name: map) {
         .data, var
@@ -1062,7 +1061,7 @@ Para construir una clase en tiempo de compilación, use el bloque de declaració
 
 #### Módulo de construcción en tiempo de compilación
 
-La información de tipo del bloque de declaración del bloque de construcción en tiempo de compilación es `módulo`.
+La información de tipo del bloque de declaración del bloque de construcción en tiempo de compilación es `module`.
 
 ``` c
 module math (scope: global) {
