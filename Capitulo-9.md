@@ -186,7 +186,7 @@ Las variables o parámetros de este tipo deben inicializarse con un nombre de fu
 
 Este tipo se usa cuando se registran funciones nativas en lotes o se construyen clases nativas. Se define como:
 
-```` c
+``` c
 typedef struct {
     const char *name; // The name of the function or object
     bntvfunc function; // The function pointer
