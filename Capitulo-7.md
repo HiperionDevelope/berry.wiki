@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # 7. Bibliotecas y Módulos
 
 ## 7.1 Biblioteca básica
