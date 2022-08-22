@@ -119,7 +119,7 @@ stack traceback:
 > a.a = nil
 > a.a
 >
-
+```
 ### llamada implícita de `member()`
 
 Cuando se ejecuta el siguiente código `ab`, Berry VM hace lo siguiente:
