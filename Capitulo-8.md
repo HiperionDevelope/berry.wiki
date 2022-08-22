@@ -1,3 +1,4 @@
+<!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # 8. Características avanzadas
 
 ## 8.1 Modo `estricto`
