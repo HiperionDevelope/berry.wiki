@@ -5,9 +5,9 @@
 
 Berry permite total libertad del desarrollador. Pero después de un poco de experiencia en la codificación con Berry, encontrará que hay errores comunes que son difíciles de encontrar y que el compilador podría ayudarlo a detectar. El modo `estricto` realiza verificaciones adicionales **en tiempo de compilación** sobre algunos errores comunes.
 
-Este modo está habilitado con `importación estricta` o cuando se ejecuta Berry con la opción `-s`: `berry -s`
+Este modo está habilitado con `import strict` o cuando se ejecuta Berry con la opción `-s`: `berry -s`
 
-### Obligatorio `var` para variables locales
+### `var` obligatorio para variables locales
 
 Este es el error más común, una variable asignada sin `var` es global si ya existe una variable global o local en caso contrario. El modo estricto rechaza la asignación si no hay un global con el mismo nombre.
 
@@ -55,7 +55,7 @@ syntax_error: stdin:3: redefinición de 'a'
 
 En Berry puedes declarar variables locales con el mismo nombre en el ámbito interno. La variable en el ámbito interno oculta la variable del ámbito externo durante la duración del ámbito.
 
-La única excepción son las variables que comienzan con el punto '.' puede enmascarar desde el alcance externo. Este es el caso de la variable local oculta `.it` cuando se incrustan múltiples `for`.
+La única excepción son las variables que comienzan con el punto '.' que se pueden enmascarar desde el alcance externo. Este es el caso de la variable local oculta `.it` cuando se incrustan múltiples `for`.
 
 ```
 def f()
@@ -78,8 +78,8 @@ Esta característica permite crear dos métodos:
 
 |Método Berry|Descripción                                                                                                                        |
 |:----------:|:---------------------------------------------------------------------------------------------------------------------------------:|
-|`member`    |`(name:string) -> any`<br> Debería devolver el valor del `name`                                                                    |
-|`setmember` |`(name:string, value:any) especificado -> nil`<br> Debería almacenar el 'valor' en el miembro virtual con el 'nombre' especificado |
+|`member`    |`(nombre:cadena) -> any`<br> Debería devolver el valor del `nombre`                                                                    |
+|`setmember` |`(nombre:cadena, valor:any) especificado -> nil`<br> Debería almacenar el 'valor' en el miembro virtual con el 'nombre' especificado |
 
 ### Módulo `undefined`
 
@@ -95,12 +95,12 @@ class dyn
     def init()
         self._attr = {}
     end
-    def setmember(name, value)
-        self._attr[name] = value
+    def setmember(nombre, valor)
+        self._attr[nombre] = valor
     end
-    def member(name)
-        if self._attr.contains(name)
-            return self._attr[name]
+    def member(nombre)
+        if self._attr.contains(nombre)
+            return self._attr[nombre]
         else
             import undefined
             return undefined
@@ -126,13 +126,13 @@ stack traceback:
 ```
 ### Llamada implícita de `member()`
 
-Cuando se ejecuta el siguiente código `ab`, Berry VM hace lo siguiente:
+Cuando se ejecuta el siguiente código `a.b`, Berry VM hace lo siguiente:
 
  - Obtiene el objeto llamado `a` (local o global), genera una excepción si no existe
  - Comprueba si el objeto `a` es de tipo `módulo`, `instancia` o `clase`. Genera una excepción de lo contrario
  - Comprueba si el objeto `a` tiene un miembro llamado `b`. En caso afirmativo, devuelve su valor, en caso negativo, procede a continuación
  - Si el objeto `a` es del tipo `clase`, genera una excepción porque los miembros virtuales no funcionan para métodos estáticos (clase)
- - Comprueba si el objeto `a` tiene un miembro llamado `miembro` y es una `función`. En caso afirmativo, lo llama con el parámetro `"b"` como cadena. Si no, genera una excepción
+ - Comprueba si el objeto `a` tiene un miembro llamado `member` y es una `función`. En caso afirmativo, lo llama con el parámetro `"b"` como cadena. Si no, genera una excepción
  - Comprueba el valor de retorno. Si es el módulo `undefined` genera una excepción que indica que el miembro no existe
 
 ### Llamada implícita de `setmember()`
@@ -173,12 +173,12 @@ class T
         self.a = 'a'
     end
 
-    def member(name)
-        return "member "+name
+    def member(nombre)
+        return "miembro "+nombre
     end
 
-    def setmember(name, value)
-        print("Set '"+name+"': "+str(value))
+    def setmember(nombre, valor)
+        print("Almacenar '"+nombre+"': "+str(valor))
     end
 end
 t=T()
@@ -190,11 +190,11 @@ Ahora intentémoslo:
 > t.a
 'a'
 > t.b
-'member b'
+'miembro b'
 > t.foo
-'member foo'
+'miembro foo'
 > t.bar = 2
-Set 'bar': 2
+Almacenar 'bar': 2
 ```
 
 Esto también funciona para los módulos:
@@ -202,20 +202,21 @@ Esto también funciona para los módulos:
 ``` berry
 m = module()
 m.a = 1
-m.member = def (name)
-    return "member "+name
+m.member = def (nombre)
+    return "miembro "+nombre
 end
-m.setmember(name, value)
-    print("Set '"+name+"': "+str(value))
+m.setmember(nombre, valor)
+    print("Almacenar '"+nombre+"': "+str(valor))
 end
 ```
 
-Intentando:
+Intentemoslo:
+
 ```
 > m.a
 1
 > m.b
-'member b'
+'miembro b'
 > m.c = 3   # la asignación es válida por lo que no se llama a `setmember()
 > m.c
 3
@@ -253,7 +254,7 @@ stack traceback:
 
 ## 8.3 Cómo empaquetar un módulo
 
-Esta guía lo lleva a través de las diferentes opciones de empaquetado de código para su reutilización utilizando la directiva de "importación" de Berry.
+Esta guía lo lleva a través de las diferentes opciones de empaquetado de código para su reutilización utilizando la directiva de "import" de Berry.
 
 ### Comportamiento de `import`
 
@@ -262,9 +263,9 @@ Cuando se utiliza `import <modulo> [as <nombre> ]`, suceden los siguientes pasos
  - Hay una caché global de todos los módulos ya importados. Si `<modulo> ` ya fue importado, `import` devuelve el valor en caché ya devuelto por la primera llamada a `import`. No se realizan otras acciones.
  - `import` busca un módulo de nombre `<modulo> ` en el siguiente orden:
   1. en módulos nativos incrustados en el firmware en tiempo de compilación
-  2. en el sistema de archivos, comenzando con el directorio actual, luego iterando en todos los directorios desde `sys.path`: busque el archivo `<nombre> `, entonces `<nombre> .bec` (código de bytes compilado), luego `<nombre> .be`. Si `BE_USE_SHARED_LIB` está habilitado, también busca bibliotecas compartidas como `<nombre> .así que` o `<nombre> .dll` aunque esta opción generalmente no está disponible en MCU.
+  2. en el sistema de archivos, comenzando con el directorio actual, luego iterando en todos los directorios desde `sys.path`: busque el archivo `<nombre> `, entonces `<nombre>.bec` (código de bytes compilado), luego `<nombre>.be`. Si `BE_USE_SHARED_LIB` está habilitado, también busca bibliotecas compartidas como `<nombre>.so que` o `<nombre>.dll` aunque esta opción generalmente no está disponible en MCU.
  - Se ejecuta el código cargado. El código debe terminar con una declaración `return`. El objeto devuelto se almacena en la memoria caché global y se pone a disposición de la persona que llama (en el ámbito local o global).
- - Si el objeto devuelto es un `módulo` y si el módulo es un miembro `init`, entonces se toma un paso adicional. La función `<modulo> .init(m)` se llama pasando como argumento el propio objeto del módulo. El valor devuelto por `init()` reemplaza el valor en el caché global. Tenga en cuenta que `init()` se llama como máximo una vez durante la primera `importación`.
+ - Si el objeto devuelto es un `módulo` y si el módulo posee un miembro `init`, entonces se toma un paso adicional. La función `<modulo>.init(m)` se llama pasando como argumento el propio objeto del módulo. El valor devuelto por `init()` reemplaza el valor en el caché global. Tenga en cuenta que `init()` se llama como máximo una vez durante la primera `importación`.
 
 Nota: una función `init(m)` implícita siempre está presente en todos los módulos, incluso si no se declaró ninguno. Esta función implícita no tiene ningún efecto.
 
@@ -272,37 +273,37 @@ Nota: una función `init(m)` implícita siempre está presente en todos los mód
 
 Aquí hay un ejemplo simple de un módulo:
 
-Archivo `demo_module.be`:
+Archivo `demo_modulo.be`:
 
 ``` berry
 # modulo simple
-# use `import demo_module`
+# use `import demo_modulo`
 
 demo_module = module("demo_module")
 
-demo_module.foo = "bar"
+demo_modulo.foo = "bar"
 
-demo_module.say_hello = def ()
+demo_modulo.decir_hola = def ()
     print("Hola Berry!")
 end
 
-return demo_module      # devuelve el módulo como salida de import
+return demo_modulo      # devuelve el módulo como salida de import
 ```
 
 Ejemplo de uso:
 ``` berry
-> import demo_module
+> import demo_modulo
 
-> demo_module
-<module: demo_module>
+> demo_modulo
+<module: demo_modulo>
 
-> demo_module.say_hello()
+> demo_module.decir_hola()
 Hola Berry!
 
-> demo_module.foo
+> demo_modulo.foo
 'bar'
-> demo_module.foo = "baz"   # el módulo se puede escribir, aunque esto es muy desaconsejado
-> demo_module.foo
+> demo_modulo.foo = "baz"   # el módulo se puede escribir, aunque esto es muy desaconsejado
+> demo_modulo.foo
 'baz'
 ```
 
@@ -319,6 +320,7 @@ En segundo lugar, declaramos una función `init()` del módulo que crea la clase
 Según este esquema, `import <modulo> ` en realidad devuelve una instancia de una clase oculta.
 
 Ejemplo de `demo_monad.be`:
+
 ``` berry
 # monada simple
 # use `import demo_monad`
@@ -361,7 +363,8 @@ Hola Berry!
 > demo_monad.i
 42
 
-> demo_monad.j = 0         # hay una fuerte verificación de miembros en comparación con los módulosAttribute_error: la clase 'my_monad' no puede asignarse al atributo 'j'
+> demo_monad.j = 0         # hay una fuerte verificación de miembros en comparación con los módulos 
+Attribute_error: la clase 'my_monad' no puede asignarse al atributo 'j'
 stack traceback:
 	stdin:1: en función `main`
 ```
@@ -424,7 +427,6 @@ be_local_closure(f,   /* name */
 Para compilar utilizando cadenas débiles (es decir, cadenas que el enlazador puede eliminar si el objeto no está incluido en el ejecutable de destino), use `solidify.dump(f, true)`:
 
 ``` c
-
 /********************************************************************
 ** Solidified function: f
 ********************************************************************/
@@ -501,7 +503,6 @@ be_local_closure(demo_init,   /* name */
 );
 /*******************************************************************/
 
-
 /********************************************************************
 ** Solidified function: say_hello
 ********************************************************************/
@@ -529,7 +530,6 @@ be_local_closure(demo_say_hello,   /* name */
   )
 );
 /*******************************************************************/
-
 
 /********************************************************************
 ** Solidified class: demo
@@ -604,7 +604,6 @@ be_local_closure(demo_sub_init,   /* name */
 );
 /*******************************************************************/
 
-
 /********************************************************************
 ** Solidified class: demo_sub
 ********************************************************************/
@@ -673,7 +672,6 @@ be_local_closure(demo_module_say_hello,   /* name */
 );
 /*******************************************************************/
 
-
 /********************************************************************
 ** Solidified module: demo_module
 ********************************************************************/
@@ -703,13 +701,13 @@ BE_EXPORT_VARIABLE be_define_const_native_module(demo_module);
 /********************************************************************/
 ```
 
-### Limitations of solidification
+### limitaciones de la solidificación
 
 La solidificación funciona para muchos objetos: `clase`, `módulo`, `funciones` y constantes incrustadas u objetos como `int`, `real`, `string`, `list` y `map`.
 
 Limitaciones:
 
- - Las mejoras no son compatibles. No puede solidificar un cierre que captura upvals del alcance externo
+ - Los upvals no son compatibles. No puede solidificar un cierre que captura upvals del alcance externo
  - La captura de variables globales requiere compilar con la opción `-g` "globales con nombre" (habilitada de forma predeterminada en Tasmota)
  - Las constantes de cadena están limitadas a 255 bytes, cadenas largas (más de 255 caracteres no son compatibles, porque nadie nunca los necesitó)
  - Los objetos solidificados son de solo lectura, esto tiene algunas consecuencias en las clases. Puede solidificar una clase con sus miembros estáticos cuando se crea, pero no puede solidificar una función que crea una clase derivada de otra clase o con miembros estáticos. La razón principal es que la configuración de la superclase o la asignación de miembros estáticos se implementa mediante el código mutante en la nueva clase, que no puede funcionar en una clase no mutante de solo lectura.
