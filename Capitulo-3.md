@@ -8,7 +8,7 @@ Este resultado se llama el valor de la expresión. El operando puede ser un valo
 
 ### Operadores y expresiones
 
-Berry proporciona algunos operadores unarios (Operador Unario) y operadores binarios (Operador Binario). Por ejemplo, el operador AND lógico `&&` es un operador binario, y el operador de negación lógica `!` es un operador unario. Algunos operadores pueden ser operadores unarios u operadores binarios. El significado específico de tales operadores depende del contexto. Por ejemplo, el operador `-` es un símbolo unario en la expresión `-1`, pero es un signo menos binario en la expresión `1-2`.
+Berry proporciona algunos operadores unarios y operadores binarios. Por ejemplo, el operador AND lógico `&&` es un operador binario, y el operador de negación lógica `!` es un operador unario. Algunos operadores pueden ser operadores unarios u operadores binarios. El significado específico de tales operadores depende del contexto. Por ejemplo, el operador `-` es un símbolo unario en la expresión `-1`, pero es un signo menos binario en la expresión `1-2`.
 
 #### Expresión de combinación de operadores
 
@@ -30,7 +30,7 @@ Otra situación es que los operadores pueden sobrecargarse al usar clases person
 
 ### 3.1.1 Prioridad y asociatividad
 
-En una expresión compuesta de varios operadores, la precedencia y la asociatividad de los operadores determinan el orden de evaluación de las expresiones. La precedencia y asociatividad de cada operador se dan en la Tabla <a href="#tab::operator_list" data-reference-type="ref" data-reference="tab::operator_list">1.1</a> .
+En una expresión compuesta de varios operadores, la precedencia y la asociatividad de los operadores determinan el orden de evaluación de las expresiones. La precedencia y asociatividad de cada operador se dan en la <a href="#tab::operator_list" data-reference-type="ref" data-reference="tab::operator_list">Tabla 2</a> .
 
 La precedencia especifica el orden de evaluación entre diferentes operadores, y las expresiones con operadores de mayor precedencia se evaluarán primero. Por ejemplo, el proceso de evaluar la expresión `1+2*3` calculará primero el resultado de `2*3` y luego el resultado de la expresión de suma. El uso de paréntesis puede mejorar el orden de evaluación de las expresiones de baja prioridad. Por ejemplo, en la evaluación de la expresión `(1+2)*3`, primero se calcula el resultado de la expresión `1+2` entre paréntesis y luego se calcula la expresión de multiplicación fuera de los paréntesis.
 
@@ -57,7 +57,7 @@ La asociatividad se refiere al orden de evaluación de los operandos en ambos la
 |      15       |       `? :`         | Operador condicional                           |     derecha       |
 |      16       | `&= \|= ^= <<= >>=` | Asignación                                     |     derecha       |
 
-Lista de operadores
+_Tabla 2: Lista de operadores_
 
 </div>
 
@@ -69,7 +69,7 @@ Los paréntesis se pueden usar cuando necesitamos que los operadores con menor p
 
 ### 3.2.1 Operadores aritméticos
 
-Los operadores aritméticos se utilizan para implementar operaciones aritméticas. Estos operadores son similares a los símbolos matemáticos que solemos usar. Los operadores aritméticos provistos por Berry se muestran en la Tabla <a href="#tab::arthmetic_operator" data-reference-type="ref" data-reference="tab::arthmetic_operator">1.2</a> .
+Los operadores aritméticos se utilizan para implementar operaciones aritméticas. Estos operadores son similares a los símbolos matemáticos que solemos usar. Los operadores aritméticos provistos por Berry se muestran en la <a href="#tab::arthmetic_operator" data-reference-type="ref" data-reference="tab::arthmetic_operator">Tabla 3</a> .
 
 <div id="tab::arthmetic_operator">
 
@@ -82,7 +82,7 @@ Los operadores aritméticos se utilizan para implementar operaciones aritmética
 | `/`          | Signo de división        | `expr / expr` |
 | `%`          | Toma el resto            | `expr%expr`   |
 
-Operador aritmético
+_Tabla 3: Operador aritmético_
 
 </div>
 
@@ -97,7 +97,7 @@ Todos los operadores aritméticos se pueden sobrecargar en la clase. Los operado
 ### 3.2.2 Operadores relacionales
 
 Los operadores relacionales se utilizan para comparar la magnitud de los operandos.
-Los seis operadores relacionales soportados por Berry se dan en la Tabla <a href="#tab::relop_operator" data-reference-type="ref" data-reference="tab::relop_operator">1.3</a> .
+Los seis operadores relacionales soportados por Berry se dan en la <a href="#tab::relop_operator" data-reference-type="ref" data-reference="tab::relop_operator">Tabla 4</a> .
 
 <div id="tab::relop_operator">
 
@@ -110,7 +110,7 @@ Los seis operadores relacionales soportados por Berry se dan en la Tabla <a href
 | `>=`         | Mayor o igual a   | `expr >= expr` |
 | `>`          | Mayor qu e        | `-expr`        |
 
-Operador relacional
+_Tabla 4: Operador relacional_
 
 </div>
 
@@ -131,7 +131,7 @@ Entre los operadores relacionales, los operadores `==` y `!=` tienen requisitos 
 
 ### Operadores logicos
 
-Los operadores lógicos se dividen en tres tipos: AND lógico, OR lógico y NOT lógico. Como se muestra en la Tabla <a href="#tab::logic_operator" data-reference-type="ref" data-reference="tab::logic_operator">1.4</a> .
+Los operadores lógicos se dividen en tres tipos: AND lógico, OR lógico y NOT lógico. Como se muestra en la <a href="#tab::logic_operator" data-reference-type="ref" data-reference="tab::logic_operator">Tabla 5</a> .
 
 <div id="tab::logic_operator">
 
@@ -141,7 +141,7 @@ Los operadores lógicos se dividen en tres tipos: AND lógico, OR lógico y NOT 
 | `\|\|`       | O lógico        | `expr\|\| expr` |
 | `!`          | Negación lógica | `!expr`         |
 
-Operadores logicos
+_Tabla 5: Operadores logicos_
 
 </div>
 
@@ -151,14 +151,14 @@ Para el operador lógico OR, cuando los valores de ambos operandos son `falso`, 
 
 El papel del operador de negación lógica es cambiar el estado lógico del operando. Cuando el valor del operando es "verdadero", el valor de la expresión lógica es "falso", de lo contrario, el valor es "verdadero".
 
-Los operadores lógicos requieren que el operando sea de tipo booleano, y si el operando no es de tipo booleano, se convertirá. Consulte la sección <a href="#section::type_bool" data-reference-type="ref" data-reference="section::type_bool">[section::type_bool]</a> para conocer las reglas de conversión.
+Los operadores lógicos requieren que el operando sea de tipo booleano, y si el operando no es de tipo booleano, se convertirá. Consulte la sección <a href="#section::type_bool" data-reference-type="ref" data-reference="section::type_bool">[Tipo booleano]</a> para conocer las reglas de conversión.
 
-Las operaciones lógicas utilizan una estrategia de evaluación llamada **Evaluación de cortocircuito** (evaluación de cortocircuito). Esta estrategia de evaluación es: para el operador lógico AND, el segundo operando se evaluará si y solo si el operando de la izquierda es verdadero; para el operador lógico OR, si y solo si el operando izquierdo es falso Evaluará el operando derecho.
+Las operaciones lógicas utilizan una estrategia de evaluación llamada **Evaluación de cortocircuito**. Esta estrategia de evaluación es: para el operador lógico AND, el segundo operando se evaluará si y solo si el operando de la izquierda es verdadero; para el operador lógico OR, si y solo si el operando izquierdo es falso evaluará el operando derecho.
 La naturaleza de la evaluación de cortocircuito hace que no se ejecute todo el código de la expresión lógica.
 
 ### Operador bit a bit
 
-Los operadores de bits pueden implementar algunas operaciones de bits binarios, y las operaciones de bits solo se pueden usar en tipos enteros. La información detallada de los operadores de bit se muestra en la Tabla <a href="#tab::bitwise_operator" data-reference-type="ref" data-reference="tab::bitwise_operator">1.5</a> .
+Los operadores de bits pueden implementar algunas operaciones de bits binarios, y las operaciones de bits solo se pueden usar en tipos enteros. La información detallada de los operadores de bit se muestra en la <a href="#tab::bitwise_operator" data-reference-type="ref" data-reference="tab::bitwise_operator">Tabla 6</a> .
 La operación de bits se refiere a la operación de bits binarios directamente en números enteros. Las operaciones lógicas se pueden extender a operaciones de bits. Tomando AND lógico como ejemplo, podemos realizar esta operación en cada bit binario para lograr AND bit a bit, como $110_b\\ {\\rm AND}\\ 011_b = 010_b$. Las operaciones de bits también admiten operaciones de cambio, que mueven números de forma binaria.
 
 <div id="tab::bitwise_operator">
@@ -172,21 +172,21 @@ La operación de bits se refiere a la operación de bits binarios directamente e
 | `<<`         | Desplazar a la izquierda | `expr << expr` |
 | `>>`         | Desplazar a la derecha   | `expr >> expr` |
 
-Operador bit a bit
+_Tabla 6: Operador bit a bit_
 
 </div>
 
 Aunque solo se puede usar para números enteros, las operaciones con bits siguen siendo versátiles. Las operaciones de bits pueden implementar muchas técnicas de optimización. En muchos algoritmos, el uso de operaciones de bits puede ahorrar mucho código. Por ejemplo, para determinar si un número `n` es una potencia de 2, podemos juzgar si el resultado de `n & (n - 1)` es `0`. En algunos lenguajes con alta eficiencia de ejecución, las operaciones de cambio también se pueden usar para optimizar la multiplicación y la división (por lo general, no hay un efecto obvio en los lenguajes de secuencias de comandos).
 
-El operador AND bit a bit "`&`" es un operador binario, que realiza la operación AND binaria de dos operandos enteros: solo cuando los bits binarios correspondientes a los operandos son todos `1`, el resultado fue `1`. Por ejemplo, 1110 <sub>*b*</sub> & 0111 <sub>*b*</sub> = 0110 <sub>*b*</sub> .
+El operador AND bit a bit "`&`" es un operador binario, que realiza la operación AND binaria de dos operandos enteros: solo cuando los bits binarios correspondientes a los operandos son todos `1`, el resultado es `1`. Por ejemplo, 1110 <sub>*b*</sub> & 0111 <sub>*b*</sub> = 0110 <sub>*b*</sub> .
 
-El operador OR bit a bit "`|`" es un operador binario, que realiza una operación OR de bits binarios en dos operandos enteros: solo cuando los bits binarios correspondientes a los operandos son ambos `0`, el bit del resultado fue ` 0`. Por ejemplo, 1000 <sub>*b*</sub> \| 0001 <sub>*b*</sub> = 1001 <sub>*b*</sub> .
+El operador OR bit a bit "`|`" es un operador binario, que realiza una operación OR de bits binarios en dos operandos enteros: solo cuando los bits binarios correspondientes a los operandos son ambos `0`, el bit del resultado es ` 0`. Por ejemplo, 1000 <sub>*b*</sub> \| 0001 <sub>*b*</sub> = 1001 <sub>*b*</sub> .
 
 El operador OR exclusivo bit a bit “`^`” es un operador binario, que realiza una operación OR exclusiva binaria en dos operandos enteros: cuando los bits binarios correspondientes a los operandos son diferentes, el valor de bit del resultado es `1`. Por ejemplo, $1100_b\\ \\hat{}\\ 0101_b = 1001_b$.
 
 El operador de desplazamiento a la izquierda “`<<`” es un operador binario, que mueve el operando izquierdo hacia la izquierda el número de bits especificado por el operando derecho sobre una base binaria. Por ejemplo, 00001010 <sub>*b*</sub> ≪ 3 = 01010000 <sub>*b*</sub> . El operador de desplazamiento a la derecha “`>>`” es un operador binario, que desplaza el operando izquierdo hacia la derecha el número de bits especificado por el operando derecho en un binario. base. Por ejemplo, 10100000 <sub>*b*</sub> ≫ 3 = 00010100 <sub>*b*</sub> .
 
-El operador de volteo bit a bit “\~” es un operador unario, y el resultado de la expresión es voltear el valor de cada bit binario del operando.
+El operador de inversión bit a bit “\~” es un operador unario, y el resultado de la expresión es invertir el valor de cada bit binario del operando.
 Por ejemplo, `∼`10100011 <sub>*b*</sub> = 01011100 <sub>*b*</sub> .
 
 Los siguientes son algunos ejemplos del uso de operaciones con bits. Por lo general, no usamos binario directamente. Los resultados de los ejemplos se han convertido en bases comunes.
@@ -225,7 +225,7 @@ Al asignar tipos `nil`, enteros, reales y booleanos a variables, el valor del ob
 
 #### Operador de asignación compuesto
 
-Los operadores de asignación compuestos son operadores que combinan operadores binarios y operadores de asignación. Son extensiones prácticas de operadores de asignación simples. Los operadores de asignación compuestos pueden simplificar la escritura de algunas expresiones. La tabla <a href="#tab::compound_assign" data-reference-type="ref" data-reference="tab::compound_assign">1.6</a> enumera todos los operadores de asignación compuestos
+Los operadores de asignación compuestos son operadores que combinan operadores binarios y operadores de asignación. Son extensiones prácticas de operadores de asignación simples. Los operadores de asignación compuestos pueden simplificar la escritura de algunas expresiones. La <a href="#tab::compound_assign" data-reference-type="ref" data-reference="tab::compound_assign">Tabla 7</a> enumera todos los operadores de asignación compuestos
 
 <div id="tab::compound_assign">
 
@@ -242,7 +242,7 @@ Los operadores de asignación compuestos son operadores que combinan operadores 
 | `<<=`        | Asignación de desplazamiento a la izquierda |
 | `>>=`        | Asignación de desplazamiento a la derecha   |
 
-operador de bits
+_Tabla 7: Operador de bits_
 
 </div>
 
@@ -252,14 +252,14 @@ Tomando `+=` como ejemplo, la expresión `a += b` es equivalente a `a = a + b`. 
 A diferencia del operador de asignación simple, el operando izquierdo del operador de asignación compuesto debe participar en la evaluación, por lo que la expresión de asignación compuesta no tiene la función de definir variables.
 El operador de asignación en sí no se puede sobrecargar en la clase. Los usuarios solo pueden sobrecargar el operador binario correspondiente al operador de asignación compuesto. Esto también asegura que el operador de asignación compuesto siempre se ajustará a las características básicas de las operaciones de asignación.
 
-Operador de dominio ### y operador de subíndice
+Operador de dominio y operador de subíndice
 
 El operador de dominio `.` se utiliza para acceder a un atributo o miembro de un objeto. Puede utilizar operadores de dominio para ambos tipos de módulos e instancias:
 
 ``` berry
 l = list[]
 l.push('item 0')
-s = l.item(0) #'item 0'
+s = l.item(0) # 'item 0'
 ```
 
 El operador de subíndice `[]` se utiliza para acceder a los elementos de un objeto, por ejemplo
@@ -288,10 +288,10 @@ _**cond**_ es la expresión utilizada para juzgar la condición. El proceso de e
 _**expr1**_ y _**expr2**_ pueden tener diferentes tipos, por lo que lo siguiente es correcto:
 
 ``` berry
-result = scope <6?'malo': scope
+resultado = alcance < 6 ? 'malo' : alcance
 ```
 
-Esta expresión primero determina si `scope` es menor que `6`, si lo es, devuelve `malo`, de lo contrario, devuelve el valor de `scope`.
+Esta expresión primero determina si `alcance` es menor que `6`, si lo es, devuelve `malo`, de lo contrario, devuelve el valor de `alcance`.
 Independientemente de la condición de la expresión condicional, solo se ejecutará uno de _**expr1**_ o _**expr2**_, similar a la característica de cortocircuito de las operaciones lógicas AND y lógicas OR.
 
 #### Operadores de condiciones anidadas
@@ -299,7 +299,7 @@ Independientemente de la condición de la expresión condicional, solo se ejecut
 Un operador condicional se puede anidar en otro operador condicional, es decir, la expresión condicional se puede usar como _**cond**_ o _**expr**_ de otra expresión condicional. Por ejemplo, use expresiones condicionales para dividir puntajes en tres niveles: excelente, bueno y malo:
 
 ``` berry
-result = scope >= 9?'excelente': scope >= 6?'bueno':'malo'
+resultado = alcance >= 9 ? 'excelente' : alcance >= 6 ? 'bueno' : 'malo'
 ```
 
 La primera condición comprueba si la puntuación no es inferior a `9` puntos. Si es así, ejecute la rama después de `?` y devuelva `'excelente'`; de lo contrario, ejecute la rama después de `:`, que también es una expresión condicional. La condición comprueba si la puntuación no es inferior a `6`, si lo es, devuelve `'bueno'`, de lo contrario, devuelve `'malo'`.
@@ -311,8 +311,8 @@ El operador condicional satisface la asociatividad correcta, por lo que el valor
 Dado que la precedencia de las expresiones condicionales es muy baja (sólo superada por los operadores de asignación), a menudo es necesario agregar paréntesis fuera de las expresiones condicionales. Por ejemplo, cuando se usa una expresión condicional como operando de una expresión aritmética, los paréntesis tendrán diferentes efectos en el resultado:
 
 ``` berry
-result = 10 * (sign <0? -1: 1) # el resultado es -10 ó 10
-result = 10 * sign <0? -1: 1 # el resultado es -1 ó 1
+resultado = 10 * (signo < 0 ? -1 : 1) # el resultado es -10 ó 10
+resultado = 10 * signo < 0 ? -1 : 1 # el resultado es -1 ó 1
 ```
 
 El resultado de la primera expresión es correcto, y la segunda expresión toma `10 * signo < 0` como condición a juzgar, lo que no cumple con la expectativa de la expresión condicional como el operando derecho de la multiplicación.
@@ -324,36 +324,36 @@ El resultado de la primera expresión es correcto, y la segunda expresión toma 
 Cuando los operandos izquierdo y derecho son cadenas, el operador `+` se usa para conectar las dos cadenas, y la nueva cadena obtenida es el valor de la expresión. Por lo tanto, este operador se usa a menudo para la concatenación de cadenas:
 
 ``` berry
-result ='abc' + '123' # el resultado es 'abc123'
+resultado ='abc' + '123' # el resultado es 'abc123'
 ```
 
 Los operadores `+` también se pueden usar para conectar dos instancias de lista:
 
 ``` berry
-result = [1, 2] + [3, 4] # el resultado es [1, 2, 3, 4]
+resultado = [1, 2] + [3, 4] # el resultado es [1, 2, 3, 4]
 ```
 
-A diferencia del método `list.push`, el operador `+` fusiona dos listas en un objeto de lista más grande, con los elementos del operando izquierdo al principio de la lista de resultados y los elementos del operando derecho al final de la lista. lista de resultados
+A diferencia del método `list.push`, el operador `+` fusiona dos listas en un objeto de lista más grande, con los elementos del operando izquierdo al principio de la lista de resultados y los elementos del operando derecho al final de la lista de resultados
 
 #### Operador `..`
 
 `..` es un operador especial. Si el operando izquierdo es una cadena, el comportamiento de la expresión es concatenar los operandos izquierdo y derecho en una nueva cadena (conversión automática si el operando derecho no es una cadena):
 
 ``` berry
-result ='abc' + 123 # el resultado es 'abc123'
+resultado ='abc' + 123 # el resultado es 'abc123'
 ```
 
 El operador `..` se usa a menudo cuando se concatena una cadena y un valor que no es una cadena. Si el operando izquierdo es una instancia de lista, el operador `..` agregará el operando derecho al final de la lista y luego usará esta lista como el valor de la expresión:
 
 ``` berry
-result ='abc' + 123 # el resultado es 'abc123'
+resultado ='abc' + 123 # el resultado es 'abc123'
 ```
 
 Este proceso modificará directamente el operando izquierdo, que es muy similar al método `push` de `list` (excepto las cadenas que son objetos inmutables).
 La operación de unión de la lista se puede ejecutar en cadena:
 
 ``` berry
-result = [1, 2] .. 3 .. 4 # el resultado es [1, 2, 3, 4]
+resultado = [1, 2] .. 3 .. 4 # el resultado es [1, 2, 3, 4]
 ```
 
 Todos los valores en este proceso se agregarán al objeto de lista más a la izquierda.
@@ -361,7 +361,7 @@ Todos los valores en este proceso se agregarán al objeto de lista más a la izq
 Si los operandos izquierdo y derecho son enteros, utilice el operador `..` para obtener un objeto de rango de enteros:
 
 ``` berry
-result = 1 .. 10 # el resultado es (1..10)
+resultado = 1 .. 10 # el resultado es (1..10)
 ```
 
 Este objeto se utiliza para representar un intervalo cerrado de enteros, donde el operando izquierdo es el límite inferior y el operando derecho es el límite superior. Dichos objetos de rango de enteros se utilizan a menudo para la iteración.
