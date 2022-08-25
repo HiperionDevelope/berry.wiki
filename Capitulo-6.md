@@ -1,7 +1,7 @@
 <!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
 # 6. Función orientada a objetos
 
-Por consideraciones de optimización, Berry no consideró los tipos simples como objetos. Estos tipos simples incluyen tipos `nil`, tipos numéricos, tipos booleanos y tipos de cadena. Pero Berry proporciona clases para implementar el mecanismo de objetos. Entre los tipos de datos básicos de Berry, `list`, `map` y `range` son objetos de clase. Un objeto es una colección que contiene datos y métodos, donde los datos se componen de algunas variables y los métodos son funciones. El tipo de un objeto se denomina clase y la entidad de un objeto se denomina instancia.
+Por consideraciones de optimización, Berry no consideró los tipos simples como objetos. Estos tipos simples incluyen `nil`, numéricos, booleanos y cadena. Pero Berry proporciona clases para implementar el mecanismo de objetos. Entre los tipos de datos básicos de Berry, `list`, `map` y `range` son objetos de clase. Un objeto es una colección que contiene datos y métodos, donde los datos se componen de algunas variables y los métodos son funciones. El tipo de un objeto se denomina clase y la entidad de un objeto se denomina instancia.
 
 ## 6.1 Clase e instancia
 
@@ -10,18 +10,18 @@ Por consideraciones de optimización, Berry no consideró los tipos simples como
 Para usar una clase, primero debe declararla. La declaración de una clase comienza con la palabra clave `class`. Las variables miembro y los métodos de la clase deben especificarse en la declaración. Este es un ejemplo de declaración de una clase:
 
 ``` berry
-class person
-    static var majority = 18
-    var name, age
-    def init(name, age)
-        self.name = name
-        self.age = age
+class persona
+    static var mayor = 18
+    var nombre, edad
+    def init(nombre, edad)
+        self.nombre = name
+        self.edad = edad
     end
     def tostring()
-        return 'name: '+ str(self.name) + ', age:' + str(self.age)
+        return 'nombre: '+ str(self.nombre) + ', edad:' + str(self.edad)
     end
-    def isadult()
-        return self.age >= self.majority
+    def es_adulto()
+        return self.edad >= self.mayor
     end
 end
 ```
@@ -29,9 +29,9 @@ end
 Las variables miembro de clase se declaran con la palabra clave `var`, mientras que los métodos miembro se declaran con la palabra clave `def`. Actualmente, Berry no admite la inicialización de variables miembro en el momento de la definición, por lo que el constructor debe realizar la inicialización de las variables miembro.
 Las propiedades de la clase no se pueden modificar después de completar la declaración, por lo que la clase es un objeto de solo lectura.
 
-Este diseño es para garantizar que la clase se pueda construir estáticamente en el lenguaje C cuando se implemente el intérprete y se pueda usar la propiedad `const` Modificada para ahorrar RAM
+Este diseño es para garantizar que la clase se pueda construir estáticamente en el lenguaje C cuando se implemente el intérprete y se pueda usar la propiedad `const` modificada para ahorrar RAM
 
-La clase de Berry no admite restricciones de acceso y todas las propiedades de la clase son visibles desde el exterior. En las clases nativas, puede usar algunos trucos para hacer que las propiedades sean invisibles para el código Berry (por lo general, deje que el nombre del miembro comience con un punto "."). Puede usar algunas convenciones para restringir el acceso a los miembros de la clase, como la convención de que los atributos que comienzan con un guión bajo son atributos privados. Esta convención no tiene ningún uso a nivel gramatical, pero favorece la estructura lógica del código.
+La clase de Berry no admite restricciones de acceso y todas las propiedades de la clase son visibles desde el exterior. En las clases nativas, puede usar algunos trucos para hacer que las propiedades sean invisibles para el código Berry (por lo general, hacer que el nombre del miembro comience con un punto "."). Puede usar algunas convenciones para restringir el acceso a los miembros de la clase, como la convención de que los atributos que comienzan con un guión bajo son atributos privados. Esta convención no tiene ningún uso a nivel gramatical, pero favorece la estructura lógica del código.
 
 ### Instanciar
 
@@ -43,23 +43,23 @@ Los métodos de clase son esencialmente funciones. A diferencia de las funciones
 
 ``` berry
 class Test
-    def method()
+    def metodo()
         return self
     end
 end
-object = Test()
-print(object)
-print(object.method())
+objecto = Test()
+print(objecto)
+print(objecto.metodo())
 ```
 
-Este ejemplo define una clase `Test`, que tiene un método `method`, que devuelve su parámetro `self`. Las dos últimas líneas de la rutina imprimen el valor de la instancia 'objeto' de la clase `Test` y el valor de retorno del método 'método' respectivamente. El resultado de ejecución de este ejemplo es:
+Este ejemplo define una clase `Test`, que tiene un método `metodo`, que devuelve su parámetro `self`. Las dos últimas líneas de la rutina imprimen el valor de la instancia 'objeto' de la clase `Test` y el valor de retorno del método 'metodo' respectivamente. El resultado de ejecución de este ejemplo es:
 
 ```
 <instance: Test()>
 <instance: Test()>
 ```
 
-Se puede ver que el parámetro `self` del método y el nombre de la instancia de uso (`object` en el ejemplo) representan el mismo objeto y ambos son referencias de instancia. Use `self` para acceder a los miembros o atributos de la instancia en el método.
+Se puede ver que el parámetro `self` del método y el nombre de la instancia de uso (`objecto` en el ejemplo) representan el mismo objeto y ambos son referencias de instancia. Use `self` para acceder a los miembros o atributos de la instancia en el método.
 
 ### Métodos sintéticos
 
@@ -76,28 +76,28 @@ Las variables estáticas se inicializan justo después de la creación de la cla
 
 Los métodos se pueden declarar `static`, lo que significa que actúan como una función regular y no toman `self` como primer argumento.
 Dentro de los métodos estáticos, no se declara ninguna variable "auto" implícita.
-Los métodos estáticos se pueden llamar a través de la clase oa través de una instancia.
+Los métodos estáticos se pueden llamar a través de la clase o a través de una instancia.
 
 ``` berry
 > class static_demo
-      static def increment_static(i)
+      static def incremento_static(i)
           return i + 1
       end
-      def increment_instance(i)
+      def incremento_instancia(i)
           return i + 1
       end
   end
 > a = static_demo()
-> static_demo.increment_static(1)    # llamada via clase
+> static_demo.incremento_static(1)    # llamada via clase
 2
-> a.increment_static(1)              # llamada via instancia
+> a.incremento_static(1)              # llamada via instancia
 >
-> static_demo.increment_instance(1)
+> static_demo.incremento_instancia(1)
 type_error: unsupported operand type(s) for +: 'nil' and 'int'
 stack traceback:
-   stdin:6: in function `increment_instance`
+   stdin:6: in function `increment_instancia`
    stdin:1: in function `main`
-> a.increment_instance(1)
+> a.increment_instancia(1)
 2
 ```
 
@@ -116,7 +116,7 @@ class Test
 end
 ```
 
-El constructor de este ejemplo inicializa el miembro `a` de la clase `Test` en la cadena `'esto es una prueba'`. Si instanciamos la clase, podemos obtener el valor del miembro `a`:
+El constructor de este ejemplo inicializa el miembro `a` de la clase `Test` con la cadena `'esto es una prueba'`. Si instanciamos la clase, podemos obtener el valor del miembro `a`:
 
 ``` berry
 class Test
@@ -129,7 +129,7 @@ end
 
 #### Destructor
 
-El destructor de la clase es el método `deinit`. Se llama al destructor cuando se destruye la instancia. El destructor se usa generalmente para completar algún trabajo de limpieza. Debido a que el mecanismo de recolección de basura libera automáticamente la memoria de los objetos inútiles, no hay necesidad de liberar la memoria en el destructor (y no hay forma de liberar la memoria en el destructor). En la mayoría de los casos, no hay necesidad de usar un destructor, a menos que cierta clase requiera cierto procesamiento cuando se destruye. Un ejemplo típico es que un objeto de archivo debe cerrar el archivo cuando se destruye.
+El destructor de la clase es el método `deinit`. Se llama al destructor cuando se destruye la instancia. El destructor se usa generalmente para completar algún trabajo de limpieza. Debido a que el mecanismo de recolección de basura libera automáticamente la memoria de los objetos inútiles, no hay necesidad de liberar la memoria en el destructor (y tampoco hay forma de hacerlo en el destructor). En la mayoría de los casos, no hay necesidad de usar un destructor, a menos que cierta clase requiera cierto procesamiento cuando se destruye. Un ejemplo típico es que un objeto de archivo debe cerrar el archivo cuando se destruye.
 
 ## Herencia de clases
 
@@ -149,7 +149,7 @@ Las subclases contendrán referencias a la clase base y los objetos de instancia
 
 ## Sobrecarga de método
 
-**Sobrecarga** significa que la subclase y la clase base usan el mismo método de nombre, y el método de la subclase anulará el mecanismo del método de la clase base. Para ser precisos, las variables miembro también se pueden sobrecargar, pero esta sobrecarga no tiene sentido. La sobrecarga de métodos se divide en sobrecarga de métodos ordinarios y sobrecarga de operadores.
+La **Sobrecarga** significa que la subclase y la clase base usan el mismo método de nombre, y el método de la subclase anulará el mecanismo del método de la clase base. Para ser precisos, las variables miembro también se pueden sobrecargar, pero esta sobrecarga no tiene sentido. La sobrecarga de métodos se divide en sobrecarga de métodos ordinarios y sobrecarga de operadores.
 
 ### Sobrecarga de método común
 
@@ -167,8 +167,6 @@ Puede usar la sobrecarga de operadores de la clase para hacer que la instancia a
 
 </div>
 
-
-
 **operador** es un operador binario sobrecargado. El operando izquierdo del operador binario es el objeto `self` y el operando derecho es el valor del parámetro **otro**. La forma de función sobrecargada del operador unario es
 
 <div class="algorithm">
@@ -180,7 +178,6 @@ Puede usar la sobrecarga de operadores de la clase para hacer que la instancia a
 ```
 
 </div>
-
 
 **operador** es un operador unario sobrecargado. Para distinguirlo del operador de resta, el signo menos unario se escribe como `-*` cuando está sobrecargado. Las funciones sobrecargadas del operador deben tener un valor de retorno, porque el valor de retorno `nil` predeterminado no suele ser el resultado esperado. Tomemos una clase entera como ejemplo para ilustrar el uso de la sobrecarga de operadores. Primero defina la clase `integer`:
 
@@ -205,7 +202,7 @@ class integer
 end
 ```
 
-La clase `integer` sobrecarga los operadores más, multiplicación y simbólicos, y el método `tostring` hace que la instancia use la función `print` para generar el resultado. Podemos usar una simple línea de código para probar la función de sobrecarga de operadores de la clase:
+La clase `integer` sobrecarga los operadores suma, multiplicación y simbólicos, y el método `tostring` hace que la instancia use la función `print` para generar el resultado. Podemos usar una simple línea de código para probar la función de sobrecarga de operadores de la clase:
 
 ``` berry
 integer(1) + integer(2) * -integer(3) # -5
@@ -214,7 +211,7 @@ integer(1) + integer(2) * -integer(3) # -5
 El resultado de esta línea de código es una instancia de `integer`. El valor del miembro `value` de esta instancia es `-5`, que es el mismo resultado de las mismas cuatro operaciones aritméticas con números enteros.
 
 Los operadores lógicos no se pueden sobrecargar directamente. Si necesita una instancia para admitir operaciones lógicas, debe implementar el método `tobool`.
-El método no tiene parámetros y el valor devuelto debe ser de tipo booleano. La operación lógica de la instancia en realidad se realiza convirtiendo la instancia en un valor booleano, por lo que la operación lógica de la instancia está completamente en línea con la naturaleza de la operación lógica general. El operador de subíndice no se sobrecarga directamente, pero se implementa mediante los métodos `item` y `setitem`. `item` El método se utiliza para la lectura de subíndices, su primer parámetro es el valor del subíndice y el valor de retorno es el resultado de la operación del subíndice; `setitem` se utiliza para la escritura de subíndices, y su primer parámetro es el valor del subíndice, el segundo parámetro es el valor que se va a escribir, este método no utiliza el valor de retorno.
+El método no tiene parámetros y el valor devuelto debe ser de tipo booleano. La operación lógica de la instancia en realidad se realiza convirtiendo la instancia en un valor booleano, por lo que la operación lógica de la instancia está completamente en línea con la naturaleza de la operación lógica general. El operador de subíndice no se sobrecarga directamente, pero se implementa mediante los métodos `item` y `setitem`. El método `item` se utiliza para la lectura de subíndices, su primer parámetro es el valor del subíndice y el valor de retorno es el resultado de la operación del subíndice; `setitem` se utiliza para la escritura de subíndices, y su primer parámetro es el valor del subíndice, el segundo parámetro es el valor que se va a escribir; este método no utiliza el valor de retorno.
 
 Al operador sobrecargado se le puede asignar cualquier significado, incluso sin satisfacer las propiedades habituales de los operadores. Dada la versatilidad del código y la dificultad de comprensión, no se recomienda que los usuarios den a los operadores sobrecargados una función alejada del significado general.
 
@@ -224,24 +221,24 @@ El operador de asignación compuesto no se puede sobrecargar directamente, pero 
 
 ``` berry
 class integer
-    var value
+    var valor
     def init(x)
-        self.value = x
+        self.valor = x
     end
     def +(other)
-        return integer(self.value + other.value)
+        return integer(self.valor + other.valor)
     end
 end
 a = integer(4) # a: <instance: 0x55edff400a78>
 a += integer(5) # a: <instance: 0x55edff4011b8>
-print(a.value) # 9
+print(a.valor) # 9
 ```
 
 Después de que se ejecuta la línea 11 de código, la instancia enlazada en la variable `a` realmente ha cambiado. Esta línea de código es equivalente a `a = integer(4) + integer(5)`. Si el operador binario de la sobrecarga de clase no modifica el estado de la instancia, entonces el operador de asignación compuesto correspondiente no modificará ninguna instancia (puede generar nuevas instancias).
 
 ## Instancia
 
-**Instancia** es un objeto generado después de la instanciación de la clase. Una clase se puede instanciar varias veces para generar diferentes instancias.
+Una **Instancia** es un objeto generado después de la instanciación de la clase. Una clase se puede instanciar varias veces para generar diferentes instancias.
 Las instancias de Berry están referenciadas por la clase a la que pertenecen y los campos de datos correspondientes. Todas las instancias de una clase se referirán a esta clase, pero los campos de datos de estas instancias son independientes entre sí.
 
 ### Objeto de clase base de acceso
@@ -276,13 +273,13 @@ class A
 end
 
 class B: A
-    var magic    # verdadero si el valor es 42
+    var magia    # verdadero si el valor es 42
     def init(val)
         super(self).init(val)     # llamar a superinit
-        self.magic = (val == 42)
+        self.magia = (val == 42)
     end
     def tostring()
-        if self.magic
+        if self.magia
             return "magia!"
         else
             return super(self).tostring()
@@ -300,7 +297,7 @@ val=1
 magia!
 ```
 
-**Características avanzadas** Al llamar a `super(self).<method> (<args> )` ocurre algo de magia. Cuando se llama al supermétodo, los argumentos `self` se refieren a la clase específica más baja. Sin embargo, el `<method> ` si no se busca desde la clase de `self` (que siempre es la más baja), sino desde la superclase de la clase que contiene el método que se está ejecutando actualmente.
+**Características avanzadas**: Al llamar a `super(self).<method> (<args> )` ocurre algo de magia. Cuando se llama al supermétodo, los argumentos `self` se refieren a la clase específica más baja. Sin embargo, el `<method> ` no se busca desde la clase de `self` (que siempre es la más baja), sino desde la superclase de la clase que contiene el método que se está ejecutando actualmente.
 
 Ejemplo:
 ``` berry
@@ -332,5 +329,5 @@ Explicación:
 
 - llamando a `C:init()` en `instancia<C> ` - en `C:init()` `self` es `instancia<C> `, `super(self).init()` se refiere a la superclase de `C` (método actual), es decir, `B`, por lo que `B:init()` se llama con `instance<C> ` argumento - en `B:init()` `self` es `instancia<C> `, `super(self).init()` se refiere a la superclase de `B` (método actual), es decir, `A`, por lo que `A:init()` se llama con `instance<C> ` argumento - en `A:init()` `self` es `instancia<C> `, imprimir y devolver
 
-Nota: para compatibilidad con versiones anteriores, super puede tomar un segundo argumento `super(instancia, clase)` para especificar la clase donde resolver el método.
+Nota: por compatibilidad con versiones anteriores, super puede tomar un segundo argumento `super(instancia, clase)` para especificar la clase donde resolver el método.
 Esta función no debe usarse más, ya que es propensa a errores.
