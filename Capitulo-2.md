@@ -12,17 +12,17 @@ Los tipos basados en definiciones de clase se denominan **Tipo de clase**, algun
 
 El tipo Nil es el tipo nulo, lo que significa que el objeto tiene un valor no válido, o se puede decir que el objeto no tiene un valor significativo. Este es un tipo muy especial. Aunque podríamos decir que una variable es `nil`, de hecho el tipo nil no tiene valor, entonces de lo que estamos hablando aquí es que el tipo de la variable es nil (no un valor).
 
-El valor predeterminado de una variable antes de la asignación es `nil`. Este tipo se puede utilizar en operaciones lógicas. En operaciones lógicas, 'nil' es equivalente a 'falso'.
+El valor predeterminado de una variable antes de la asignación es `nil`. Este tipo se puede utilizar en operaciones lógicas. En este caso 'nil' es equivalente a 'falso'.
 
 #### Tipo entero
 
 El tipo entero (integer) representa un entero con signo, denominado entero. El número de bits del entero representado por este tipo depende de la implementación específica y, por lo general, consta de un entero de 32 bits con signo en una plataforma de 32 bits. Integer es un tipo aritmético y admite todas las operaciones aritméticas. Preste atención al rango de valores de los enteros cuando use este tipo. El rango de valores típico de los enteros con signo de 32 bits está entre −2147483648 y 2147483647.
 
-Cualquier valor se puede convertir a `int` usando la función `int()`; sin embargo `int(nil) == nil`. Si el argumento es una instancia y si contiene un miembro `toint()`, se nos llamará y el valor devuelto se convertirá en `int`.
+Cualquier valor se puede convertir a `int` usando la función `int()`; sin embargo `int(nil) == nil`. Si el argumento es una instancia, y si contiene un miembro `toint()`, se nos llamará y el valor devuelto se convertirá en `int`.
 
 #### Tipo de número real
 
-El tipo real (real), para ser precisos, es un tipo de coma flotante. Los tipos de números reales generalmente se implementan como números de punto flotante de precisión simple o números de punto flotante de precisión doble. El tipo de número real también es un tipo aritmético. En comparación con el tipo de número entero, el tipo de número real tiene mayor precisión y un mayor rango de valores, por lo que este tipo es más adecuado para cálculos matemáticos. Cabe señalar que el tipo de número real es en realidad un número de coma flotante, por lo que todavía existen problemas de precisión. Por ejemplo, no se recomienda comparar dos valores de tipo `real` para la igualdad.
+El tipo real (real), para ser precisos, es un tipo de coma flotante. Los tipos de números reales generalmente se implementan como números de punto flotante de precisión simple o números de punto flotante de precisión doble. El tipo de número real también es un tipo aritmético. En comparación con el tipo de número entero, el tipo de número real tiene mayor precisión y un mayor rango de valores, por lo que este tipo es más adecuado para cálculos matemáticos. Cabe señalar que el tipo de número real es en realidad un número de coma flotante, por lo que aun existen problemas de precisión. Por ejemplo, no se recomienda comparar dos valores de tipo `real` para la igualdad.
 
 Cuando los enteros y los números reales participan en operaciones al mismo tiempo, los enteros generalmente se convierten en números reales.
 
@@ -70,7 +70,7 @@ El tipo de cadena se puede comparar en tamaño, por lo que se puede usar en oper
 Una función es una pieza de código que está encapsulada y disponible para llamadas, generalmente utilizada para implementar una función específica. La función es en realidad una categoría grande, que incluye varios subtipos, como cierres, funciones nativas y cierres nativos. Para el código Berry, todos los subtipos de funciones tienen el mismo comportamiento. Las funciones pertenecen al primer tipo de valor en Berry, por lo que se pueden pasar como valores. Además, se puede usar directamente en expresiones a través de la forma "literal" de "funciones anónimas".
 
 Una función es un objeto de solo lectura y no se puede modificar una vez definida.
-Puede comparar si dos funciones son iguales (si son la misma función), pero no se puede comparar el tipo de función. **Función nativa** (función nativa) y **Cierre nativo** (cierre nativo) se refieren a funciones y cierres implementados en lenguaje C. Uno de los propósitos principales de las funciones nativas y los cierres nativos es proporcionar funciones que el lenguaje Berry no proporciona, como operaciones de E/S y operaciones de bajo nivel. Si un fragmento de código se usa con frecuencia y tiene requisitos de rendimiento, también se recomienda reescribirlo como una función nativa o un cierre nativo.
+Puede comparar si dos funciones son iguales (si son la misma función), pero no se puede comparar el tipo de función. **Función nativa** y **Cierre nativo** se refieren a funciones y cierres implementados en lenguaje C. Uno de los propósitos principales de las funciones nativas y los cierres nativos es proporcionar funciones que el lenguaje Berry no proporciona, como operaciones de E/S y operaciones de bajo nivel. Si un fragmento de código se usa con frecuencia y tiene requisitos de rendimiento, se recomienda reescribirlo como una función nativa o un cierre nativo.
 
 #### Clase
 
@@ -81,7 +81,7 @@ Las clases solo pueden comparar iguales y desiguales, pero no pueden comparar ta
 #### Ejemplos
 
 Una instancia es un objeto materializado generado por una clase, y el proceso de generar una instancia a partir de una clase se llama `Instanciación`.
-En la programación orientada a objetos, "instancia" suele ser sinónimo de "objeto". Sin embargo, para distinguir los objetos que no son de instancia, no usamos el término "objeto" solo, sino que usamos "instancia" u "objeto de instancia". Las instancias de Berry siempre se asignan dinámicamente y deben usarse con un recolector de basura. Además de la asignación de memoria, el proceso de creación de instancias también necesita inicializar la instancia, este proceso lo completa el `Constructor`. Además, puedes completar la destrucción del objeto a través de `Destructor` antes de recuperar la memoria del objeto.
+En la programación orientada a objetos, "instancia" suele ser sinónimo de "objeto". Sin embargo, para distinguir los objetos que no son de instancia, no usamos el término "objeto" solo, sino que usamos "instancia" u "objeto de instancia". Las instancias de Berry siempre se asignan dinámicamente y deben usarse con un recolector de basura. Además de la asignación de memoria, el proceso de creación de instancias también necesita inicializar la instancia, este proceso lo completa el `Constructor`. Además, puedes completar la destrucción del objeto a través del `Destructor` antes de recuperar la memoria del objeto.
 
 En la implementación interna, la instancia contendrá una referencia a la clase, y la instancia en sí misma solo almacena variables miembro y no métodos.
 
@@ -246,11 +246,11 @@ end
 print(i) # 0
 ```
 
-Los nombres `i` y `j` se definen en esta rutina. El nombre `i` se define fuera de la oración `do`, y el nombre definido en el bloque más externo tiene **Alcance global** (alcance global). El nombre con alcance global está disponible en todo el programa después de la personalización. El nombre `j` se define en el bloque en la oración `do`, y el nombre de este tipo de definición en el bloque no exterior tiene **Ámbito local** (ámbito local).
+Los nombres `i` y `j` se definen en esta rutina. El nombre `i` se define fuera de la oración `do`, y el nombre definido en el bloque más externo tiene **Alcance global**. El nombre con alcance global está disponible en todo el programa después de la personalización. El nombre `j` se define en el bloque en la oración `do`, y el nombre de este tipo de definición en el bloque no exterior tiene **Ámbito local**.
 No se puede acceder a un nombre con un ámbito local fuera del ámbito.
 
 Berry tiene algunos objetos integrados, que están todos en el ámbito global.
-Sin embargo, los objetos integrados y las variables globales definidas en los scripts no están en el mismo ámbito global. Los objetos integrados en realidad pertenecen al **Alcance integrado** (alcance integrado). El alcance es visible globalmente como el alcance global ordinario, pero puede estar cubierto por el alcance global ordinario. Los objetos incorporados incluyen funciones y clases en la biblioteca estándar. Estos objetos incluyen funciones de `impresión`, funciones de `tipo` y clases de `mapa`. A diferencia de otros ámbitos, las variables en el ámbito integrado son de solo lectura, por lo que la "asignación" a las variables en el ámbito integrado en realidad define una variable con el mismo nombre en el ámbito global, que anula los símbolos en el ámbito. alcance incorporado.
+Sin embargo, los objetos integrados y las variables globales definidas en los scripts no están en el mismo ámbito global. Los objetos integrados en realidad pertenecen al **Alcance integrado**. El alcance es visible globalmente como el alcance global ordinario, pero puede estar cubierto por el alcance global ordinario. Los objetos incorporados incluyen funciones y clases en la biblioteca estándar. Estos objetos incluyen funciones de `impresión`, funciones de `tipo` y clases de `mapa`. A diferencia de otros ámbitos, las variables en el ámbito integrado son de solo lectura, por lo que la "asignación" a las variables en el ámbito integrado en realidad define una variable con el mismo nombre en el ámbito global, que anula los símbolos en el ámbito en el alcance incorporado.
 
 #### Alcance anidado
 
@@ -270,4 +270,4 @@ Los objetos de la tabla global no se reciclarán una vez creados y se puede acce
 
 Berry determina el tipo de variable en tiempo de ejecución. En otras palabras, la variable puede almacenar cualquier tipo de valor. Por lo tanto, Berry es un lenguaje de **escritura dinámica**. El intérprete no deduce el tipo de la variable en tiempo de compilación, lo que puede provocar que se expongan algunos errores en tiempo de ejecución. Por ejemplo, el error generado al ejecutar la expresión `'1' + 1` es un error de tiempo de ejecución y no un error del compilador. La ventaja de usar tipos dinámicos es que se pueden simplificar muchos diseños y el programa será más flexible, sin mencionar la necesidad de diseñar un sistema de inferencia de tipos complejo.
 
-Debido a que el intérprete no verifica el tipo, es posible que el código de usuario deba determinar el tipo de valor por sí mismo, y esta característica también se puede usar para implementar algunas operaciones especiales. Esta característica también hace que las funciones sobrecargadas sean innecesarias. Por ejemplo, la función nativa `tipo` acepta cualquier tipo de parámetro y devuelve una cadena que describe el tipo de parámetro.
+Debido a que el intérprete no verifica el tipo, es posible que el código de usuario deba determinar el tipo de valor por sí mismo, y esta característica también se puede usar para implementar algunas operaciones especiales. Esta característica también hace que las funciones sobrecargadas sean innecesarias. Por ejemplo, la función nativa `type` acepta cualquier tipo de parámetro y devuelve una cadena que describe el tipo de parámetro.
