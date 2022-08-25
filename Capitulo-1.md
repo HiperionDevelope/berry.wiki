@@ -10,7 +10,7 @@ El lenguaje admite principalmente programación procedural, así como programaci
 
 ### Obtener el intérprete
 
-Los lectores pueden ir a la página de GitHub del proyecto.<https://github.com/berry-lang/berry> para obtener el código fuente del intérprete de Berry. Los lectores necesitan compilar el intérprete de Berry por sí mismos. El método de compilación específico se puede encontrar en el documento README.md en el directorio raíz del código fuente, que también se puede ver en la página de GitHub del proyecto.
+Los lectores pueden ir a la página de GitHub del proyecto: <https://github.com/berry-lang/berry> para obtener el código fuente del intérprete de Berry. Los lectores necesitan compilar el intérprete de Berry por sí mismos. El método de compilación específico se puede encontrar en el documento README.md en el directorio raíz del código fuente, que también se puede ver en la página de GitHub del proyecto.
 
 Primero, debe instalar un software como GCC, git y make. Si no usa el control de versiones, puede descargar el código fuente directamente en GitHub sin instalar git. Los lectores pueden usar motores de búsqueda para recuperar información sobre este software. Los lectores que utilizan sistemas Linux y macOS también deben instalar la biblioteca GNU Readline[1]. Use el comando `git` [2] Clone el código fuente del intérprete del almacén remoto al local:
 ``` bash
@@ -25,11 +25,11 @@ cd berry
 make
 ```
 
-Ahora debería poder encontrar el archivo ejecutable del intérprete en el directorio *berry* (en los sistemas Windows, el nombre del archivo del programa intérprete es “*berry.exe*”, mientras que en los sistemas Linux y macOS el nombre del archivo es “*berry*”), puede ejecutar el archivo ejecutable directamente [3] Para iniciar el intérprete. En Linux o macOS, puede usar el comando `sudo make install` para instalar el intérprete, y luego puede iniciar el intérprete con el comando `berry` en la terminal.
+Ahora debería poder encontrar el archivo ejecutable del intérprete en el directorio *berry* (en los sistemas Windows, el nombre del archivo del programa intérprete es “*berry.exe*”, mientras que en los sistemas Linux y macOS el nombre del archivo es “*berry*”), puede ejecutar el archivo ejecutable directamente. Para iniciar el intérprete: En Linux o macOS, puede usar el comando `sudo make install` para instalar el intérprete, y luego puede iniciar el intérprete con el comando `berry` en la terminal.
 
 ### Entorno REPL
 
-REPL (Leer Evaluar Imprimir Bucle) generalmente se traduce como un intérprete interactivo, y este artículo también se ha convertido en el modo interactivo del intérprete. Este modo consta de cuatro elementos: **Lectura**, lee el código fuente ingresado por el usuario desde el dispositivo de entrada; **evaluar**, compilar y ejecutar el código fuente ingresado por el usuario; **imprimir**, mostrar el resultado del proceso de evaluación; **ciclo**, realiza un ciclo de las operaciones anteriores.
+REPL (Leer Evaluar Imprimir Bucle) generalmente se traduce como un intérprete interactivo, y este elemnto también se ha convertido en el modo interactivo del intérprete. Este modo consta de cuatro elementos: **Leer**, lee el código fuente ingresado por el usuario desde el dispositivo de entrada; **Evaluar**, compila y ejecuta el código fuente ingresado por el usuario; **Imprimir**, muestra el resultado del proceso de evaluación; **Bucle**, realiza un ciclo de las operaciones anteriores.
 
 Inicie el intérprete directamente (ingrese `berry` en la terminal o en la ventana de comandos sin parámetros, o haga doble clic en berry.exe en Windows) para ingresar al modo REPL y verá la siguiente interfaz:
 
@@ -68,7 +68,7 @@ Hola Mundo
 ```
 #### Más uso de REPL
 
-También puede utilizar el modo interactivo del intérprete de Berry como calculadora científica. Sin embargo, algunas funciones matemáticas no se pueden utilizar directamente. En su lugar, use la declaración `import math` para importar la biblioteca matemática y luego use las funciones en la biblioteca matemática. “`math.`” como prefijo, por ejemplo, la función `sin` debe escribirse como `math.sin`:
+También puede utilizar el modo interactivo del intérprete de Berry como calculadora científica. Sin embargo, algunas funciones matemáticas no se pueden utilizar directamente. En su lugar, use la declaración `import math` para importar la biblioteca matemática y luego use las funciones en la biblioteca. Utilice “`math.`” como prefijo, por ejemplo, la función `sin` debe escribirse como `math.sin`:
 
 ``` berry
 > import math
@@ -110,13 +110,13 @@ print('func(10) =', func(10))
 
 Este código define una función `func` y la llama más tarde. Antes de entender cómo funciona este código, primero presentaremos los elementos de sintaxis del lenguaje Berry.
 
-En el código anterior, la clasificación específica de los elementos gramaticales es: `def`, `return` y `end` son palabras clave del lenguaje Berry; y “`# una función ejemplo`” en la primera línea se llama comentario; `print`, `func` y `x` son algunos identificadores, generalmente se usan para representar una variable; `1.5` y `10` estos números se llaman literales numéricos, son equivalentes a los números usados en la vida diaria; `'func(10) ='` Es un literal de cadena, se usan en lugares donde necesitas representar texto; `+` es un operador de suma, aquí el operador de suma se puede usar para sumar la variable `x` y el valor `1.5`.
+En el código anterior, la clasificación específica de los elementos gramaticales es: `def`, `return` y `end`. Estas son palabras clave del lenguaje Berry; y “`# una función ejemplo`” en la primera línea se llama comentario; `print`, `func` y `x` son algunos identificadores, generalmente se usan para representar una variable; `1.5` y `10` estos números se llaman literales numéricos, son equivalentes a los números usados en la vida diaria; `'func(10) ='` Es un literal de cadena, se usan en lugares donde necesitas representar texto; `+` es un operador de suma, aquí el operador de suma se puede usar para sumar la variable `x` y el valor `1.5`.
 
 La clasificación anterior se realiza en realidad desde la perspectiva de un analizador lexicográfico. El análisis lexicográfico es el primer paso en el análisis del código fuente de Berry. Para escribir el código fuente correcto, comenzamos con la introducción lexicográfica más básica.
 
 ### Comentario
 
-Los comentarios son un texto que no genera ningún código. Se utilizan para hacer comentarios en el código fuente y ser leídos por personas, mientras que el compilador no interpretará su contenido. Berry admite comentarios de una sola línea y comentarios de bloque de líneas cruzadas. Los comentarios de una sola línea comienzan con el carácter “`#`' hasta el final del carácter de nueva línea. La nota rápida comienza con el texto “`#-`” y termina con el texto “`-#`”. El siguiente es un ejemplo del uso de anotaciones:
+Los comentarios son textos que no genera ningún código. Se utilizan para hacer comentarios en el código fuente y ser leídos por personas, mientras que el compilador no interpretará su contenido. Berry admite comentarios de una sola línea y comentarios de bloque de líneas cruzadas. Los comentarios de una sola línea comienzan con el carácter “`#`' hasta el final del carácter de nueva línea. La nota rápida comienza con el texto “`#-`” y termina con el texto “`-#`”. El siguiente es un ejemplo del uso de anotaciones:
 
 ``` berry
 #  Este es un comentario de línea
@@ -133,7 +133,7 @@ Similar al lenguaje C, los comentarios rápidos no admiten el anidamiento. El si
 
 ### Valor literal
 
-El valor literal es un valor fijo escrito directamente en el código fuente durante la programación. Los literales de Berry son enteros, números reales, booleanos, cadenas y nil. Por ejemplo, el valor `34` es una denominación entera.
+El valor literal es un valor fijo escrito directamente en el código fuente durante la programación. Los literales de Berry son números enteros, números reales, booleanos, cadenas y nil. Por ejemplo, el valor `34` es una denominación entera.
 
 #### Valor literal numérico
 
@@ -174,7 +174,7 @@ Los literales de cadena proporcionan algunas secuencias de escape para represent
 |          `\’`          | Apóstrofe                   |          `\"`          | Comillas dobles       |
 |          `\?`          | Signo de interrogación      |          `\0`          | Caracter Null         |
 
-<p align="center">Escape character sequence</p>
+<p align="center">Secuencia de Caracter de Escape</p>
 
 </div>
 
@@ -201,9 +201,9 @@ También puede usar secuencias de escape generalizadas, en forma de `\x` seguido
 
 Nil representa un valor nulo, y su valor literal está representado por la palabra clave `nil`.
 
-### identificador
+### Identificador
 
-Identificador es un nombre definido por el usuario, que comienza con un guión bajo o una letra, y luego consiste en una combinación de varios guiones bajos, letras o números. Al igual que la mayoría de los lenguajes, Berry distingue entre mayúsculas y minúsculas, por lo que los identificadores `A` y los identificadores `a` se resolverán en dos identificadores.
+El identificador es un nombre definido por el usuario, que comienza con un guión bajo o una letra, y luego consiste en una combinación de varios guiones bajos, letras o números. Al igual que la mayoría de los lenguajes, Berry distingue entre mayúsculas y minúsculas, por lo que los identificadores `A` y los identificadores `a` se resolverán en dos identificadores diferentes.
 
 ``` berry
 a
@@ -216,7 +216,7 @@ _
 
 ### Palabras clave
 
-Berry reserva los siguientes tokens como palabras clave de idioma:
+Berry reserva los siguientes tokens como palabras clave del lenguaje:
 
 ``` berry
 if elif else while for def
