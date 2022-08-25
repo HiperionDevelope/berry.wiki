@@ -7,7 +7,7 @@ Hay algunas funciones y clases que se pueden usar directamente en la biblioteca 
 
 ### 7.1.1 Función integrada
 
-#### Función `imprimir`
+#### Función `print`
 **Ejemplo**
 
 ``` python
@@ -35,14 +35,14 @@ input(prompt)
 
 **Descripción**
 
-`input` La función se usa para ingresar una línea de cadena de caracteres desde el dispositivo de entrada estándar. Esta función puede usar el parámetro `prompt` como un indicador de entrada, y el parámetro `prompt` debe ser de tipo cadena.
+La función `input` se usa para ingresar una línea de cadena de caracteres desde el dispositivo de entrada estándar. Esta función puede usar el parámetro `prompt` como un indicador de entrada, y el parámetro `prompt` debe ser de tipo cadena.
 Después de llamar a la función `input`, los caracteres se leerán desde el búfer del teclado hasta que se encuentre un carácter de nueva línea.
 
 ``` python
-input('por favor ingrese una cadena:') #por favor ingrese una cadena:
+input('por favor ingrese una cadena:') # por favor ingrese una cadena:
 ```
 
-`input` La función no regresa hasta que se presiona la tecla "Enter", por lo que el programa "atascado" y no es un error.
+La función `input` no regresa hasta que se presiona la tecla "Enter", por lo que el programa queda "atascado" y no es un error.
 
 #### Función `type`
 **Ejemplo**
@@ -59,7 +59,7 @@ type(valor)
 
 Esta función recibe un parámetro de cualquier tipo y devuelve el tipo del parámetro. El valor devuelto es una cadena que describe el tipo del parámetro. La siguiente tabla muestra los valores de retorno correspondientes a los principales tipos de parámetros:
 
-Tipo de parámetro|valor devuelto|Tipo de parámetro|valor devuelto
+Tipo de parámetro|Valor devuelto|Tipo de parámetro|Valor devuelto
 :---|:---|:---|:---
 Nil|`’nil’`|Integer|`’int’`
 Real|`’real’`|Boolean|`’bool’`
@@ -68,17 +68,17 @@ String|`’string’`|Instance|`’instance’`
 puntero nativo|`’ptr’`|
 
 ``` python
-type(0) #'int'
-type(0.5) #'real'
-type('hello') #'string'
-type(print) #'función'
+type(0) # 'int'
+type(0.5) # 'real'
+type('hello') # 'string'
+type(print) # 'función'
 ```
 
 #### Función `classname`
 **Ejemplo**
 
 ``` python
-classname(object)
+classname(objeto)
 ```
 
 **Descripción**
@@ -87,9 +87,9 @@ Esta función devuelve el nombre de clase (cadena) del parámetro.
 Por lo tanto, el parámetro debe ser una clase o instancia, y otros tipos de parámetros devolverán `nil`.
 
 ``` python
-classname(list) #'list'
-classname(list()) #'list'
-classname({}) #'map'
+classname(list) # 'list'
+classname(list()) # 'list'
+classname({}) # 'map'
 classname(0) # nil
 ```
 
@@ -97,7 +97,7 @@ classname(0) # nil
 **Ejemplo**
 
 ``` python
-classof(object)
+classof(objeto)
 ```
 
 **Descripción**
@@ -115,7 +115,7 @@ classof(0) # nil
 **Ejemplo**
 
 ``` python
-str(value)
+str(valor)
 ```
 
 **Descripción**
@@ -124,20 +124,20 @@ Esta función convierte los parámetros en cadenas y los devuelve. Las funciones
 
 ``` python
 str(0) # '0'
-str(nil) #'nil'
-str(list) #'list'
-str([0, 1, 2]) #'[0, 1, 2]'
+str(nil) # 'nil'
+str(list) # 'list'
+str([0, 1, 2]) # '[0, 1, 2]'
 ```
 
 ##### Función `number`
 
 ``` python
-number(value)
+number(valor)
 ```
 
 **Descripción**
 
-Esta función convierte la cadena o el número de entrada en un tipo numérico y lo devuelve. Si el parámetro de entrada es un número entero o real, devuelve directamente. Si es una cadena de caracteres, intente convertir la cadena de caracteres en un valor numérico en formato decimal. El número entero o real se juzgará automáticamente durante la conversión. Otros tipos devuelven `nil`.
+Esta función convierte la cadena o el número de entrada en un tipo numérico y lo devuelve. Si el parámetro de entrada es un número entero o real, devuelve directamente. Si es una cadena de caracteres, intenta convertir la cadena de caracteres en un valor numérico en formato decimal. El número entero o real se juzgará automáticamente durante la conversión. Otros tipos devuelven `nil`.
 
 **Ejemplo**
 
@@ -151,12 +151,12 @@ number(list) # nil
 ##### Función `int`
 
 ``` python
-int(value)
+int(valor)
 ```
 
 **Descripción**
 
-Esta función convierte la cadena o el número de entrada en un número entero y lo devuelve. Si el parámetro de entrada es un número entero, regresa directamente, si es un número real, descarta la parte decimal. Si es una cadena, intente convertir la cadena en un número entero en decimal. Otros tipos devuelven `nil`.
+Esta función convierte la cadena o el número de entrada en un número entero y lo devuelve. Si el parámetro de entrada es un número entero, regresa directamente, si es un número real, descarta la parte decimal. Si es una cadena, intenta convertir la cadena en un número entero en decimal. Otros tipos devuelven `nil`.
 Cuando el tipo de parámetro es una instancia, verificará si la instancia tiene un método `toint()`, si lo hay, se utilizará el valor de retorno del método.
 
 **Ejemplo**
@@ -165,19 +165,19 @@ Cuando el tipo de parámetro es una instancia, verificará si la instancia tiene
 int(5) # 5
 int(45.6) # 45
 int('50') # 50
-int('0x10) # 16 - hex literal are valid
+int('0x10) # 16 - literal hexadecimal es válido
 int(list) # nil
 `````
 
 ##### Función `real`
 
 ``` python
-real(value)
+real(valor)
 ```
 
 **Descripción**
 
-Esta función convierte la cadena o el número de entrada en un número real y lo devuelve. Si el parámetro de entrada es un número real, devolverá directamente, si es un número entero, se convertirá en un número real. Si es una cadena, intente convertir la cadena en un número real en decimal.
+Esta función convierte la cadena o el número de entrada en un número real y lo devuelve. Si el parámetro de entrada es un número real, devolverá directamente, si es un número entero, se convertirá en un número real. Si es una cadena, intenta convertir la cadena en un número real en decimal.
 Otros tipos devuelven `nil`.
 
 **Ejemplo**
@@ -192,7 +192,7 @@ real(list) # nil
 ##### Función `bool`
 
 ``` python
-bool(value)
+bool(valor)
 ```
 
 **Descripción**
@@ -206,14 +206,14 @@ La conversión sigue las siguientes reglas:
     de lo contrario, se convierte en `verdadero`.
 - **Número real**: cuando el valor es `0.0`, se convierte en `falso`,
     de lo contrario, se convierte en `verdadero`.
-- **Cadena**: cuando el valor es "" (cadena vacía) se concerta en `falso`
+- **Cadena**: cuando el valor es "" (cadena vacía) se convierte en `falso`
     de lo contrario, se convierte en `verdadero`.
 - **Comobj** y **Comptr**: cuando el puntero interno es `NULL` es
     convertido a `falso`, de lo contrario se convierte a `verdadero`.
 - **Instancia**: si la instancia contiene un método `tobool()`,
     se utilizará el valor de retorno del método,
     de lo contrario, se convertirá en `verdadero`.
-- Todos los demás tipos: convertir a `verdadero`.
+- Todos los demás tipos: convierte a `verdadero`.
 
 **Ejemplo**
 
@@ -245,7 +245,7 @@ size(valor)
 **Descripción**
 
 Esta función devuelve el tamaño de la cadena de entrada. Si el parámetro de entrada no es una cadena, se devuelve 0. La longitud de la cadena se calcula en bytes.
-Esta función también funciona para instancias de `lista` y `mapa` y devuelve el número de elementos.
+Esta función también funciona para instancias de `list` y `map` y devuelve el número de elementos.
 
 **Ejemplo**
 
@@ -260,7 +260,7 @@ size({"a":1}) # 1
 ##### Función `super`
 
 ``` python
-super(object)
+super(objeto)
 ```
 
 **Descripción**
@@ -273,9 +273,9 @@ Consulte el capítulo 6 sobre el comportamiento mágico de `super(objeto)` al ll
 **Ejemplo**
 
 ``` python
-class mylist: list end
-l = mylist() # classname(l) -->'mylist'
-sl = super(l) # classname(sl) -->'list'
+class mi_lista: lista end
+l = mi_lista() # classname(l) -->'mi_lista'
+sl = super(l) # classname(sl) -->'lista'
 ```
 
 ##### Función `assert`
@@ -287,7 +287,7 @@ assert(expresión, mensaje)
 
 **Descripción**
 
-Esta función se utiliza para implementar la función de aserción. `assert` La función acepta un parámetro. Cuando el valor del parámetro es `false` o `nil`, la función activará un error de aserción; de lo contrario, la función no tendrá ningún efecto. Cabe señalar que incluso si el parámetro es un valor equivalente a `false` en operaciones lógicas (por ejemplo, `0`), no generará un error de aserción. El parámetro `mensaje` es opcional y debe ser una cadena. Si se utiliza este parámetro, la información de texto proporcionada en `message` se mostrará cuando se produzca un error de aserción; de lo contrario, se mostrará el mensaje predeterminado "`Assert Fail`".
+Esta función se utiliza para implementar la función de aserción. La función `assert` acepta un parámetro. Cuando el valor del parámetro es `false` o `nil`, la función activará un error de aserción; de lo contrario, la función no tendrá ningún efecto. Cabe señalar que incluso si el parámetro es un valor equivalente a `false` en operaciones lógicas (por ejemplo, `0`), no generará un error de aserción. El parámetro `mensaje` es opcional y debe ser una cadena. Si se utiliza este parámetro, la información de texto proporcionada en `message` se mostrará cuando se produzca un error de aserción; de lo contrario, se mostrará el mensaje predeterminado "`Assert Fail`".
 
 **Ejemplo**
 
@@ -310,7 +310,7 @@ compile(nombre_archivo, 'file')
 
 **Descripción**
 
-Esta función compila el código fuente de Berry en una función. El código fuente puede ser una cadena o un archivo de texto. `compilar` El primer parámetro de la función es una cadena, y el segundo parámetro es una cadena `'cadena'` o `'archivo'`. Cuando el segundo parámetro es `'cadena'` o no hay un segundo parámetro, la función `compilar` compilará el primer parámetro como código fuente. Cuando el segundo parámetro es `'file'`, la función `compilar` compilará el archivo correspondiente al primer parámetro. Si la compilación es exitosa, `compile` devolverá la función compilada; de lo contrario, devolverá `nil`.
+Esta función compila el código fuente de Berry en una función. El código fuente puede ser una cadena o un archivo de texto. El primer parámetro de la función `compile` es una cadena, y el segundo parámetro es una `'cadena'` o `'archivo'`. Cuando el segundo parámetro es `'cadena'` o no hay un segundo parámetro, la función `compile` compilará el primer parámetro como código fuente. Cuando el segundo parámetro es `'file'`, la función `compile` compilará el archivo correspondiente al primer parámetro. Si la compilación es exitosa, `compile` devolverá la función compilada; de lo contrario, devolverá `nil`.
 
 **Ejemplo**
 
@@ -321,7 +321,7 @@ compile('test.be','file')
 
 ### Clase `list`
 
-`list` es un tipo incorporado, que es un contenedor de almacenamiento secuencial que admite la lectura y escritura de subíndices. `lista` Similar a las matrices en otros lenguajes de programación. La obtención de una instancia de la clase `lista` se puede construir usando un par de corchetes: `[]` generará una instancia vacía de `lista`, y `[expr, expr, ...]` generará una `lista` ejemplo con varios elementos. También se puede instanciar llamando a la clase `list`: ejecutar `list()` obtendrá una instancia vacía de `list`, y `list(expr, expr, ...)` devolverá una instancia con varios elementos.
+`list` es un tipo incorporado, y define un contenedor de almacenamiento secuencial que admite la lectura y escritura de subíndices. Es similar a las matrices en otros lenguajes de programación. La obtención de una instancia de la clase `list` se puede construir usando un par de corchetes: `[]` generará una instancia vacía de `list`, y `[expr, expr, ...]` generará una `list` ejemplo con varios elementos. También se puede instanciar llamando a la clase `list`: ejecutar `list()` obtendrá una instancia vacía de `list`, y `list(expr, expr, ...)` devolverá una instancia con varios elementos.
 
 #### Método `list` (Constructor)
 
@@ -329,7 +329,7 @@ Inicializa el contenedor `list`. Este método puede aceptar de 0 a múltiples pa
 
 #### Método `tostring`
 
-Serializa la instancia de `list` en una cadena y devuélvala. Por ejemplo, el resultado de ejecutar `[1, [], 1.5].tostring()` es `'[1, [], 1.5]''.
+Serializa la instancia de `list` en una cadena y la devuelve. Por ejemplo, el resultado de ejecutar `[1, [], 1.5].tostring()` es `'[1, [], 1.5]''.
 Si el contenedor `list` se refiere a sí mismo, la posición correspondiente utilizará puntos suspensivos en lugar del valor específico:
 
 ``` python
@@ -340,7 +340,7 @@ print(l) # [[...], 2]
 
 #### Método `concat`
 
-Convierte cada elemento de la lista en cadenas y concatena usando la cadena proporcionada.
+Convierte cada elemento de la lista en cadenas y la concatena usando la cadena proporcionada.
 
 ``` python
 l = [1, 2, 3]
@@ -350,49 +350,49 @@ l.concat(", ")  # '1, 2, 3'
 
 #### Método `push`
 
-Agrega un elemento al final del contenedor `list`. El prototipo de este método es `push(value)`, el parámetro `value` es el valor que se agregará, y el valor agregado se almacena al final del contenedor `list`. La operación de agregar aumenta el número de elementos en el contenedor `list` en 1. Puede agregar cualquier tipo de valor a la instancia de `lista`.
+Agrega un elemento al final del contenedor `list`. El prototipo de este método es `push(valor)`, el parámetro `valor` es el valor que se agregará, y el valor agregado se almacena al final del contenedor `list`. La operación de agregar aumenta el número de elementos en el contenedor `list` en 1. Puede agregar cualquier tipo de valor a la instancia de `lista`.
 
 #### Método `insert`
 
-Inserta un elemento en la posición especificada del contenedor `list`. El prototipo de este método es `insert(index, value)`, el parámetro `index` es la posición a insertar, y `value` es el valor a insertar. Después de insertar un elemento en la posición `index`, todos los elementos que originalmente comenzaron desde esta posición se moverán hacia atrás un elemento. La operación de inserción aumenta el número de elementos en el contenedor `list` en 1. Puede insertar cualquier tipo de valor en el contenedor `list`.
+Inserta un elemento en la posición especificada del contenedor `list`. El prototipo de este método es `insert(indice, valor)`, el parámetro `indice` es la posición a insertar, y `valor` es el valor a insertar. Después de insertar un elemento en la posición `indice`, todos los elementos que originalmente comenzaron desde esta posición se moverán hacia atrás un elemento. La operación de inserción aumenta el número de elementos en el contenedor `list` en 1. Puede insertar cualquier tipo de valor en el contenedor `list`.
 
 Supongamos que el valor de una instancia de `lista` `l` es `[0, 1, 2]`, e insertamos una cadena `'cadena'` en la posición 1, y necesitamos llamar a `l.insert(1, 'cadena')`. Finalmente, el nuevo valor de `lista` es `[0, 'cadena', 1, 2]`.
 
-Si el número de elementos en un contenedor `list` es *S*, el rango de valores de la posición de inserción es {*i* ∈ ℤ : − *S* ≤ *i* \< *S*}. Cuando la posición de inserción es positiva, indexe hacia atrás desde el principio del contenedor `list`; de lo contrario, indexe hacia adelante desde el final del contenedor `list`.
+Si el número de elementos en un contenedor `list` es *S*, el rango de valores de la posición de inserción es {*i* ∈ ℤ : − *S* ≤ *i* \< *S*}. Cuando la posición de inserción es positiva, indexa hacia atrás desde el principio del contenedor `list`; de lo contrario, indexa hacia adelante desde el final del contenedor `list`.
 
 #### Método `remove`
 
-Quitar un elemento del contenedor. El prototipo de este método es `remove(index)`, y el parámetro `index` es la posición del elemento a eliminar. Después de eliminar el elemento, el elemento detrás del elemento eliminado avanzará un elemento y la cantidad de elementos en el contenedor se reducirá en 1. Al igual que el método `insert`, el método `remove` también puede usar índices positivos o negativos.
+Quita un elemento del contenedor. El prototipo de este método es `remove(indice)`, y el parámetro `indice` es la posición del elemento a eliminar. Después de eliminar el elemento, el elemento detrás del elemento eliminado avanzará un elemento y la cantidad de elementos en el contenedor se reducirá en 1. Al igual que el método `insert`, el método `remove` también puede usar índices positivos o negativos.
 
 #### Método `item`
 
-Obtenga un elemento en el contenedor `list`. El prototipo de este método es `item(index)`, el parámetro `index` es el índice del elemento a obtener, y el valor de retorno del método es el elemento en la posición del índice. `list` El contenedor admite múltiples métodos de indexación:
+Obtiene un elemento en el contenedor `list`. El prototipo de este método es `item(indice)`, el parámetro `indice` es el índice del elemento a obtener, y el valor de retorno del método es el elemento en la posición del índice. `list` El contenedor admite múltiples métodos de indexación:
 
 - Índice entero: El valor del índice puede ser un número entero positivo o un
-    entero negativo. Si el índice es negativo, es relativo a
-    el final de la lista; es decir, `-1` indica el último elemento de la lista.
-    El valor de retorno de `item` es el elemento en el índice
-    posición. Si la posición del índice excede el número de elementos en
+    entero negativo. Si el índice es negativo, es relativo al
+    final de la lista; es decir, `-1` indica el último elemento de la lista.
+    El valor de retorno de `item` es el elemento en la posición del índice.
+    Si la posición del índice excede el número de elementos en
     el contenedor o está antes del elemento 0, el método `item`
-    devuelve `nulo`.
+    devuelve `nil`.
 
--   `list` Index: Using a list of integers as an index, `item` returns a
+-   Índice `list`: Utilizando una lista de enteros como índice, `item` devuelve una
     `lista`, y cada elemento en el valor devuelto `lista` es un elemento
     correspondiente a cada índice entero en el parámetro `lista`. los
     el valor de la expresión `[3, 2, 1].item([0, 2])` es `[3, 1]`. Si una
     tipo de elemento en el parámetro `lista` no es un número entero, entonces el
     el valor en esa posición en el valor de retorno `lista` es `nil`.
 
-- Índice `rango`: Usando un rango de enteros como índice, `item` devuelve un
-    `lista`. El valor devuelto almacena los elementos indexados de `list`
-    desde el límite inferior hasta el límite superior del parámetro `rango`. Si
+- Índice `range`: Usando un rango de enteros como índice, `item` devuelve una
+    `lista`. El valor devuelto almacena los elementos indexados de la `lista`
+    desde el límite inferior hasta el límite superior del parámetro `range`. Si
     el índice excede el rango de índice de la 'lista' indexada, el retorno
     value `list` usará `nil` para llenar la posición más allá del índice.
 
 #### Método `setitem`
 
-Establece el valor de la posición especificada en el contenedor. El prototipo de este método es `setitem(index, value)`, `index` es la posición del elemento a escribir y `value` es el valor a escribir.
-`index` es el valor de índice entero de la posición de escritura. Las posiciones de índice fuera del rango de índice del contenedor harán que `setitem` no se ejecute.
+Establece el valor de la posición especificada en el contenedor. El prototipo de este método es `setitem(indice, valor)`, `indice` es la posición del elemento a escribir y `valor` es el valor a escribir.
+`indice` es el valor de índice entero de la posición de escritura. Las posiciones de índice fuera del rango de índice del contenedor harán que `setitem` no se ejecute.
 
 #### Método `size`
 
@@ -400,7 +400,7 @@ Devuelve el número de elementos en el contenedor, que es la longitud del conten
 
 #### Método `resize`
 
-Restablecer `lista` la longitud del contenedor. El prototipo de este método es `resize(count)`, y el parámetro `count` es la nueva longitud del contenedor. Al usar `resize` para aumentar la longitud del contenedor, el nuevo elemento se inicializará en `nil`. El uso de `resize` para reducir la longitud del contenedor descartará algunos elementos al final del contenedor. P.ej:
+Restablece la `lista` a la longitud del contenedor. El prototipo de este método es `resize(count)`, y el parámetro `count` es la nueva longitud del contenedor. Al usar `resize` para aumentar la longitud del contenedor, el nuevo elemento se inicializará en `nil`. El uso de `resize` para reducir la longitud del contenedor descartará algunos elementos al final del contenedor. P.ej:
 
 ``` python
 l = [1, 2, 3]
@@ -422,7 +422,7 @@ Cambia la lista en el lugar e invierte el orden de los elementos. También devue
 
 ### Clase `map`
 
-La clase `map` es un tipo de clase incorporado que se utiliza para proporcionar un contenedor desordenado de pares clave-valor. Dentro del intérprete de Berry, `map` usa la tabla Hash para implementar. Puede utilizar pares de llaves para construir un contenedor `mapa`. El uso de un par de llaves vacías `{}` generará una instancia de `mapa` vacía. Si necesita construir una instancia de `map` que no esté vacía, use dos puntos para separar la clave y el valor, y use un punto y coma para separar varios pares clave-valor. Por ejemplo, `{0: 1, 2: 3}` tiene dos pares clave-valor (0,1) y (2,3). También puede obtener una instancia de `mapa` vacía llamando a la clase `mapa`.
+La clase `map` es un tipo de clase incorporado que se utiliza para proporcionar un contenedor desordenado de pares clave-valor. Dentro del intérprete de Berry, `map` usa la tabla Hash para su implementación. Puede utilizar pares de llaves para construir un contenedor `map`. El uso de un par de llaves vacías `{}` generará una instancia de `map` vacía. Si necesita construir una instancia de `map` que no esté vacía, use dos puntos para separar la clave y el valor, y use un punto y coma para separar varios pares clave-valor. Por ejemplo, `{0: 1, 2: 3}` tiene dos pares clave-valor (0,1) y (2,3). También puede obtener una instancia de `map` vacía llamando a la clase `map`.
 
 #### Método `map` (Constructor)
 
@@ -436,20 +436,20 @@ Serializa `map` como una cadena y regresa. La cadena serializada es similar a la
 ``` python
 m = {'map': nil,'texto':'hola'}
 m['map'] = m
-print(m) # {'text':'hola','map': {...}}
+print(m) # {'texto':'hola','map': {...}}
 ```
 
 #### Método `insert`
 
-Inserte un par clave-valor en el contenedor `mapa`. El prototipo de este método es `insert(key, value)`, el parámetro `key` es la clave a insertar, y `value` es el valor a insertar. Si el `map` clave que se va a insertar existe en el contenedor, se actualizará el par clave-valor original.
+Inserta un par clave-valor en el contenedor `map`. El prototipo de este método es `insert(llave, valor)`, el parámetro `llave` es la clave a insertar, y `valor` es el valor a insertar. Si el `map` clave que se va a insertar existe en el contenedor, se actualizará el par clave-valor original.
 
 #### Método `remove`
 
-Elimina un par clave-valor del contenedor `map`. El prototipo de este método es `remove(key)`, y el parámetro `key` es la clave del par clave-valor que se eliminará.
+Elimina un par clave-valor del contenedor `map`. El prototipo de este método es `remove(llave)`, y el parámetro `llave` es la clave del par clave-valor que se eliminará.
 
 #### Método `item`
 
-Obtenga un valor en el contenedor `map`. El prototipo de este método es `item(key)`, el parámetro `key` es la clave del valor a obtener, y el valor de retorno del método es el valor correspondiente a la clave.
+Obtiene un valor en el contenedor `map`. El prototipo de este método es `item(llave)`, el parámetro `llave` es la clave del valor a obtener, y el valor de retorno del método es el valor correspondiente a la clave.
 
 #### Método `setitem`
 
@@ -461,11 +461,11 @@ Devuelve el número de pares clave-valor del contenedor `map`, que es la longitu
 
 #### Método `contains`
 
-Devuelve `true` booleano si se encuentra un par clave-valor coincidente en el contenedor `map`; de lo contrario, `false`. El prototipo de este método es `contains(key)`.
+Devuelve `true` booleano si se encuentra un par clave-valor coincidente en el contenedor `map`; de lo contrario, `false`. El prototipo de este método es `contains(llave)`.
 
 #### Método `find`
 
-Devuelve el valor correspondiente a la clave especificada en el contenedor. El prototipo de este método es `find(key)` o `find(key, defaultvalue)`, `key` es la clave del par clave-valor al que se accederá, y `defaultvalue` es el valor predeterminado devuelto si la clave no se encuentra. Si no se especifica ningún valor predeterminado, se devuelve `nil` en su lugar.
+Devuelve el valor correspondiente a la clave especificada en el contenedor. El prototipo de este método es `find(llave)` o `find(llave, valor_defecto)`, `llave` es la clave del par clave-valor al que se accederá, y `valor_defecto` es el valor predeterminado devuelto si la clave no se encuentra. Si no se especifica ningún valor predeterminado, se devuelve `nil` en su lugar.
 
 ### Clase `range`
 
@@ -536,7 +536,7 @@ b = bytes("AA", -4)
 print(b)   # bytes('AA000000')
 
 b = bytes("1122334455", -4)
-atributo_error: tamaño del objeto en bytes si es fijo y no se puede cambiar el tamaño
+atributo_error: tamaño del objeto en bytes es fijo y no se puede cambiar el tamaño
 ```
 
 **Opción 4: asignación de memoria**
@@ -573,7 +573,7 @@ size(b)    # 5
 
 #### Método `tostring`
 
-Muestra una forma legible por humanos de la matriz de bytes en hexadecimal. Por defecto, muestra solo los primeros 32 caracteres. Puede solicitar más caracteres agregando un argumento int con la cantidad máxima de bytes que desea convertir. `tostring` se usa internamente cuando imprimes un objeto. `print(b)` es equivalente a `print(b.tostring())`. Es diferente de `asstring`, que convierte una matriz de bytes en el objeto de cadena de bajo nivel equivalente sin ninguna codificación.
+Muestra una forma legible por humanos la matriz de bytes en hexadecimal. Por defecto, muestra solo los primeros 32 caracteres. Puede solicitar más caracteres agregando un argumento int con la cantidad máxima de bytes que desea convertir. `tostring` se usa internamente cuando se imprime un objeto. `print(b)` es equivalente a `print(b.tostring())`. Es diferente de `asstring`, que convierte una matriz de bytes en el objeto de cadena de bajo nivel equivalente sin ninguna codificación.
 
 
 ``` python
@@ -648,7 +648,6 @@ print(c)            # bytes('3344')
 
 Puede acceder a bytes individuales como enteros, para leer y escribir. Los valores que no están en el rango de 0 a 255 se cortan silenciosamente.
 
-
 ``` python
 b = bytes("010203")
 print(b[0])         # 1
@@ -709,7 +708,7 @@ print(c)          # bytes('1122')bytes('1122')
 
 #### Métodos `get, geti`
 
-Lea un valor de 1/2/4 bytes de cualquier desplazamiento en la matriz de bytes. El modo estándar es little endian, si especifica un tamaño negativo, habilita big endian. `get` devuelve valores sin firmar, mientras que `geti` devuelve valores con signo.
+Lea un valor de 1/2/4 bytes de cualquier desplazamiento en la matriz de bytes. El modo estándar es little endian, si se especifica un tamaño negativo habilita big endian. `get` devuelve valores sin signo, mientras que `geti` devuelve valores con signo.
 
 ```
 b.get(<offset>, <size>) ->  objeto de bytes
@@ -819,7 +818,7 @@ print(b)               # bytes('DEADBEEF0011')
 
 #### Métodos `getfloat` y `setfloat`
 
-Similar a `get/set`, permite leer o escribir un valor flotante de 32 bits.
+Similar a `get/set`, permite leer o escribir un valor en coma flotante de 32 bits.
 
 ```
 b.getfloat(<offset>)
@@ -862,7 +861,7 @@ c._buffer()   # <ptr: 0x600000c2c390>
 #  cambiemos un byte para probarlo
 c[0] = 254
 print(c)  # bytes('FE223344')
-print(b1) # bytes('FE223344') -- b1 was changed
+print(b1) # bytes('FE223344') -- b1 ha cambiado
 
 #  reasignar c al mapa b2
 c._change_buffer(b2._buffer())
@@ -895,25 +894,25 @@ Si hay un error de sintaxis en el texto JSON, la función devolverá `nil`.
 | `matriz`      | `lista`           |
 | `objeto`      | `mapa`            |
 
-Reglas de conversión de tipo JSON a tipo Berry
+_Tabla 9: Reglas de conversión de tipo JSON a tipo Berry_
 
 **Ejemplo**
 
 ``` python
 import json
 json.load('0') # 0
-json.load('[{"name": "liu", "age": 13}, 10.0]') # [{'name':'liu','age': 13}, 10]
+json.load('[{"nombre": "liu", "edad": 13}, 10.0]') # [{'nombre':'liu','edad': 13}, 10]
 ```
 
 #### Función `dump`
 
 ``` python
-dump(object, ['format'])
+dump(objectp, ['formato'])
 ```
 
 **Descripción**
 
-Esta función se usa para serializar el objeto Berry en texto JSON. Las reglas de conversión para la serialización se muestran en la Tabla <a href="#tab::berry2json_rule" data-reference-type="ref" data-reference="tab::berry2json_rule">1.2</a> .
+Esta función se usa para serializar el objeto Berry en texto JSON. Las reglas de conversión para la serialización se muestran en la <a href="#tab::berry2json_rule" data-reference-type="ref" data-reference="tab::berry2json_rule">Tabla 10</a> .
 
 | **Tipo berry**  | **Tipo JSON** |
 |:---------------:|:-------------:|
@@ -925,9 +924,10 @@ Esta función se usa para serializar el objeto Berry en texto JSON. Las reglas d
 | `mapa` Clave de | `cadena`      |
 | otro            | `cadena`      |
 
-Reglas de conversión de tipo Berry a tipo JSON
+_Tabla 10: Reglas de conversión de tipo Berry a tipo JSON_
 
 **Ejemplo**
+
 ``` python
 import json
 json.dump('string') #'"string"'
@@ -949,12 +949,12 @@ json.dump({0:'item 0','list': [0, 1, 2],'func': print},'format')
 
 ### Módulo matemático
 
-Este módulo se utiliza para proporcionar soporte para funciones matemáticas, como las funciones trigonométricas y las funciones de raíz cuadrada de uso común. Para usar el módulo matemático, primero use la instrucción `importar matemáticas` para importar.
+Este módulo se utiliza para proporcionar soporte para funciones matemáticas, como las funciones trigonométricas y las funciones de raíz cuadrada de uso común. Para usar el módulo matemático, primero use la instrucción `import math`.
 Todos los ejemplos de esta sección asumen que el módulo se ha importado correctamente.
 
 #### Constante `pi`
 
-El valor aproximado de Pi *π*, un tipo de número real, aproximadamente igual a 3.141592654.
+El valor de Pi *π* es un tipo de número real, aproximadamente igual a 3.141592654.
 
 **Ejemplo**
 
@@ -965,12 +965,12 @@ math.pi # 3.14159
 #### Función `abs`
 
 ``` python
-abs(value)
+abs(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor absoluto del parámetro, que puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. `abs` El tipo de retorno de la función es un número real.
+Esta función devuelve el valor absoluto del parámetro, que puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función `abs` es un número real.
 
 **Ejemplo**
 
@@ -982,12 +982,12 @@ math.abs(1.5) # 1.5
 #### Función `ceil`
 
 ``` python
-ceil(value)
+ceil(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor redondeado hacia arriba del parámetro, es decir, el valor entero más pequeño mayor o igual que el parámetro. El parámetro puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve el valor redondeado hacia arriba del parámetro, es decir, el valor entero más pequeño mayor o igual que el parámetro. El parámetro puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -999,12 +999,12 @@ math.ceil(1.5) # 2
 #### Función `floor`
 
 ``` python
-floor(value)
+floor(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor redondeado hacia abajo del parámetro, que no es mayor que el valor entero máximo del parámetro. El parámetro puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve el valor redondeado hacia abajo del parámetro, que no es mayor que el valor entero máximo del parámetro. El parámetro puede ser un número entero o un número real. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1016,7 +1016,7 @@ math.floor(1.5) # 1
 #### Función `sin`
 
 ``` python
-sin(value)
+sin(valor)
 ```
 
 **Descripción**
@@ -1033,13 +1033,13 @@ math.sin(math.pi * 0.5) # 1
 #### Función `cos`
 
 ``` python
-cos(value)
+cos(valor)
 ```
 
 **Descripción**
 
 Esta función devuelve el valor de la función coseno del parámetro.
-El parámetro puede ser un número entero o un número real en radianes. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+El parámetro puede ser un número entero o un número real en radianes. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1051,13 +1051,13 @@ math.cos(math.pi) # -1
 #### Función `tan`
 
 ``` python
-tan(value)
+tan(valor)
 ```
 
 **Descripción**
 
 Esta función devuelve el valor de la función tangente del parámetro. El parámetro puede ser un número entero o un número real, en radianes.
-Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1069,12 +1069,12 @@ math.tan(math.pi / 4) # 1
 #### Función `asin`
 
 ``` python
-asin(value)
+asin(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor de la función arcoseno del parámetro. El parámetro puede ser un número entero o un número real. El rango de valores es \[−1,1\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real y la unidad es radianes.
+Esta función devuelve el valor de la función arco seno del parámetro. El parámetro puede ser un número entero o un número real. El rango de valores es \[−1,1\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real y la unidad es radianes.
 
 **Ejemplo**
 
@@ -1085,12 +1085,14 @@ math.asin(0.5) * 180 / math.pi # 30
 
 #### Función `acos`
 
-``` python acos(valor) ```
+``` python
+acos(valor)
+ ```
 
 **Descripción**
 
 Esta función devuelve el valor de la función de arco coseno del parámetro.
-El parámetro puede ser un número entero o un número real. El rango de valores es \[−1,1\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real y la unidad es radianes.
+El parámetro puede ser un número entero o un número real. El rango de valores es \[−1,1\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real y la unidad es radianes.
 
 **Ejemplo**
 
@@ -1102,13 +1104,13 @@ math.acos(0) # 1.5708
 #### Función `atán`
 
 ``` python
-atan(value)
+atan(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor de la función arcotangente del parámetro.
-El parámetro puede ser un número entero o un número real. El rango de valores es \[−∞,+∞\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro.
+Esta función devuelve el valor de la función arco tangente del parámetro.
+El parámetro puede ser un número entero o un número real. El rango de valores es \[−∞,+∞\]. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero.
 El tipo de retorno de la función es un número real y la unidad es radianes.
 
 **Ejemplo**
@@ -1120,7 +1122,7 @@ math.atan(1) * 180 / math.pi # 45
 #### Función `sinh`
 
 ``` python
-sinh(value)
+sinh(valor)
 ```
 
 **Descripción**
@@ -1137,12 +1139,12 @@ math.sinh(1) # 1.1752
 #### Función `cosh`
 
 ``` python
-cosh(value)
+cosh(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor de la función coseno hiperbólico del parámetro. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro.
+Esta función devuelve el valor de la función coseno hiperbólico del parámetro. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero.
 El tipo de retorno de la función es un número real.
 
 **Ejemplo**
@@ -1154,12 +1156,12 @@ math.cosh(1) # 1.54308
 #### Función `tanh`
 
 ``` python
-tanh(value)
+tanh(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor de la función tangente hiperbólica del parámetro. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro.
+Esta función devuelve el valor de la función tangente hiperbólica del parámetro. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero.
 El tipo de retorno de la función es un número real.
 
 **Ejemplo**
@@ -1171,12 +1173,12 @@ math.tanh(1) # 0.761594
 #### Función `sqrt`
 
 ``` python
-sqrt(value)
+sqrt(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve la raíz cuadrada del argumento. El parámetro de esta función no puede ser negativo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve la raíz cuadrada del argumento. El parámetro de esta función no puede ser negativo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1187,12 +1189,12 @@ math.sqrt(2) # 1.41421
 #### Función `exp`
 
 ``` python
-exp(value)
+exp(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el valor de la función exponencial del parámetro en función de la constante natural *e*. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve el valor de la función exponencial del parámetro en función de la constante natural *e*. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1202,27 +1204,29 @@ math.exp(1) # 2.71828
 
 #### Función `log`
 
-``` python log(valor) ```
+``` python
+log(valor)
+```
 
 **Descripción**
 
-Esta función devuelve el logaritmo natural del argumento. El parámetro debe ser un número positivo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve el logaritmo natural del argumento. El parámetro debe ser un número positivo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
 ``` python
-log(value)
+log(valor)
 ```
 
 #### Función `log10`
 
 ``` python
-log10(value)
+log10(valor)
 ```
 
 **Descripción**
 
-Esta función devuelve el logaritmo del parámetro en base 10. El parámetro debe ser un número positivo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real.
+Esta función devuelve el logaritmo del parámetro en base 10. El parámetro debe ser un número positivo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real.
 
 **Ejemplo**
 
@@ -1233,12 +1237,12 @@ math.log10(10) # 1
 #### Función `deg`
 
 ``` python
-deg(value)
+deg(valor)
 ```
 
 **Descripción**
 
-Esta función se utiliza para convertir radianes en ángulos. La unidad del parámetro es radianes. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real y la unidad es un ángulo.
+Esta función se utiliza para convertir radianes en ángulos. La unidad del parámetro es radianes. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real y la unidad es un ángulo.
 
 **Ejemplo**
 
@@ -1249,12 +1253,12 @@ math.deg(math.pi) # 180
 #### Función `rad`
 
 ``` python
-rad(value)
+rad(valor)
 ```
 
 **Descripción**
 
-Esta función se utiliza para convertir ángulos a radianes. La unidad del parámetro es el ángulo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primer parámetro. El tipo de retorno de la función es un número real y la unidad es radianes.
+Esta función se utiliza para convertir ángulos a radianes. La unidad del parámetro es el ángulo. Si no hay parámetros, la función devuelve `0`, si hay varios parámetros, solo se procesa el primero. El tipo de retorno de la función es un número real y la unidad es radianes.
 
 **Ejemplo**
 
@@ -1281,7 +1285,7 @@ math.pow(2, 3) # 8
 #### Función `srand`
 
 ``` python
-srand(value)
+srand(valor)
 ```
 
 **Descripción**
@@ -1333,15 +1337,15 @@ dump(ts)
 
 **Descripción**
 
-La marca de tiempo de entrada `ts` se convierte en un `mapa` de tiempo, y la correspondencia clave-valor se muestra en la siguiente tabla:
+La marca de tiempo de entrada `ts` se convierte en un `map` de tiempo, y la correspondencia clave-valor se muestra en la siguiente tabla:
 
 | **clave**            | **valor**        | **clave** | **valor**     | **clave** | **valor**       |
 |:--------------------:|:----------------:|:---------:|:-------------:|:---------:|:---------------:|
-| `'año'`              | Año (desde 1900) | `'mes'`   | Mes (1-12)    | `'día'`   | Día (1-31)      |
-| `'hora'`             | Hora (0-23)      | `'min'`   | Puntos (0-59) | `'seg'`   | Segundos (0-59) |
-| `'día de la semana'` | Semana (1-7)     |           |               |           |                 |
+| `'year'`             | Año (desde 1900) | `'month'` | Mes (1-12)    | `'day'`   | Día (1-31)      |
+| `'hour'`             | Hora (0-23)      | `'min'`   | Puntos (0-59) | `'sec'`   | Segundos (0-59) |
+| `'weekday'`          | Semana (1-7)     |           |               |           |                 |
 
-`time.dump` La relación clave-valor del valor de retorno de la función
+_Tabla 11: La relación clave-valor del valor de retorno de la función `time.dump`_
 
 #### Función `clock`
 
@@ -1353,34 +1357,38 @@ clock()
 
 Esta función devuelve el tiempo transcurrido desde el inicio de la ejecución del intérprete hasta que se llama a la función en segundos. El valor de retorno de esta función es del tipo "real" y su precisión de tiempo está determinada por la plataforma específica.
 
-### Módulo de cadena
+### Módulo de cadena (string)
 
-El módulo String proporciona funciones de procesamiento de cadenas.
+El módulo `cadena` proporciona funciones de procesamiento de cadenas.
 
-Para usar el módulo de cadena, primero use la instrucción `importar cadena` para importar. Todos los ejemplos de esta sección asumen que el módulo se ha importado correctamente.
+Para usar el módulo de cadena, primero use la instrucción `import string`. Todos los ejemplos de esta sección asumen que el módulo se ha importado correctamente.
 
 #### Función `count`
 
 ```
-string.count(s, sub[, begin[, end]])
+string.count(s, sub[, inicio[, fin]])
 ```
-Cuenta el número de ocurrencias de la subcadena en la cadena s. Busque desde la posición entre `begin` y `end` de `s` (el valor predeterminado es 0 y tamaño(s)).
+
+Cuenta el número de ocurrencias de la subcadena en la cadena s. Busque desde la posición entre `inicio` y `fin` de `s` (el valor predeterminado es 0 y tamaño(s)).
 
 #### Función `split`
 
 ```
 string.split(s, pos)
 ```
+
 Divide la cadena s en dos subcadenas en la posición `pos` y devuelve la lista de esas cadenas.
+
 ```
 string.split(s, sep[, num])
 ```
+
 Divide la cadena s en subcadenas dondequiera que ocurra sep, y devuelve la lista de esas cadenas. Dividir como máximo un número de veces (el valor predeterminado es string.count(s, sep)).
 
 #### Función `find`
 
 ```
-string.find(s, sub[, begin[, end]])
+string.find(s, sub[, inicio[, fin]])
 ```
 
 Compruebe si la cadena s contiene la subcadena sub. Si se especifican el inicio y el final (el valor predeterminado es 0 y el tamaño(s)), se buscarán en este rango.
@@ -1388,22 +1396,25 @@ Compruebe si la cadena s contiene la subcadena sub. Si se especifican el inicio 
 #### Función `hex`
 
 ```
-hex(number)
+hex(numero)
 ```
 
 Convertir número a cadena hexadecimal.
 
 #### Función `byte`
+
 ```
 byte(s)
 ```
+
 Obtiene el valor del código del primer byte de la cadena s.
 
 #### Función `char`
 
 ```
-char(number)
+char(numero)
 ```
+
 Convierte el número usado como código en un carácter.
 
 #### Función `format`
@@ -1411,6 +1422,7 @@ Convierte el número usado como código en un carácter.
 ```
 string.format(fmt[, args])
 ```
+
 Devuelve una cadena formateada. El patrón que comienza con '%' en la plantilla de formato fmt será reemplazado por el valor de [args]: %[flags][fieldwidth][.precision]type
 
 |Tipo   | Descripción                                                                    |
@@ -1440,7 +1452,7 @@ Devuelve una cadena formateada. El patrón que comienza con '%' en la plantilla 
 |----------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | n                          | Pone al menos n caracteres, rellena con espacios en blanco                                                                    |
 | 0n                         | Pone al menos n caracteres, teclado izquierdo con ceros                                                                       |
-| .n                         | Use al menos n dígitos para números enteros, redondee a n decimales para punto flotante o no más de n caracteres. para cadenas|
+| .n                         | Usa al menos n dígitos para números enteros, redondee a n decimales para punto flotante o no más de n caracteres. para cadenas|
 
 ### Módulo `os`
 
@@ -1452,7 +1464,7 @@ El módulo OS proporciona funciones relacionadas con el sistema, como funciones 
 
 El módulo `global` proporciona una forma de acceder a las variables globales a través de un módulo. El compilador Berry comprueba que existe un global al compilar el código. Sin embargo, hay casos en los que los globales se crean dinámicamente por código y aún no se conocen en tiempo de compilación. El uso del módulo `global` da total libertad para acceder a variables globales estáticas o dinámicas.
 
-Acceder a un global es simplay hecho con `global.<name> ` para leer y escribir. También puede usar la sintaxis especial `global.(name)` si `name` es una variable que contiene el nombre del global como cadena.
+Acceder a un global es simplay hecho con `global.<name> ` para leer y escribir. También puede usar la sintaxis especial `global.(nombre)` si `nombre` es una variable que contiene el nombre del global como cadena.
 
 Ejemplo:
 
@@ -1469,13 +1481,12 @@ syntax_error: stdin:1: 'b' no declarado (primer uso en esta función)
 2
 > global.b
 2
-> var name = "b"
-> global.(name)
+> var nombre = "b"
+> global.(nombre)
 2
 ```
 
 Llamar a `global()` devuelve la lista de todos los nombres globales actualmente definidos (los componentes integrados no están incluidos).
-
 
 ``` berry
 > import global
@@ -1485,7 +1496,7 @@ Llamar a `global()` devuelve la lista de todos los nombres globales actualmente 
 ['_argv', 'b', 'global', 'a']
 ```
 
-`global.contains(<name)> -> bool` proporciona una manera fácil de saber si un nombre global ya está definido.
+`global.contains(<nombre)> -> bool` proporciona una manera fácil de saber si un nombre global ya está definido.
 
 ``` berry
 > import global
@@ -1498,7 +1509,7 @@ true
 
 ### Módulo `introspect`
 
-El módulo `introspección` proporciona primitivas para acceder dinámicamente a variables o módulos. Usar con `importar introspect`.
+El módulo `introspect` proporciona primitivas para acceder dinámicamente a variables o módulos. Usar con `import introspect`.
 
 `introspect.members(objeto: clase o módulo o instancia o nil) -> lista` devuelve la lista de nombres de miembros para la `clase`, `instancia` o `módulo`. Tenga en cuenta que no incluye miembros virtuales potenciales creados a través de `member` y `setmember`.
 
@@ -1508,15 +1519,15 @@ El módulo `introspección` proporciona primitivas para acceder dinámicamente a
 
 `introspect.get(o, "a")` es equivalente a `oa`, `introspect.set(o, "a", 1)` es equivalente a `oa = 1`. También hay una sintaxis alternativa: `o.("a")` es equivalente a `oa` y `o.("a) = 1` es equivalente a `oa = 1`.
 
-`introspect.module(name:string) -> any` es equivalente a `importar nombre` excepto que no crea la variable global o local, sino que devuelve el módulo. Esta es la única manera de cargar un módulo con un nombre dinámico, `importar nombre` solo toma un nombre estático.
+`introspect.module(nombre:cadena) -> any` es equivalente a `import nombre` excepto que no crea la variable global o local, sino que devuelve el módulo. Esta es la única manera de cargar un módulo con un nombre dinámico, `import nombre` solo toma un nombre estático.
 
 `introspect.toptr(addr:int) -> comptr` convierte un número entero en un puntero comptr. `introspect.fromptr(addr:comptr) -> int` hace lo contrario y convierte un puntero en un int. Advertencia: usar con cuidado. En plataformas donde `int` y `void*` no tienen el mismo tamaño, estas funciones seguramente darán resultados inutilizables.
 
-`introspect.ismethod(f:function) -> bool` comprueba si la función proporcionada es un método de una instancia (tomando a sí mismo como primer argumento) o una función simple. Esto se usa principalmente para evitar un error común de pasar un método de instancia como callbakc, donde debe usar un cierre que capture la instancia como `/ -> self.do()`.
+`introspect.ismethod(f:function) -> bool` comprueba si la función proporcionada es un método de una instancia (tomando a sí mismo como primer argumento) o una función simple. Esto se usa principalmente para evitar un error común de pasar un método de instancia como callback, donde debe usar un cierre que capture la instancia como `/ -> self.do()`.
 
 
 ### Módulo `solidify`
 
-Este módulo permite solidificar el bytecode de Berry en flash. Esto permite ahorrar RAM ya que el código está en Flash, lo convierte en una buena alternativa a las funciones nativas de C.
+Este módulo permite solidificar el bytecode de Berry en flash. Esto permite ahorrar RAM ya que el código está en ROM. Esto lo convierte en una buena alternativa a las funciones nativas de C.
 
 Ver 8.4 Solidificación
