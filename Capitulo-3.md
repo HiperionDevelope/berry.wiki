@@ -151,7 +151,7 @@ Para el operador lógico OR, cuando los valores de ambos operandos son `falso`, 
 
 El papel del operador de negación lógica es cambiar el estado lógico del operando. Cuando el valor del operando es "verdadero", el valor de la expresión lógica es "falso", de lo contrario, el valor es "verdadero".
 
-Los operadores lógicos requieren que el operando sea de tipo booleano, y si el operando no es de tipo booleano, se convertirá. Consulte la sección <a href="#section::type_bool" data-reference-type="ref" data-reference="section::type_bool">[Tipo booleano]</a> para conocer las reglas de conversión.
+Los operadores lógicos requieren que el operando sea de tipo booleano, y si el operando no es de tipo booleano, se convertirá. Consulte la sección <a href="[Capitulo-2#tipo-booleano](https://github.com/HiperionDevelope/berry/wiki/Capitulo-2#tipo-booleano)" data-reference-type="ref" data-reference="https://github.com/HiperionDevelope/berry/wiki/Capitulo-2#tipo-booleano">[Tipo booleano]</a> para conocer las reglas de conversión.
 
 Las operaciones lógicas utilizan una estrategia de evaluación llamada **Evaluación de cortocircuito**. Esta estrategia de evaluación es: para el operador lógico AND, el segundo operando se evaluará si y solo si el operando de la izquierda es verdadero; para el operador lógico OR, si y solo si el operando izquierdo es falso evaluará el operando derecho.
 La naturaleza de la evaluación de cortocircuito hace que no se ejecute todo el código de la expresión lógica.
