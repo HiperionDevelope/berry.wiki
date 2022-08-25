@@ -174,7 +174,7 @@ Los literales de cadena proporcionan algunas secuencias de escape para represent
 |          `\’`          | Apóstrofe                   |          `\"`          | Comillas dobles       |
 |          `\?`          | Signo de interrogación      |          `\0`          | Caracter Null         |
 
-<p align="center">Secuencia de Caracter de Escape</p>
+Tabla 1: Secuencia de Caracter de Escape
 
 </div>
 
