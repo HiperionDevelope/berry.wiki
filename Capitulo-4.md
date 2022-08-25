@@ -19,7 +19,7 @@ a = 1 #  Declaración de asignación
 print(a) #  Declaración de llamada
 ```
 
-La línea 2 es una declaración de asignación simple que asigna el valor literal `i` a la variable `a`. La declaración en la línea 2 es una declaración de llamada de función, que imprime el valor de la variable 'a' llamando a la función 'imprimir'.
+La línea 1 es una declaración de asignación simple que asigna el valor literal `i` a la variable `a`. La declaración en la línea 2 es una declaración de llamada de función, que imprime el valor de la variable 'a' llamando a la función 'imprimir'.
 
 Las expresiones de líneas cruzadas se escriben de la misma manera que las expresiones de una sola línea y no se requieren símbolos especiales de continuación de línea. P.ej:
 
@@ -34,14 +34,14 @@ También puede escribir varias declaraciones de expresión en una línea y vario
 b = 1 c = 2 #  sentencias múltiples
 ```
 
-A veces, el programador quiere escribir dos declaraciones, pero el intérprete puede pensar erróneamente que es una declaración. Este problema es causado por la ambigüedad en el proceso de análisis gramatical. Toma este código como ejemplo:
+A veces el programador quiere escribir dos declaraciones, pero el intérprete puede pensar erróneamente que es una declaración. Este problema es causado por la ambigüedad en el proceso de análisis gramatical. Tome este código como ejemplo:
 
 ``` berry
 a = c
 (b) = 1 #  Considérese como una llamada de función
 ```
 
-Supongamos que las líneas 4 y 5 están destinadas a ser dos oraciones de expresión: `a = c` y `(b) = 1`, pero el intérprete las interpretará como una oración: `a = c(b) = 1`. La causa de este problema es que el intérprete analiza incorrectamente `c` y `(b)` en llamadas de función. Para evitar ambigüedades, podemos agregar un punto y coma al final de la declaración para separar claramente la declaración:
+Supongamos que las líneas 1 y 2 están destinadas a ser dos oraciones de expresión: `a = c` y `(b) = 1`, pero el intérprete las interpretará como una oración: `a = c(b) = 1`. La causa de este problema es que el intérprete analiza incorrectamente `c` y `(b)` en llamadas de función. Para evitar ambigüedades, podemos agregar un punto y coma al final de la declaración para separar claramente la declaración:
 
 ``` berry
 a = c; (b) = 1;
@@ -72,13 +72,13 @@ Las sentencias en las líneas 2 a 3 constituyen un bloque, que se intercala entr
 
 A veces solo queremos abrir un nuevo ámbito, pero no queremos usar ninguna declaración de control. En este caso, podemos usar la instrucción `do` para encapsular el bloque, entonces la sentencia no tiene función de control. La oración tiene la forma:
 
-`do`  **bloque** `end`
+`do` **bloque** `end`
 
 Entre ellos **bloque** está el bloque que necesitamos. Esta instrucción utiliza un par de palabras clave `do` y `end` para contener bloques. La declaración no tiene función de control, ni genera ninguna instrucción de tiempo de ejecución.
 
 ## Sentencia condicional
 
-Berry proporciona sentencias `if` para realizar la función de ejecución de control condicional. Este tipo de estructura de programa generalmente se denomina estructura de rama. `if` La declaración determinará la rama de ejecución basada en la expresión condicional verdadera (`true`) o falsa (`false`). En algunos lenguajes, existen otras opciones para implementar el control condicional. Por ejemplo, los lenguajes como C y C++ proporcionan sentencias `switch`, pero para simplificar el diseño, Berry no admite sentencias `switch`.
+Berry proporciona sentencias `if` para realizar la función de ejecución de control condicional. Este tipo de estructura de programa generalmente se denomina estructura de rama `if`. La declaración determinará la rama de ejecución basada en la expresión condicional verdadera (`true`) o falsa (`false`). En algunos lenguajes, existen otras opciones para implementar el control condicional. Por ejemplo, los lenguajes como C y C++ proporcionan sentencias `switch`, pero para simplificar el diseño, Berry no admite sentencias `switch`.
 
 ### Declaración `if`
 
@@ -143,7 +143,7 @@ Obviamente, esta forma de escribir aumentará el nivel de sangría del código, 
     **bloque**
 `end`
 
-`elif` La rama debe usarse después de la rama `if` y antes de la rama, y la rama `elif` se puede usar varias veces seguidas.
+La rama debe usarse después de la rama `if` y antes de la rama, y la rama `elif` se puede usar varias veces seguidas.
 Si se cumple la **condición** correspondiente a la rama `elif`, se ejecutará el **bloque** debajo de la rama. La ramificación `elif` es adecuada para situaciones que requieren que se juzguen múltiples condiciones en secuencia.
 
 Usamos un fragmento de código que juzga positivo, negativo y 0 para demostrar la rama `elif`:
@@ -160,11 +160,11 @@ end
 
 Aquí también, la variable `x` debe asignarse primero. Este código es muy simple y no será explicado.
 
-Algunos lenguajes tienen un problema llamado "`else`" colgante, que se refiere a cuando una oración `if` está anidada dentro de otra oración `if`, ¿a dónde pertenece la rama `else`? Problema con la oración `if`. Cuando usamos C/C++, debemos considerar el problema de colgar `else`. Para evitar la ambigüedad en el problema de `if else`, los programadores de C/C++ a menudo usan llaves para convertir una rama en un bloque. En Berry, la rama de la instrucción `if` debe ser un bloque, lo que también determina que Berry no tiene el problema de sobresalir por `else`.
+Algunos lenguajes tienen un problema llamado "`else`" colgante, que se refiere a cuando una oración `if` está anidada dentro de otra oración `if`, ¿a dónde pertenece la rama `else`? Es un problema con la sentencia `if`. Cuando usamos C/C++, debemos considerar el problema de colgar `else`. Para evitar la ambigüedad en el problema de `if else`, los programadores de C/C++ a menudo usan llaves para convertir una rama en un bloque. En Berry, la rama de la instrucción `if` debe ser un bloque, lo que también determina que Berry no tiene el problema de sobresalir por `else`.
 
 ## Declaración de iteración
 
-Las declaraciones iterativas también se denominan declaraciones de bucle, que se utilizan para repetir ciertas operaciones hasta que se cumple la condición de terminación. Berry proporciona declaraciones `while` y `for` dos declaraciones de iteración. Muchos lenguajes también proporcionan estas dos declaraciones para la iteración. La declaración `while` de Berry es similar a la declaración `while` en C/C++, pero la declaración `for` de Berry solo se usa para recorrer los elementos en el contenedor, similar a la declaración `foreach` proporcionada por algunos lenguajes y la que se introdujo por nuevo estilo en C++11 de `for`. No se admite la instrucción `for` de estilo C.
+Las declaraciones iterativas también se denominan declaraciones de bucle, que se utilizan para repetir ciertas operaciones hasta que se cumple la condición de terminación. Berry proporciona las declaraciones `while` y `for`, dos declaraciones de iteración. Muchos lenguajes también proporcionan estas dos declaraciones para la iteración. La declaración `while` de Berry es similar a la declaración `while` en C/C++, pero la declaración `for` de Berry solo se usa para recorrer los elementos en el contenedor, similar a la declaración `foreach` proporcionada por algunos lenguajes y la que se introdujo por el nuevo estilo en C++11 de `for`. No se admite la instrucción `for` de estilo C.
 
 ### Sentencia `while`
 
@@ -196,13 +196,13 @@ La instrucción **`for`** de Berry se usa para recorrer los elementos en el cont
 `end`
 
 
-**expresión** El valor de la expresión debe ser un contenedor iterable o una función, como la clase `rang`. La declaración obtiene un iterador del contenedor y obtiene un elemento en el contenedor cada vez que se llama al iterador.
+**expresión** El valor de la expresión debe ser un contenedor iterable o una función, como la clase `range`. La declaración obtiene un iterador del contenedor y obtiene un elemento en el contenedor cada vez que se llama al iterador.
 
 **variable** se denomina variable de iteración, que siempre se define en la instrucción `for`. Por lo tanto, **variable** debe ser un nombre de variable y no una expresión. El elemento contenedor obtenido del iterador en cada bucle se asignará a la variable de iteración. Este proceso ocurre antes de la primera declaración en **bloque**.
 
 La declaración `for` verificará si hay elementos no visitados en el iterador para la iteración. Si los hay, comenzará la siguiente iteración; de lo contrario, finalizará la declaración `for` y ejecutará la declaración que sigue a `end`. Actualmente, Berry solo proporciona iteradores de solo lectura, lo que significa que los elementos del contenedor no se pueden modificar a través de las variables de iteración en la instrucción `for`.
 
-El alcance de la variable de iteración **variable** se limita al **bloque** del cuerpo del ciclo, y la variable no tendrá ninguna relación con la variable con el mismo nombre fuera del alcance. Para ilustrar este punto, usemos un ejemplo para ilustrar. En este ejemplo, usamos la instrucción `for` para acceder a todos los elementos en la instancia `rang` e imprimirlos. Por supuesto, también usamos este ejemplo para demostrar el alcance de las variables de bucle.
+El alcance de la variable de iteración **variable** se limita al **bloque** del cuerpo del ciclo, y la variable no tendrá ninguna relación con la variable con el mismo nombre fuera del alcance. Para ilustrar este punto, usemos un ejemplo para ilustrar. En este ejemplo, usamos la instrucción `for` para acceder a todos los elementos en la instancia `range` e imprimirlos. Por supuesto, también usamos este ejemplo para demostrar el alcance de las variables de bucle.
 
 ``` berry
 i = "Hola, estoy bien". # Variable exterior
@@ -242,11 +242,11 @@ except 'stop_iteration'
 end
 ```
 
-Hasta cierto punto, la declaración `for` es solo un azúcar sintáctico, es esencialmente solo una forma simple de escribir una pieza de código complejo. En este código equivalente, se usa una variable intermedia `it`. El valor de la variable es un iterador. En este ejemplo, es un iterador del contenedor `rang` `0..2`. Al procesar la instrucción `for`, el intérprete oculta la variable intermedia del iterador, por lo que no se puede acceder a ella en el código.
+Hasta cierto punto, la declaración `for` es solo un azúcar sintáctico, y es esencialmente solo una forma simple de escribir una pieza de código complejo. En este código equivalente se usa una variable intermedia `it`. El valor de la variable es un iterador y, en este ejemplo, es un iterador del contenedor `range` `0..2`. Al procesar la instrucción `for`, el intérprete oculta la variable intermedia del iterador, por lo que no se puede acceder a ella en el código.
 
 El parámetro de la función `__iterator__` es un contenedor y la función devuelve un iterador de parámetros. Esta función obtiene el iterador llamando al método de parámetro. Por lo tanto, si el valor de retorno del método `iter` es un tipo de instancia (`instance`), esta instancia debe tener un método `next` y un método `hasnext`.
 
-El parámetro de la función `__hasnext__` es un iterador, que comprueba si el iterador tiene el siguiente elemento llamando al método `hasnext` del iterador. `hasnext` El valor de retorno del método es de tipo `booleano`. El parámetro de la función `__next__` también es un iterador, que obtiene el siguiente elemento en el iterador llamando al método `next` del iterador.
+El parámetro de la función `__hasnext__` es un iterador, que comprueba si el iterador tiene el siguiente elemento llamando al método `hasnext` del iterador `hasnext` El valor de retorno del método es de tipo `booleano`. El parámetro de la función `__next__` también es un iterador, que obtiene el siguiente elemento en el iterador llamando al método `next` del iterador.
 
 Hasta ahora, las funciones `__iterator__`, `__hasnext__` y `__next__` simplemente llaman a algunos métodos del contenedor o iterador y luego devuelven el valor de retorno de estos métodos. Por lo tanto, la escritura equivalente de la instrucción `for` también se puede simplificar de esta forma:
 
@@ -260,7 +260,7 @@ do
 end
 ```
 
-Este código es más fácil de leer. Se puede ver en el código efectivo que el alcance de la variable iteradora `it` es la declaración `for` completa, pero no es visible fuera de la declaración `for`, mientras que el alcance de la variable de iteración `i` está en el cuerpo del bucle, por lo que cada iteración definirá nuevas variables de iteración.
+Este código es más fácil de leer. Se puede ver en el código que el alcance de la variable iteradora `it` es la declaración `for` completa, pero no es visible fuera de la declaración `for`, mientras que el alcance de la variable de iteración `i` está en el cuerpo del bucle, por lo que cada iteración definirá nuevas variables de iteración.
 
 ## Declaración de salto
 
@@ -268,7 +268,7 @@ La declaración de salto proporcionada por Berry se usa para realizar el salto d
 
 ## Declaración `break`
 
-`break` Se usa para terminar la declaración de iteración y saltar. Después de la ejecución de la sentencia `break`, el nivel más cercano de la sentencia de iteración terminará inmediatamente y la ejecución continuará desde la posición de la primera sentencia después de la sentencia de iteración. Para ilustrar el flujo de ejecución de la declaración `break`, usamos un ejemplo para demostrar:
+`break` se usa para terminar la declaración de iteración y saltar. Después de la ejecución de la sentencia `break`, el nivel más cercano de la sentencia de iteración terminará inmediatamente y la ejecución continuará desde la posición de la primera sentencia después de la sentencia de iteración. Para ilustrar el flujo de ejecución de la declaración `break`, usamos un ejemplo para demostrarlo:
 
 ```berry
 while true
@@ -290,7 +290,7 @@ Esto muestra que la sentencia `while` finaliza el bucle en la posición de la se
 
 ### Declaración `continue`
 
-La declaración también se usa dentro de una declaración de iteración. Su función es finalizar una iteración e iniciar inmediatamente la siguiente ronda.
+Esta declaración también se usa dentro de una declaración de iteración. Su función es finalizar una iteración e iniciar inmediatamente la siguiente ronda.
 Por lo tanto, después de la ejecución de la sentencia `continue`, el código restante en la sentencia de iteración de la capa más cercana ya no se ejecutará, pero comenzará una nueva ronda de iteración. Aquí usamos una sentencia `for` para demostrar la función de la sentencia `continue`:
 
 ``` berry
@@ -302,7 +302,7 @@ for i: 0 .. 5
 end
 print('fuera del bucle')
 ```
-Aquí, la instrucción `for` iterará 6 veces. Cuando la variable de iteración `i` es mayor o igual que `2`, se ejecutará la declaración `continue` en la línea 3, y la declaración de impresión en la línea 5 no se ejecutará a partir de entonces. En otras palabras, la línea 5 solo se ejecutará en las dos primeras iteraciones (en este momento `i<2`). El resultado de ejecución de esta rutina es:
+Aquí, la instrucción `for` iterará 6 veces. Cuando la variable de iteración `i` es mayor o igual que `2`, se ejecutará la declaración `continue` en la línea 3, y la declaración de impresión en la línea 5 no se ejecutará a partir de entonces. En otras palabras, la línea 5 solo se ejecutará en las dos primeras iteraciones (en este momento `i < 2`). El resultado de ejecución de esta rutina es:
 
 ```
 i = 0
@@ -312,7 +312,7 @@ fuera del bucle
 
 Se puede ver que el valor de la variable `i` solo se imprime dos veces, lo cual está en línea con las expectativas. Los lectores pueden intentar imprimir el valor de la variable `i` antes de la instrucción `continue`. Encontrará que la declaración `for` itera 6 veces, lo que indica que la declaración `continue` no finaliza la iteración.
 
-## Declaración `importar`
+## Declaración `import`
 
 Berry tiene algunos módulos predefinidos, como el módulo `math` para cálculos matemáticos. Estos módulos no se pueden usar directamente, sino que se deben importar con la instrucción `import`. Hay dos formas de importar un módulo:
 
@@ -350,14 +350,14 @@ end
 
 ## Manejo de excepciones
 
-El mecanismo permite que el programa capture y maneje las excepciones que ocurren durante el tiempo de ejecución. Berry admite un mecanismo de captura de excepciones, que permite separar el proceso de captura y manejo de excepciones. Es decir, parte del programa se usa para detectar y recopilar excepciones, y la otra parte del programa se usa para manejar excepciones.
+El mecanismo permite que el programa capture y maneje las excepciones que ocurren durante el tiempo de ejecución. Berry admite un mecanismo de captura de excepciones que permite separar el proceso de captura y manejo de excepciones. Es decir, parte del programa se usa para detectar y recopilar excepciones, y la otra parte del programa se usa para manejar excepciones.
 
 En primer lugar, el programa problemático necesita lanzar primero una excepción.
 Cuando estos programas están en un bloque de manejo de excepciones, un programa específico atrapará y manejará la excepción.
 
 ### Generar una excepción
 
-El uso de la instrucción `raise` genera una excepción. `raise` La declaración pasará un valor para indicar el tipo de excepción para que pueda ser identificada por un manejador de excepciones específico. A continuación se explica cómo utilizar la sentencia `raise`:
+El uso de la instrucción `raise` genera una excepción `raise`. La declaración pasará un valor para indicar el tipo de excepción para que pueda ser identificada por un manejador de excepciones específico. A continuación se explica cómo utilizar la sentencia `raise`:
 
 `raise` **excepción**
 
@@ -370,7 +370,7 @@ El valor de la expresión **excepción** son los **valores atípicos** arrojados
 raise 'mi_error','un ejemplo de subida'
 ```
 
-Después de que el programa se ejecute en la declaración `raise`, no continuará ejecutando las declaraciones que le siguen, sino que saltará al bloque de manejo de excepciones más cercano. Si el bloque de manejo de excepciones más reciente está en otras funciones, las funciones a lo largo de la cadena de llamadas se cerrarán antes. Si no hay un bloque de manejo de excepciones, se producirá una **salida anormal** y el intérprete imprimirá el mensaje de error de la excepción y la pila de llamadas de la ubicación del error. Cuando la instrucción `raise` está en el bloque de instrucciones `try`, la excepción será capturada por este último. La excepción capturada será manejada por el bloque `except` asociado con el bloque `try`. Si la excepción lanzada puede ser manejada por el bloque 'excepto', la ejecución de este bloque continuará desde la declaración después del último bloque `except`. Si todas las sentencias `except` no pueden manejar la excepción, la excepción se volverá a generar hasta que se pueda manejar o la excepción finalice.
+Después de que el programa se ejecute en la declaración `raise`, no continuará ejecutando las declaraciones que le siguen, sino que saltará al bloque de manejo de excepciones más cercano. Si el bloque de manejo de excepciones más reciente está en otras funciones, las funciones a lo largo de la cadena de llamadas se cerrarán antes. Si no hay un bloque de manejo de excepciones, se producirá una **salida anormal** y el intérprete imprimirá el mensaje de error de la excepción y la pila de llamadas de la ubicación del error. Cuando la instrucción `raise` está en el bloque de instrucciones `try`, la excepción será capturada por este último. La excepción capturada será manejada por el bloque `except` asociado con el bloque `try`. Si la excepción lanzada puede ser manejada por el bloque 'except', la ejecución de este bloque continuará desde la declaración después del último bloque `except`. Si ninguna de las sentencias `except` pueden manejar la excepción, la excepción se volverá a generar hasta que se pueda manejar o la excepción finalice.
 
 #### Valores atípicos
 
@@ -390,11 +390,11 @@ En Berry, puede usar cualquier valor como valor atípico, pero generalmente usam
 | `unrealized_error`   | Función no realizada                                | Información sobre excepciones específicas |
 | `tipe_error`         | Error de tipo                                       | Información sobre excepciones específicas |
 
-Lista de excepciones estándar
+_Tabla 8: Lista de excepciones estándar_
 
 ### Capturar excepciones
 
-Utilice la instrucción `except` para detectar excepciones. Debe estar emparejado con la sentencia `try`, es decir, un bloque de sentencia `try` debe ir seguido de uno o más bloques de sentencia `except`. `try-excepto` La forma básica de la oración es
+Utilice la instrucción `except` para detectar excepciones. Debe estar emparejado con la sentencia `try`, es decir, un bloque de sentencia `try` debe ir seguido de uno o más bloques de sentencia `except`. La forma básica de la oración `try-except` es
 
 ``try` **bloque**
 `except` **...** **bloque**   `end`
@@ -409,6 +409,6 @@ La rama `except` puede tener las siguientes formas
 `except .. as ` **variable**
 `except .. as ` **variable** `, ` **mensaje**
 
-La instrucción `except` más básica no usa parámetros, esta rama `except` capturará todas las excepciones; **Lista de excepciones de captura** **excepciones** es una lista de valores atípicos que pueden coincidir con la correspondiente rama `except`, que se utiliza entre varios valores de la lista Separados por comas; **variable** es **variable anormal**, si la rama detecta una excepción, el valor atípico se vinculará a la variable; **mensaje** es **Variable de parámetro anómalo**, si la rama detecta una excepción, el valor del parámetro anómalo se vinculará a la variable.
+La instrucción `except` más básica no usa parámetros, esta rama `except` capturará todas las excepciones; **Lista de excepciones de captura**:  **excepciones** es una lista de valores atípicos que pueden coincidir con la correspondiente rama `except`, que se utiliza entre varios valores de la lista Separados por comas; **variable** es **variable anormal**, si la rama detecta una excepción, el valor atípico se vinculará a la variable; **mensaje** es **Variable de parámetro anómalo**, si la rama detecta una excepción, el valor del parámetro anómalo se vinculará a la variable.
 
-Cuando se detecta una excepción en el bloque de instrucciones `try`, el intérprete verificará la rama `except` una por una. Si el valor de la excepción existe en la lista de captura de una rama, se llamará al bloque de código debajo de la rama para manejar la excepción, y la declaración `try-except` completa se cerrará después de que se ejecute el bloque de código. Si todas las ramas `except` no coinciden, el controlador de excepciones externo volverá a lanzar y capturar y manejar la excepción.
+Cuando se detecta una excepción en el bloque de instrucciones `try`, el intérprete verificará la rama `except` una por una. Si el valor de la excepción existe en la lista de captura de una rama, se llamará al bloque de código debajo de la rama para manejar la excepción, y la declaración `try-except` completa se cerrará después de que se ejecute el bloque de código. Si ninguna de las ramas `except` coinciden, el controlador de excepciones externo volverá a lanzar y capturar y manejar la excepción.
