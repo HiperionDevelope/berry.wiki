@@ -3,7 +3,7 @@
   <h1 align="center">
     <img src="https://gitee.com/mirrors/Berry/raw/master/berry-logo.png" alt="Berry" width=272 height=128>
   </h1>
-  <p align="center">The Berry Script Language.</p>
+  <p align="center">El lenguaje Berry Script.</p>
 </p>
 
 # Manual de referencia del lenguaje Berry Script
