@@ -265,8 +265,8 @@ s = l.item(0) # 'item 0'
 El operador de subíndice `[]` se utiliza para acceder a los elementos de un objeto, por ejemplo
 
 ``` berry
-l[2] = 10 # Read by index
-n = l[2] # Write by index
+l[2] = 10 # Leido por índice
+n = l[2] # Escrito por indice
 ```
 
 Las clases que admiten la lectura de subíndices deben implementar el método `item` y las clases que admiten la escritura de subíndices deben implementar el método `setitem`. El mapa y la lista en el contenedor estándar implementan estos dos métodos, por lo que admiten la lectura y escritura mediante el operador de subíndice. La cadena admite la lectura de subíndices, pero no admite la escritura de subíndices (las cadenas son valores de solo lectura):
