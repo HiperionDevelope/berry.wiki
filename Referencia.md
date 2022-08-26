@@ -1,5 +1,5 @@
 <!-- Spanish Translation: Emiliano Gonzalez (egonzalez . hiperion @ gmail . com) -->
-# El manual de referencia del lenguaje Berry Script
+# Manual de referencia del lenguaje Berry Script
 
 V1.0.0
 
