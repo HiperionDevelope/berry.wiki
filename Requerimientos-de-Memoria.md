@@ -14,5 +14,5 @@
 ### Explicación
 
 - **extrema**: La capacidad de memoria requerida en la configuración mínima. Un valor inferior a este significa que es casi imposible ejecutar Berry.
-- **baja**: la memoria mínima requerida para el intérprete completo de Berry incluye algunos códigos de usuario y de terceros.
-- **recomendado**: además del intérprete completo de Berry, hay muchos usuarios y código de terceros.
+- **baja**: la memoria mínima requerida para que el intérprete completo de Berry incluya algunos códigos de usuario y de terceros.
+- **recomendado**: además del intérprete completo de Berry, se sportan muchos usuarios y código de terceros.
